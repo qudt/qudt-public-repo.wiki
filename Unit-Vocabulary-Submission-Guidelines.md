@@ -1,5 +1,3 @@
-# Unit Vocabulary Submission Guidelines
-
 This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
 [Adding a unit to an existing vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines#adding-a-unit-to-an-existing-vocabulary-file) (Recommended method)
