@@ -1,13 +1,13 @@
 # Dimension Vocabulary Submission Guidelines
 
-This document describes the required procedures to submit a conforming dimension vector to an existing dimension vector vocabulary file, as well as the required metadata for submitting a new dimension vector vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices.md).
+This document describes the required procedures to submit a conforming dimension vector to an existing dimension vector vocabulary file, as well as the required metadata for submitting a new dimension vector vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
-[Adding a dimension vector to an existing vocabulary file](./Dimension%20Vocabulary%20Submission%20Guidelines.md#adding-a-dimension-vector-to-an-existing-vocabulary-file) (Recommended method)
+[Adding a dimension vector to an existing vocabulary file](./Dimension%20Vocabulary%20Submission%20Guidelines#adding-a-dimension-vector-to-an-existing-vocabulary-file) (Recommended method)
 
-- [Qname naming rules](./Dimension%20Vocabulary%20Submission%20Guidelines.md#qname-naming-rules)
-- [Required dimension vector properties](./Dimension%20Vocabulary%20Submission%20Guidelines.md#required-dimension-vector-properties)
+- [Qname naming rules](./Dimension%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
+- [Required dimension vector properties](./Dimension%20Vocabulary%20Submission%20Guidelines#required-dimension-vector-properties)
 
-[Adding a new dimension vector vocabulary file](./Dimension%20Vocabulary%20Submission%20Guidelines.md#adding-a-new-dimension-vector-vocabulary)
+[Adding a new dimension vector vocabulary file](./Dimension%20Vocabulary%20Submission%20Guidelines#adding-a-new-dimension-vector-vocabulary)
 
 --------------
 
@@ -119,7 +119,7 @@ One sample dimension vector (with qname qkdv:ExampleTemplateDimensionVector) is 
 
 Alternatively, you could copy an existing dimension vector graph and modify it, making sure to follow the naming and property rules.
 
-Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices.md)
+Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2019-11-12 by Jack Hodges)
+(File last modified 2019-12-05 by Steve Ray)
 
