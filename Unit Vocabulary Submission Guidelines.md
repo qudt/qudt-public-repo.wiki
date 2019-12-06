@@ -1,0 +1,133 @@
+# Unit Vocabulary Submission Guidelines
+
+This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices.md).
+
+[Adding a unit to an existing vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines.md#adding-a-unit-to-an-existing-vocabulary-file) (Recommended method)
+
+- [Qname naming rules](./Unit%20Vocabulary%20Submission%20Guidelines.md#qname-naming-rules)
+- [Required unit properties](./Unit%20Vocabulary%20Submission%20Guidelines.md#required-unit-properties)
+
+[Adding a new unit vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines.md#adding-a-new-unit-vocabulary)
+
+--------------
+
+## Adding a unit to an existing vocabulary file. (Recommended method)
+
+To add a new unit or quantity kind to the existing vocabularies, code should be added to a staging file in the /vocab/unit folder. (If there is uncertainty, please ask.) Example entries are given below.
+The following 5 rules apply:
+### Qname naming rules
+
+Of course, each qname must be unique in the unit: namespace.
+
+* Rule 1: Underscore: concept qualifiers
+
+      Example:
+      GAL_IMP means "Imperial Gallon"
+
+* Rule 2: Numeric multipliers/prefixes aren't separated from the unit
+
+      Example:
+      MilliSEC
+      KiloGM
+
+* Rule 3: Exponents (power)
+
+Number directly after a unit denotes that unit raised to the power of the number (cannot be negative)
+
+      Example:
+      M3 means "Cubic Meter"
+
+* Rule 4: Hyphens
+
+    a) - separates units that should be multiplied together
+
+    b) -PER- separates numerator units from denominator units
+      
+      Example:
+      M-K-PER-W means "Meter * Kelvin / Watt"
+      
+    c) There can be only 1 -PER- per qname
+
+* Rule 5: Order of Operations
+
+The rules above should be applied (and interpreted) in the following order:
+1. Qualifiers
+2. Multipliers/Prefixes
+3. Exponents (power)
+4. Hyphens
+    
+      Example:
+      KiloM3 means (Kilometer)\**3, or cubic kilometers, not Kilo(M\**3), or 1000 cubic meters, because Prefixes precede Power.
+      Thus, the conversionMultiplier to cubic meters is 10\**9 rather than 10\**3.
+
+### Required unit properties
+
+The absolute minimum set of required properties are shown in the following example:
+
+```
+unit:M
+  rdf:type qudt:Unit ;
+  qudt:conversionMultiplier "1"^^xsd:double ;
+  qudt:conversionOffset "0.0"^^xsd:double ;
+  qudt:description "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
+  qudt:hasQuantityKind quantitykind:Length ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
+.
+```
+In other words,
+- rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
+- qudt:conversionMultiplier . The multiplier to convert to the SI base unit of this quantity kind
+- qudt:conversionOffset . The offset used to convert to the SI base unit of this quantity kind
+- qudt:description . Some sort of description
+- qudt:hasQuantityKind . The appropriate quantity kind for this unit
+- rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
+
+There are additional recommended properties, shown in this excerpt:
+```
+unit:M
+  a qudt:BaseUnit ;
+  a qudt:LengthUnit ;
+  a qudt:MKS-Unit ;
+  a qudt:Unit ;
+  qudt:abbreviation "m" ;
+  qudt:code "1090" ;
+  qudt:conversionMultiplier "1"^^xsd:double ;
+  qudt:conversionOffset "0.0"^^xsd:double ;
+  qudt:description "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
+  qudt:hasQuantityKind quantitykind:Length ;
+  qudt:id "U000E1090" ;
+  qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the meter as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 meters per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
+  qudt:symbol "m" ;
+  qudt:ucumCaseInsensitiveCode "M"^^qudt:UCUMci-term ;
+  qudt:ucumCaseSensitiveCode "m"^^qudt:UCUMcs-term ;
+  qudt:ucumCode "M"^^qudt:UCUMci-term ;
+  qudt:ucumCode "m"^^qudt:UCUMcs-term ;
+  qudt:uneceCommonCode "MTR" ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
+  rdfs:label "Meter" ;
+  skos:exactMatch <http://dbpedia.org/resource/Metre> ;
+  skos:prefLabel "meter" ;
+  prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
+.
+```
+All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
+
+## Adding a new unit vocabulary
+
+Adding an entirely new vocabulary involves some additional work related to defining an additional ontology along with the metadata for the ontology and the catalog entries needed to have it appear on the QUDT website. You can use the template vocabulary file found [here](./VOCAB_QUDT-UNITS-TEMPLATE-v2.1.ttl) can be used as a starting point. After making a copy of this template file, change all occurrences of:
+
+- "Template" to your vocabulary name
+- "2019-01-01" to the date of creation, publication, etc.
+- "9999" to an appropriate code number, if applicable
+- "Your name" to your name
+
+One sample unit (with qname unit:ExampleTemplateUnit) is included in the template file, which can be used for reference and then deleted. Remember to change the file name according to the content being added. Below is the file naming convention used in QUDT:
+
+- VOCAB_QUDT\-UNITS\-\<TYPE\>\-v2.1.ttl
+
+Alternatively, you could copy an existing unit graph and modify it, making sure to follow the naming and property rules.
+
+Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices.md)
+
+(File last modified 2019-11-07 by Jack Hodges)
+
