@@ -1,0 +1,141 @@
+# baseURI: http://qudt.org/2.1/vocab/dimension/template
+# imports: http://qudt.org/2.1/schema/qudt
+# imports: http://qudt.org/2.1/vocab/quantitykind
+# imports: http://www.linkedmodel.org/schema/vaem
+# prefix:  qkdv
+
+@prefix creativecommons: <http://creativecommons.org/ns#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dimension: <http://qudt.org/vocab/dimension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkdv: <http://qudt.org/vocab/dimension/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vaem: <http://www.linkedmodel.org/schema/vaem#> .
+@prefix voag: <http://voag.linkedmodel.org/schema/voag#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dc:contributor
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "contributor" ;
+  rdfs:range xsd:string ;
+.
+dc:creator
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "creator" ;
+  rdfs:range xsd:string ;
+.
+dc:description
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "description" ;
+  rdfs:range xsd:string ;
+.
+dc:rights
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "rights" ;
+  rdfs:range xsd:string ;
+.
+dc:subject
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "subject" ;
+  rdfs:range xsd:string ;
+.
+dc:title
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "title" ;
+  rdfs:range xsd:string ;
+.
+<http://qudt.org/2.1/vocab/dimension/template>
+  a owl:Ontology ;
+  vaem:hasGraphMetadata vaem:vaem:GMD_QUDT-DIMENSION-VECTORS-TEMPLATE ;
+  rdfs:label "QUDT Dimension Vectors for Template Release 2.1" ;
+  owl:imports <http://qudt.org/2.1/vocab/dimension> ;
+  owl:imports <http://qudt.org/2.1/schema/qudt> ;
+  owl:imports <http://qudt.org/2.1/vocab/quantitykind> ;
+  owl:imports <http://www.linkedmodel.org/schema/vaem> ;
+  owl:versionIRI <http://qudt.org/2.1/vocab/dimension/template> ;
+.
+qkdv:ExampleDimensionVectorTemplate
+  a qudt:ISO-DimensionVector ;
+  a qkdv:Dimension ;
+  qudt:applicableUnit unit:UNITLESS ;
+  qudt:dimensionExponentForAmountOfSubstance "0"^^xsd:float ;
+  qudt:dimensionExponentForElectricCurrent "0"^^xsd:float ;
+  qudt:dimensionExponentForLength "0"^^xsd:float ;
+  qudt:dimensionExponentForLuminousIntensity "0"^^xsd:float ;
+  qudt:dimensionExponentForMass "0"^^xsd:float ;
+  qudt:dimensionExponentForThermodynamicTemperature "0"^^xsd:float ;
+  qudt:dimensionExponentForTime "0"^^xsd:float ;
+  qudt:dimensionlessExponent "0"^^xsd:float ;
+  qudt:hasReferenceQuantityKind quantitykind:InverseAmountOfSubstance ;
+  qudt:isDimensionInSystem qudt:SOQ_ISQ ;
+  qudt:symbol "N^-1" ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/dimension> ;
+  rdfs:label "A0E0L0I0M0H0T0D0" ;
+.
+voag:QUDT-DIMENSIONVECTORS-VocabCatalogEntry
+  a vaem:CatalogEntry ;
+  rdfs:label "QUDT Dimension Vectors Vocab Catalog Entry" ;
+.
+voag:hasCatalogEntry
+  a owl:ObjectProperty ;
+  rdfs:label "has catalog entry" ;
+.
+voag:hasLicenseType
+  a owl:ObjectProperty ;
+  rdfs:label "has license type"@en-US ;
+.
+voag:withAttributionTo
+  a owl:ObjectProperty ;
+  rdfs:label "with attribution to" ;
+.
+vaem:GMD_QUDT-DIMENSION-VECTORS-TEMPLATE
+  a vaem:GraphMetaData ;
+  dct:author "Your name" ;
+  dct:contributor "Your name" ;
+  dct:created "2019-01-01"^^xsd:date ;
+  dct:creator "Your name" ;
+  dct:modified "2019-01-01"^^xsd:date ;
+  dct:rights "The QUDT Ontologies are issued under a Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), available at https://creativecommons.org/licenses/by-sa/4.0/. Attribution should be made to QUDT.org" ;
+  dct:subject "Dimension-Vectors-Template" ;
+  dct:title "DIMENSION VECTORS TEMPLATE Version 2.1 Graph Metadata" ;
+  vaem:description "Standard dimension vectors for template." ;
+  vaem:hasGraphRole vaem:VocabularyGraph ;
+  vaem:intent "To provide a vocabulary of commonly used Template dimensions." ;
+  vaem:isMetadataFor <http://qudt.org/2.1/vocab/dimension/template> ;
+  vaem:logo "http://www.linkedmodel.org/lib/lm/images/logos/qudt_logo-300x110.png"^^xsd:anyURI ;
+  vaem:name "qudt" ;
+  vaem:namespace "http://qudt.org/vocab/dimension/template" ;
+  vaem:namespacePrefix "qkdv" ;
+  vaem:owner "QUDT.org" ;
+  vaem:revision "2.1" ;
+  vaem:title "Template Dimension Vectors Ontology Version 2.1" ;
+  vaem:turtleFileURL "http://qudt.org/2.1/vocab/VOCAB_QUDT-DIMENSIONS-TEMPLATE-v2.1.ttl"^^xsd:anyURI ;
+  vaem:usesNonImportedResource dct:abstract ;
+  vaem:usesNonImportedResource dct:author ;
+  vaem:usesNonImportedResource dct:created ;
+  vaem:usesNonImportedResource dct:modified ;
+  vaem:usesNonImportedResource dct:title ;
+  vaem:usesNonImportedResource <http://voag.linkedmodel.org/voag/CC-SHAREALIKE_3PT0-US> ;
+  vaem:withAttributionTo "QUDT is issued under a Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), available at https://creativecommons.org/licenses/by-sa/4.0/. Attribution should be made to QUDT.org" ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/dimensions/template> ;
+  rdfs:isDefinedBy qkdv:template ;
+  rdfs:label "Template Dimension Vectors Ontology Version 2.1" ;
+.
+skos:closeMatch
+  a rdf:Property ;
+.
+skos:exactMatch
+  a rdf:Property ;
+.

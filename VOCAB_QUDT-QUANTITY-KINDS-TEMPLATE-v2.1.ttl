@@ -1,0 +1,137 @@
+# baseURI: http://qudt.org/2.1/vocab/quantitykinds/template
+# imports: http://qudt.org/2.1/vocab/dimension
+# imports: http://qudt.org/2.1/schema/qudt
+# imports: http://www.linkedmodel.org/schema/vaem
+# prefix:  quantitykind
+
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dimension: <http://qudt.org/vocab/dimension/> .
+@prefix mc: <http://www.linkedmodel.org/owl/schema/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vaem: <http://www.linkedmodel.org/schema/vaem#> .
+@prefix voag: <http://voag.linkedmodel.org/schema/voag#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dc:contributor
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "contributor" ;
+  rdfs:range xsd:string ;
+.
+dc:creator
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "creator" ;
+  rdfs:range xsd:string ;
+.
+dc:description
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "description" ;
+  rdfs:range xsd:string ;
+.
+dc:rights
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "rights" ;
+  rdfs:range xsd:string ;
+.
+dc:subject
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "subject" ;
+  rdfs:range xsd:string ;
+.
+dc:title
+  a owl:AnnotationProperty ;
+  rdfs:isDefinedBy dc: ;
+  rdfs:label "title" ;
+  rdfs:range xsd:string ;
+.
+<http://qudt.org/2.1/vocab/quantitykind/template>
+  a owl:Ontology ;
+  vaem:hasGraphMetadata vaem:vaem:GMD_QUDT-QUANTITY-KINDS-TEMPLATE ;
+  rdfs:label "QUDT Quantity Kinds for Template Release 2.1" ;
+  owl:imports <http://qudt.org/2.1/vocab/dimension> ;
+  owl:imports <http://qudt.org/2.1/vocab/unit> ;
+  owl:imports <http://qudt.org/2.1/schema/qudt> ;
+  owl:imports <http://www.linkedmodel.org/schema/vaem> ;
+  owl:versionIRI <http://qudt.org/2.1/vocab/quantitykind/template> ;
+.
+quantitykind:ExampleQuantityKindTemplate
+  a qudt:TemplateQuantityKind ;
+  a qudt:QuantityKind ;
+  qudt:applicableUnit unit:UNITLESS ;
+  qudt:description "The \"Example Quantity Kind Template\" is the blah blah blah."^^rdf:HTML ;
+  qudt:latexDefinition "\\(\\lambda_B = e^{\\frac{\\mu_B}{RT}}\\), where \\(\\mu_B\\) is the chemical potential of substance \\(B\\), \\(R\\) is the molar gas constant, and \\(T\\) is thermodynamic temperature." ;
+  qudt:symbol "\\(\\lambda_B\\)" ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;
+  rdfs:label "Absolute Activity" ;
+  skos:broader quantitykind:InverseVolume ;
+  skos:prefLabel "Absolute Activity" ;
+  prov:wasDerivedFrom <http://www.iso.org/iso/catalogue_detail?csnumber=31894> ;
+  prov:wasInfluencedBy <http://goldbook.iupac.org/A00019.html> ;
+.
+voag:QUDT-QUANTITYKINDS-VocabCatalogEntry
+  a vaem:CatalogEntry ;
+  rdfs:label "QUDT QUANTITY KINDS Vocab Catalog Entry" ;
+.
+voag:hasCatalogEntry
+  a owl:ObjectProperty ;
+  rdfs:label "has catalog entry" ;
+.
+voag:hasLicenseType
+  a owl:ObjectProperty ;
+  rdfs:label "has license type"@en-US ;
+.
+voag:withAttributionTo
+  a owl:ObjectProperty ;
+  rdfs:label "with attribution to" ;
+.
+vaem:GMD_QUDT-QUANTITY-KINDS-TEMPLATE
+  a vaem:GraphMetaData ;
+  dct:author "Your name" ;
+  dct:contributor "Your name" ;
+  dct:created "2019-01-01"^^xsd:date ;
+  dct:creator "Your name" ;
+  dct:modified "2019-01-01"^^xsd:date ;
+  dct:rights "The QUDT Ontologies are issued under a Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), available at https://creativecommons.org/licenses/by-sa/4.0/. Attribution should be made to QUDT.org" ;
+  dct:subject "Units-Template" ;
+  dct:title "QUANTITY KINDS TEMPLATE Version 2.1 Graph Metadata" ;
+  vaem:description "Standard quantity kinds for template." ;
+  vaem:hasGraphRole vaem:VocabularyGraph ;
+  vaem:intent "To provide a vocabulary of commonly used Template quantity kinds." ;
+  vaem:isMetadataFor <http://qudt.org/2.1/vocab/quantitykinds/template> ;
+  vaem:logo "http://www.linkedmodel.org/lib/lm/images/logos/qudt_logo-300x110.png"^^xsd:anyURI ;
+  vaem:name "qudt" ;
+  vaem:namespace "http://qudt.org/vocab/quantitykind/template" ;
+  vaem:namespacePrefix "qktemplate" ;
+  vaem:owner "QUDT.org" ;
+  vaem:revision "2.1" ;
+  vaem:title "Template Quantity Kinds Ontology Version 2.1" ;
+  vaem:turtleFileURL "http://qudt.org/2.1/vocab/VOCAB_QUDT-QUANTITYKINDS-TEMPLATE-v2.1.ttl"^^xsd:anyURI ;
+  vaem:usesNonImportedResource dct:abstract ;
+  vaem:usesNonImportedResource dct:author ;
+  vaem:usesNonImportedResource dct:created ;
+  vaem:usesNonImportedResource dct:modified ;
+  vaem:usesNonImportedResource dct:title ;
+  vaem:usesNonImportedResource <http://voag.linkedmodel.org/voag/CC-SHAREALIKE_3PT0-US> ;
+  vaem:withAttributionTo "QUDT is issued under a Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), available at https://creativecommons.org/licenses/by-sa/4.0/. Attribution should be made to QUDT.org" ;
+  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind/template> ;
+  rdfs:isDefinedBy quantitykind:template ;
+  rdfs:label "Template Quantity Kinds Ontology Version 2.1" ;
+.
+skos:closeMatch
+  a rdf:Property ;
+.
+skos:exactMatch
+  a rdf:Property ;
+.
