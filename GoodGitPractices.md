@@ -1,5 +1,3 @@
-# QUDT Best Practices for Github
-
 This is a brief cheat sheet for good practices as we use Github for QUDT.
 There are essentially three stages:
 
