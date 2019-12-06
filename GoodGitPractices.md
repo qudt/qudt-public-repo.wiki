@@ -1,9 +1,9 @@
 This is a brief cheat sheet for good practices as we use Github for QUDT.
 There are essentially three stages:
 
-1. [Making changes to file(s)](./GoodGitPractices.md#Making-changes-to-file(s))
-1. [Submitting a pull request for review](./GoodGitPractices.md#Submitting-a-pull-request-for-review)
-1. [Reviewing and merging](./GoodGitPractices.md#Reviewing-and-merging)
+1. [Making changes to file(s)](./GoodGitPractices#Making-changes-to-file(s))
+1. [Submitting a pull request for review](./GoodGitPractices#Submitting-a-pull-request-for-review)
+1. [Reviewing and merging](./GoodGitPractices#Reviewing-and-merging)
 
 
 ## Making changes to file(s)
@@ -56,7 +56,6 @@ There are essentially three stages:
 
 ## Reviewing and merging
 (done by a member of the Approver team).
-1. I'll leave this for now. The github website is fairly clear on this, and it checks for conflicts
-   and offers a button to do the merge.
+
    
-   (File last modified 2019-11-07 by Jack Hodges)
+   (File last modified 2019-12-06 by Steve Ray)
