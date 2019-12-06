@@ -1,13 +1,13 @@
 # Unit Vocabulary Submission Guidelines
 
-This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices.md).
+This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
-[Adding a unit to an existing vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines.md#adding-a-unit-to-an-existing-vocabulary-file) (Recommended method)
+[Adding a unit to an existing vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines#adding-a-unit-to-an-existing-vocabulary-file) (Recommended method)
 
-- [Qname naming rules](./Unit%20Vocabulary%20Submission%20Guidelines.md#qname-naming-rules)
-- [Required unit properties](./Unit%20Vocabulary%20Submission%20Guidelines.md#required-unit-properties)
+- [Qname naming rules](./Unit%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
+- [Required unit properties](./Unit%20Vocabulary%20Submission%20Guidelines#required-unit-properties)
 
-[Adding a new unit vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines.md#adding-a-new-unit-vocabulary)
+[Adding a new unit vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines#adding-a-new-unit-vocabulary)
 
 --------------
 
@@ -127,7 +127,7 @@ One sample unit (with qname unit:ExampleTemplateUnit) is included in the templat
 
 Alternatively, you could copy an existing unit graph and modify it, making sure to follow the naming and property rules.
 
-Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices.md)
+Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
 (File last modified 2019-11-07 by Jack Hodges)
 
