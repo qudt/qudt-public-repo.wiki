@@ -7,7 +7,7 @@ There are essentially three stages:
 
 
 ## Making changes to file(s)
-1. Ensure you are up to date:
+1. Ensure you are up to date on your fork (or clone) of the repo:
 ```
     git checkout master
     git pull
