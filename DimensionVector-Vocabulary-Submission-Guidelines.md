@@ -2,7 +2,7 @@
 
 This document describes the required procedures to submit a conforming dimension vector to an existing dimension vector vocabulary file, as well as the required metadata for submitting a new dimension vector vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
-[Adding a dimension vector to an existing vocabulary file](./Dimension%20Vocabulary%20Submission%20Guidelines#adding-a-dimension-vector-to-an-existing-vocabulary-file) (Recommended method)
+[Adding a dimension vector to an existing vocabulary file](./DimensionVector-Vocabulary-Submission-Guidelines#adding-a-dimension-vector-to-an-existing-vocabulary-file-recommended-method) (Recommended method)
 
 - [Qname naming rules](./Dimension%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
 - [Required dimension vector properties](./Dimension%20Vocabulary%20Submission%20Guidelines#required-dimension-vector-properties)
