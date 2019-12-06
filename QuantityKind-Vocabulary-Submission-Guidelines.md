@@ -1,13 +1,13 @@
 # QuantityKind Vocabulary Submission Guidelines
 
-This document describes the required procedures to submit a conforming quantity kind to an existing quantity kind vocabulary file, as well as the required metadata for submitting a new quantity kind vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices.md).
+This document describes the required procedures to submit a conforming quantity kind to an existing quantity kind vocabulary file, as well as the required metadata for submitting a new quantity kind vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
-[Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines.md#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
+[Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
 
-- [Qname naming rules](./QuantityKind%20Vocabulary%20Submission%20Guidelines.md#qname-naming-rules)
-- [Required quantity kind properties](./QuantityKind%20Vocabulary%20Submission%20Guidelines.md#required-quantity-kind-properties)
+- [Qname naming rules](./QuantityKind%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
+- [Required quantity kind properties](./QuantityKind%20Vocabulary%20Submission%20Guidelines#required-quantity-kind-properties)
 
-[Adding a new quantity kind vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines.md#adding-a-new-quantity-kind-vocabulary)
+[Adding a new quantity kind vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-new-quantity-kind-vocabulary)
 
 --------------
 
@@ -22,7 +22,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
 * Rule 1: Camel Case notation
 
       Example:
-      AtmosphericPressure
+      ShearStress
 
 * Rule 2: Concept qualifiers (sub types, as in skos:broader) follow the base quantity with an underscore
 
@@ -154,7 +154,7 @@ One sample quantitykind (with qname quantity:ExampleTemplateQuantityKind) is inc
 
 Alternatively, you could copy an existing quantitykind graph and modify it, making sure to follow the naming and property rules.
 
-Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices.md)
+Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2019-11-12 by Jack Hodges)
+(File last modified 2019-12-05 by Steve Ray)
 
