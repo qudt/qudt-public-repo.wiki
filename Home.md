@@ -1,5 +1,3 @@
 Welcome to the qudt-public-repo wiki!
 
-which is under construction
-
-For now, to learn more about QUDT, see http://QUDT.org
+In this wiki, you will find detailed documentation about how to contribute to the QUDT open-source activity. Please see the following instructions:
