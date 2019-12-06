@@ -2,8 +2,8 @@ This document describes the required procedures to submit a conforming dimension
 
 [Adding a dimension vector to an existing vocabulary file](./DimensionVector-Vocabulary-Submission-Guidelines#adding-a-dimension-vector-to-an-existing-vocabulary-file-recommended-method) (Recommended method)
 
-- [Qname naming rules](./Dimension%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
-- [Required dimension vector properties](./Dimension%20Vocabulary%20Submission%20Guidelines#required-dimension-vector-properties)
+- [Qname naming rules](./DimensionVector-Vocabulary-Submission-Guidelines#qname-naming-rules)
+- [Required dimension vector properties](./DimensionVector-Vocabulary-Submission-Guidelines#required-dimension-vector-properties)
 
 [Adding a new dimension vector vocabulary file](./DimensionVector-Vocabulary-Submission-Guidelines#adding-a-new-dimension-vector-vocabulary)
 
