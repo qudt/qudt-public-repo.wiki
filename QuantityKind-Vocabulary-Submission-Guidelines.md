@@ -1,5 +1,3 @@
-# QuantityKind Vocabulary Submission Guidelines
-
 This document describes the required procedures to submit a conforming quantity kind to an existing quantity kind vocabulary file, as well as the required metadata for submitting a new quantity kind vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
 [Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
