@@ -1,4 +1,5 @@
 This is a brief cheat sheet for good practices as we use Github for QUDT.
+For general guidance on contributing to public projects on Github, please see [this guidance](https://opensource.guide/how-to-contribute/#how-to-submit-a-contribution), and in particular the section on [submitting a pull request.](https://opensource.guide/how-to-contribute/#opening-a-pull-request)
 There are essentially three stages:
 
 1. [Making changes to file(s)](./GoodGitPractices#Making-changes-to-file(s))
@@ -7,7 +8,7 @@ There are essentially three stages:
 
 
 ## Making changes to file(s)
-1. Ensure you are up to date on your fork (or clone) of the repo:
+1. Ensure you are up to date on your fork of the repo:
 ```
     git checkout master
     git pull
