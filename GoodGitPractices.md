@@ -51,7 +51,7 @@ There are essentially three stages:
 
 ## Submitting a pull request for review
 1. This is most easily done via the Github website. Once you have pushed your branch, 
-   it will show up under the "branches" tab. Just click the button that says "New pull request"
+   it will show up under the "branches" tab. Just click the button that says "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. You will normally request to merge from your own fork/branch into the qudt/qudt-public-repo master branch.
 
 
 
@@ -59,4 +59,4 @@ There are essentially three stages:
 (done by a member of the Approver team).
 
    
-   (File last modified 2019-12-06 by Steve Ray)
+   (File last modified 2020-02-19 by Steve Ray)
