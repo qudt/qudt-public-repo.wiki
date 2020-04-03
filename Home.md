@@ -9,3 +9,5 @@ In this wiki, you will find detailed documentation about how to contribute to th
 [DimensionVector Vocabulary Submission Guidelines](./DimensionVector-Vocabulary-Submission-Guidelines)
 
 [Git procedures required for submission](./GoodGitPractices)
+
+For other documentation, please review the sidebar to the right, which lists all the wiki pages.
