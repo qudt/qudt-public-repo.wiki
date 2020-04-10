@@ -37,11 +37,11 @@ Let's say your smart thermostat is even smarter, and communicates in both Farenh
 
 The QUDT vocabulary contains over a thousand units. The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind answers the question "What is this measurement and unit a measure of?" Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). (That last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way). Each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
 
-## 4. Using Quantity Kinds with Dimensionless Quantities
+## 4. Introducing Dimension Vectors (for SI units)
 
-## 5. Introducing Dimension Vectors (for SI units)
+## 5. Unit Conversion in QUDT
 
-## 6. Unit Conversion in QUDT
+## 6. Using Quantity Kinds with Dimensionless Quantities
 
 ## 7. Other Systems of Units
 
