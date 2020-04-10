@@ -1,6 +1,7 @@
 This guide attempts to explain how the QUDT model should be used.
 
 Please refer to the diagram for the key QUDT classes.
+
 ![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png)
 
 ## 1. Simple use case
@@ -23,13 +24,13 @@ Let's say your smart thermostat is even smarter, and communicates in both Farenh
     qudt:quantityValue wiki-examples:KelvinSetting ;
     .
     wiki-examples:FarenheitSetting
-    a qudt:QuantityValue ;
-    qudt:unit <http://qudt.org/vocab/unit/DEG_F> ;
+    rdf:type qudt:QuantityValue ;
+    qudt:unit unit:DEG_F ;
     qudt:value "72"^^qudt:valueUnion ;
     .
     wiki-examples:KelvinSetting
-    a qudt:QuantityValue ;
-    qudt:unit <http://qudt.org/vocab/unit/K> ;
+    rdf:type qudt:QuantityValue ;
+    qudt:unit unit:K ;
     qudt:value "295.37"^^qudt:valueUnion ;
     .
 
