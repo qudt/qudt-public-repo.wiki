@@ -16,7 +16,7 @@ Here's the Turtle source code for this:
     .
 
 ## 2. A Quantity with multiple units
-Let's say your smart thermostat is even smarter, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:DEG_C](http://qudt.org/vocab/unit/DEG_C) unit instance. Here's the code:
+Let's say your smart thermostat is even smarter, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
     a qudt:Quantity ;
