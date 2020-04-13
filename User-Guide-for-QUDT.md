@@ -15,7 +15,88 @@ Here's the Turtle source code for this:
     qudt:value "72"^^qudt:valueUnion ;
     .
 
-## 2. A Quantity with multiple units
+## 2. Introducing Quantity Kinds
+
+The QUDT vocabulary contains over a thousand units. The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind answers the question "_What is this measurement and unit a measure of?_" Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). (That last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way). 
+
+Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated.
+
+Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
+
+## 3. Introducing Dimension Vectors (for SI units)
+
+Here is where the power of the QUDT ontology starts to become visible. In the SI system of units, all physical measurements can be described in terms of 7 basic dimensions, and the associated base units:
+
+### The SI Dimensions and Units
+* Length - meter (m)
+* Time - second (s)
+* Amount of substance - mole (mole)
+* Electric current - ampere (A)
+* Temperature - kelvin (K)
+* Luminous intensity - candela (cd)
+* Mass - kilogram (kg)
+
+(Note that the choice of what the basic dimensions are could have been different. The SI community could have chosen Electric charge instead of Electric current, for example, in which case the Coulomb would have been the base unit for SI. This is important, because there are other systems of units, such as the CGS-EMU system, and the CGS-ESU system, that made different choices for the base dimensions.)
+
+Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers.
+
+## 4. Unit Conversion in QUDT
+
+Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for a foot (unit:FT) is 0.3048. That is, 1 Foot equals 0.3048 Meters.
+
+Building on the above discussion of dimension vector leads us to an elegant way to do unit conversions. You start with a given instance of a Unit, find out what QuantityKind it has, and from there, determine its QuantityKindDimensionVector. Then, go back and find out all the QuantityKinds that have that same QuantityKindDimensionVector, and from there find all the Units with those QuantityKinds. Now all you have to do is multiply your starting unit by its conversionMultiplier, and divide the result by the target unit conversionMultiplier. That is the logic behind the following SPARQL query:
+
+    PREFIX qudt: http://qudt.org/schema/qudt/
+    PREFIX rdfs: http://www.w3.org/2000/01/rdf-schema#
+    PREFIX smf: http://topbraid.org/sparqlmotionfunctions#
+    PREFIX fn: http://www.w3.org/2005/xpath-functions#
+    SELECT DISTINCT ?toConvert ?label ?into ?otherUnitLabel ?multiplyBy ?multiplier
+    WHERE {
+    BIND ("To convert" AS ?toConvert) .
+    BIND ("into" AS ?into) .
+    BIND ("multiply by" AS ?multiplyBy) .
+    ?unit a qudt:Unit .
+    ?unit rdfs:label ?label .
+    FILTER (fn:contains (smf:lowerCase(?label), "milligray")) .
+    ?unit qudt:conversionMultiplier ?cm1 .
+    ?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+    ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+    ?otherUnit a qudt:Unit .
+    FILTER (?otherUnit != ?unit) .
+    ?otherUnit qudt:conversionMultiplier ?cm2 .
+    ?otherUnit rdfs:label ?otherUnitLabel .
+    BIND ((?cm1/?cm2) AS ?multiplier) .
+    }
+    ORDER BY ?label ?multiplier
+
+...producing output that looks like this:
+
+    To convert	MilliGRAY	into	Kilocalorie per Gram	multiply by	2.390057361376673E-10
+    To convert	MilliGRAY	into	MegaJ PER KiloGM	multiply by	1.0E-9
+    To convert	MilliGRAY	into	CAL_IT PER GM	multiply by	2.388458966274959E-7
+    To convert	MilliGRAY	into	calorieIT per gram (calIT/g)	multiply by	2.388458966274959E-7
+    To convert	MilliGRAY	into	CAL_TH PER GM	multiply by	2.390057361376673E-7
+    To convert	MilliGRAY	into	calorieTH per gram (calTH/g)	multiply by	2.390057361376673E-7
+    To convert	MilliGRAY	into	BTU-IT-PER-lb	multiply by	4.299226139294927E-7
+    To convert	MilliGRAY	into	British Thermal Unit (TH) Per Pound	multiply by	4.30210433032265E-7
+    To convert	MilliGRAY	into	J PER GM	multiply by	1.0E-6
+    To convert	MilliGRAY	into	BTU_IT PER LB_F	multiply by	4.216100966554345E-6
+    To convert	MilliGRAY	into	Gray	multiply by	0.001e0
+    To convert	MilliGRAY	into	Joule per Kilogram	multiply by	0.001e0
+    To convert	MilliGRAY	into	Sievert	multiply by	0.001e0
+    To convert	MilliGRAY	into	Rad	multiply by	0.1e0
+    To convert	MilliGRAY	into	Rem	multiply by	0.1e0
+    To convert	MilliGRAY	into	MilliSV	multiply by	1.0e0
+    To convert	MilliGRAY	into	ERG PER GM	multiply by	10.0e0
+    To convert	MilliGRAY	into	Erg per Gram	multiply by	10.0e0
+    To convert	MilliGRAY	into	MilliR equivalent man	multiply by	3875.968992248062e0
+    To convert	MilliGRAY	into	MilliR	multiply by	INF
+
+None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
+
+## 5. Using Quantity Kinds with Dimensionless Quantities
+
+## 6. A Quantity with multiple units
 Let's say your smart thermostat is even smarter, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
@@ -33,16 +114,6 @@ Let's say your smart thermostat is even smarter, and communicates in both Farenh
     qudt:unit unit:K ;
     qudt:value "295.37"^^qudt:valueUnion ;
     .
-
-## 3. Introducing Quantity Kinds
-
-The QUDT vocabulary contains over a thousand units. The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind answers the question "_What is this measurement and unit a measure of?_" Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). (That last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way). Each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
-
-## 4. Introducing Dimension Vectors (for SI units)
-
-## 5. Unit Conversion in QUDT
-
-## 6. Using Quantity Kinds with Dimensionless Quantities
 
 ## 7. Other Systems of Units
 
