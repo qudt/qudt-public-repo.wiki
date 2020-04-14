@@ -38,6 +38,12 @@ Here is where the power of the QUDT ontology starts to become visible. In the SI
 
 (Note that the choice of what the basic dimensions are could have been different. The SI community could have chosen Electric charge instead of Electric current, for example, in which case the Coulomb would have been the base unit for SI. This is important, because there are other systems of units, such as the CGS-EMU system, and the CGS-ESU system, that made different choices for the base dimensions.)
 
+In QUDT every dimension vector is comprised of each of the above base dimensions and an associated exponent. This way they can be compared easily. An example for the QuantityKindDimensionVector associated with Force is:
+
+    qkdv:A0E0L1I0M1H0T-2D0
+
+where the only non-zero exponents are for L (length), M (mass), and T (time), i.e., M1L1T-2
+
 Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers.
 
 ## 4. Unit Conversion in QUDT
