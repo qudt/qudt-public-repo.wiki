@@ -67,7 +67,7 @@ unit:M
   rdf:type qudt:Unit ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
-  qudt:description "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
+  qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
   qudt:hasQuantityKind quantitykind:Length ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
 .
@@ -76,7 +76,7 @@ In other words,
 - rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
 - qudt:conversionMultiplier . The multiplier to convert to the SI base unit of this quantity kind
 - qudt:conversionOffset . The offset used to convert to the SI base unit of this quantity kind
-- qudt:description . Some sort of description
+- qudt:plainTextDescription . Some sort of description
 - qudt:hasQuantityKind . The appropriate quantity kind for this unit
 - rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
@@ -91,7 +91,7 @@ unit:M
   qudt:code "1090" ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
-  qudt:description "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
+  qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:hasQuantityKind quantitykind:Length ;
   qudt:id "U000E1090" ;
   qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the meter as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 meters per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
