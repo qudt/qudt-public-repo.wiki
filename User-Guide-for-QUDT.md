@@ -13,9 +13,9 @@ This guide attempts to explain how the QUDT model should be used.
 
 [6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
 
-7. A Quantity with multiple units
+[7. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-a-quantity-with-multiple-units)
 
-
+[8. Other Systems of Units]
 
 Please refer to the following architecture diagram for the key QUDT classes.
 
@@ -199,6 +199,6 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
     qudt:value "295.37"^^qudt:valueUnion ;
     .
 
-## 7. Other Systems of Units
+## 8. Other Systems of Units
 
 
