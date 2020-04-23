@@ -110,7 +110,7 @@ Using the base dimensions is how you can determine whether one unit can be conve
 
 Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for a foot (unit:FT) is 0.3048. That is, 1 Foot equals 0.3048 Meters.
 
-(Important caveat: This example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+(Important caveat: This example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
 
 Building on the above discussion of dimension vector leads us to an elegant way to do unit conversions. You start with a given instance of a Unit, find out what QuantityKind it has, and from there, determine its QuantityKindDimensionVector. Then, go back and find out all the QuantityKinds that have that same QuantityKindDimensionVector, and from there find all the Units with those QuantityKinds. Now all you have to do is multiply your starting unit by its conversionMultiplier, and divide the result by the target unit conversionMultiplier. That is the logic behind the following SPARQL query:
 
