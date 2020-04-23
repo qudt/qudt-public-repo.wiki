@@ -1,7 +1,7 @@
 This guide attempts to explain how the QUDT model should be used.
 
 ## Contents
-[1. Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/_edit#1-simple-use-case)
+[1. Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/#1-simple-use-case)
 
 2. Introducing Quantity Kinds
 
