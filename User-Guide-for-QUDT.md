@@ -21,16 +21,46 @@ The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and 
 
 Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated. For example, the following SPARQL query produces 2 quantity kinds associated with the unit unit:A-PER-MilliM:
 
-`    SELECT ?un ?qk`
-    `WHERE {`
-        `BIND (unit:A-PER-MilliM AS ?arg1) .`
-        `?un rdf:type qudt:Unit .`
-        `BIND (afn:localname(?un) AS ?unn) .`
-        `FILTER (?un = ?arg1) .`
-        `?un qudt:hasQuantityKind ?qk`
-    `} ORDER BY ?un`
+    SELECT ?un ?qk
+    WHERE {
+        BIND (unit:A-PER-MilliM AS ?arg1) .
+        ?un rdf:type qudt:Unit .
+        BIND (afn:localname(?un) AS ?unn) .
+        FILTER (?un = ?arg1) .
+        ?un qudt:hasQuantityKind ?qk
+    } ORDER BY ?un
 
-Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
+Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. For example, the following SPARQL query shows the different units associated with the quantity kind quantitykind:Force: 
+
+    SELECT ?qk ?qku
+    WHERE {
+        BIND (quantitykind:Force AS ?arg1) .
+        ?qk rdf:type qudt:QuantityKind .
+        BIND (afn:localname(?qk) AS ?qkn) .
+        FILTER (?qk = ?arg1) .
+        ?qk qudt:applicableUnit ?qku
+    } ORDER BY ?qk
+
+which results in 10 values for ?qku.
+
+Measurements that have the same QuantityKind can often be combined mathematically. For example, you can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. For example, consider the following relationship:
+
+    rectangleCircumference = 2 x length + 2 * width
+
+Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to complete the calculation:
+
+    SELECT ?rectCirc
+    WHERE {
+        BIND (19 AS ?length) .
+        BIND (12 AS ?width) .
+        BIND (unit:IN AS ?arg1) .
+        BIND (unit:CentiM AS ?arg2) .
+        ?arg1  qudt:conversionMultiplier ?cm1 .
+        ?arg2  qudt:conversionMultiplier ?cm2 .
+        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
+    }
+
+produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
 
 ## 3. Introducing Dimension Vectors (for SI units)
 
