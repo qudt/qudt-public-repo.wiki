@@ -19,7 +19,16 @@ Here's the Turtle source code for this:
 
 The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind answers the question "_What is this measurement and unit a measure of?_" Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
 
-Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated.
+Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated. For example, the following SPARQL query produces 2 quantity kinds associated with the unit unit:A-PER-MilliM:
+
+SELECT ?un ?qk
+WHERE {
+     BIND (unit:A-PER-MilliM AS ?arg1) .
+     ?un rdf:type qudt:Unit .
+    BIND (afn:localname(?un) AS ?unn) .
+    FILTER (?un = ?arg1) .
+   ?un qudt:hasQuantityKind ?qk
+} ORDER BY ?un
 
 Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
 
