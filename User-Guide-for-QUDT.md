@@ -1,5 +1,22 @@
 This guide attempts to explain how the QUDT model should be used.
 
+## Contents
+[1. Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/_edit#1-simple-use-case)
+
+2. Introducing Quantity Kinds
+
+3. Introducing Dimension Vectors (for SI units)
+
+4. Unit Conversion in QUDT
+
+5. Calculations with different units
+
+6. Using Quantity Kinds with Dimensionless Quantities
+
+7. A Quantity with multiple units
+
+
+
 Please refer to the following architecture diagram for the key QUDT classes.
 
 ![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png)
@@ -60,25 +77,6 @@ which results in 10 values for ?qku:
     quantitykind:Force	unit:OZ_F
     quantitykind:Force	unit:PDL
     quantitykind:Force	unit:PlanckForce
-
-Measurements that have the same QuantityKind can often be combined mathematically. For example, you can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. For example, consider the following relationship:
-
-    rectangleCircumference = 2 x length + 2 * width
-
-Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to complete the calculation:
-
-    SELECT ?rectCirc
-    WHERE {
-        BIND (19 AS ?length) .
-        BIND (12 AS ?width) .
-        BIND (unit:IN AS ?arg1) .
-        BIND (unit:CentiM AS ?arg2) .
-        ?arg1  qudt:conversionMultiplier ?cm1 .
-        ?arg2  qudt:conversionMultiplier ?cm2 .
-        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
-    }
-
-Note that the query takes advantage of another property of a qudt:Unit, which is qudt:conversionMultiplier. The conversionMultiplier is the multiplication factor needed to convert the unit into the SI equivalent unit. The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
 
 ## 3. Introducing Dimension Vectors (for SI units)
 
@@ -159,9 +157,30 @@ Building on the above discussion of dimension vector leads us to an elegant way 
 
 None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
 
-## 5. Using Quantity Kinds with Dimensionless Quantities
+## 5. Calculations with different units
 
-## 6. A Quantity with multiple units
+Measurements that have the same QuantityKind can often be combined mathematically. For example, you can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. For example, consider the following relationship:
+
+    rectangleCircumference = 2 x length + 2 * width
+
+Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to complete the calculation:
+
+    SELECT ?rectCirc
+    WHERE {
+        BIND (19 AS ?length) .
+        BIND (12 AS ?width) .
+        BIND (unit:IN AS ?arg1) .
+        BIND (unit:CentiM AS ?arg2) .
+        ?arg1  qudt:conversionMultiplier ?cm1 .
+        ?arg2  qudt:conversionMultiplier ?cm2 .
+        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
+    }
+
+The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
+
+## 6. Using Quantity Kinds with Dimensionless Quantities
+
+## 7. A Quantity with multiple units
 Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
