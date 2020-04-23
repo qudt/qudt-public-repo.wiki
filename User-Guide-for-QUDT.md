@@ -15,7 +15,10 @@ This guide attempts to explain how the QUDT model should be used.
 
 [7. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-a-quantity-with-multiple-units)
 
-[8. Other Systems of Units]
+[8. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-other-systems-of-units)
+
+
+
 
 Please refer to the following architecture diagram for the key QUDT classes.
 
