@@ -11,7 +11,7 @@ This guide attempts to explain how the QUDT model should be used.
 
 [5. Calculations with different units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-calculations-with-different-units)
 
-6. Using Quantity Kinds with Dimensionless Quantities
+[6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
 
 7. A Quantity with multiple units
 
