@@ -21,14 +21,14 @@ The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and 
 
 Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated. For example, the following SPARQL query produces 2 quantity kinds associated with the unit unit:A-PER-MilliM:
 
-SELECT ?un ?qk
-WHERE {
-     BIND (unit:A-PER-MilliM AS ?arg1) .
-     ?un rdf:type qudt:Unit .
-    BIND (afn:localname(?un) AS ?unn) .
-    FILTER (?un = ?arg1) .
-   ?un qudt:hasQuantityKind ?qk
-} ORDER BY ?un
+`    SELECT ?un ?qk`
+    `WHERE {`
+        `BIND (unit:A-PER-MilliM AS ?arg1) .`
+        `?un rdf:type qudt:Unit .`
+        `BIND (afn:localname(?un) AS ?unn) .`
+        `FILTER (?un = ?arg1) .`
+        `?un qudt:hasQuantityKind ?qk`
+    `} ORDER BY ?un`
 
 Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths. Conversely, it doesn't make sense to add a length and a temperature - they are of different quantity kinds.
 
