@@ -5,7 +5,7 @@ This guide attempts to explain how the QUDT model should be used.
 
 [2. Introducing Quantity Kinds](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/#2-Introducing-Quantity-Kinds)
 
-3. Introducing Dimension Vectors (for SI units)
+[3. Introducing Dimension Vectors (for SI units)](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#3-introducing-dimension-vectors-for-si-units)
 
 4. Unit Conversion in QUDT
 
