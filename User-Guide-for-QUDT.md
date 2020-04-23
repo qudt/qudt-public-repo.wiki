@@ -156,7 +156,7 @@ Building on the above discussion of dimension vector leads us to an elegant way 
     To convert	MilliGRAY	into	ERG PER GM				multiply by	10.0e0
     To convert	MilliGRAY	into	Erg per Gram				multiply by	10.0e0
     To convert	MilliGRAY	into	MilliR equivalent man			multiply by	3875.968992248062e0
-    To convert	MilliGRAY	into	MilliR					multiply by	INF
+    To convert	MilliGRAY	into	MilliR					multiply by	3875.968992248062e0
 
 None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
 
