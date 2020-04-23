@@ -30,6 +30,12 @@ Every Unit is associated with at least one QuantityKind - sometimes more than on
         ?un qudt:hasQuantityKind ?qk
     } ORDER BY ?un
 
+producing
+
+    un	                qk
+    unit:A-PER-MilliM	quantitykind:LinearElectricCurrent
+    unit:A-PER-MilliM	quantitykind:MagneticFieldStrength
+
 Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. For example, the following SPARQL query shows the different units associated with the quantity kind quantitykind:Force: 
 
     SELECT ?qk ?qku
@@ -41,7 +47,19 @@ Of course, each QuantityKind could be measured in any of several units, such as 
         ?qk qudt:applicableUnit ?qku
     } ORDER BY ?qk
 
-which results in 10 values for ?qku.
+which results in 10 values for ?qku:
+
+    qk	                qku
+    quantitykind:Force	unit:DYN
+    quantitykind:Force	unit:KIP_F
+    quantitykind:Force	unit:KiloGM_F
+    quantitykind:Force	unit:KiloP
+    quantitykind:Force	unit:LB_F
+    quantitykind:Force	unit:MegaLB_F
+    quantitykind:Force	unit:N
+    quantitykind:Force	unit:OZ_F
+    quantitykind:Force	unit:PDL
+    quantitykind:Force	unit:PlanckForce
 
 Measurements that have the same QuantityKind can often be combined mathematically. For example, you can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. For example, consider the following relationship:
 
@@ -60,11 +78,11 @@ Lets say that, for the purposes of discussion, the length is measured in inches 
         BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
     }
 
-produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
+Note that the query takes advantage of another property of a qudt:Unit, which is qudt:conversionMultiplier. The conversionMultiplier is the multiplication factor needed to convert the unit into the SI equivalent unit. The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
 
 ## 3. Introducing Dimension Vectors (for SI units)
 
-Here is where the power of the QUDT ontology starts to become visible. In the SI system of units, all physical measurements can be described in terms of 7 basic dimensions, and the associated base units:
+Here is where the power of the QUDT ontology starts to reveal itself. In the SI system of units, all physical measurements can be described in terms of 7 basic dimensions, and the associated base units:
 
 ### The SI Dimensions and Units
 * Length - meter (m)
@@ -85,7 +103,7 @@ where the only non-zero exponents are for L (length), M (mass), and T (time), i.
 
     qkdv:A0E0L0I0M0H0T0D1
 
-Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers.
+Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, as in our earlier example.
 
 ## 4. Unit Conversion in QUDT
 
