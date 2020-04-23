@@ -179,7 +179,7 @@ Lets say that, for the purposes of discussion, the length is measured in inches 
         BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
     }
 
-The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM but that is trivial.
+The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM.
 
 ## 6. Using Quantity Kinds with Dimensionless Quantities
 
