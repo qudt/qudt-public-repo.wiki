@@ -7,9 +7,9 @@ This guide attempts to explain how the QUDT model should be used.
 
 [3. Introducing Dimension Vectors (for SI units)](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#3-introducing-dimension-vectors-for-si-units)
 
-[4. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-unit-conversion-in-qudt)
+[4. Conversion Multipliers in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-conversion-multipliers-in-qudt)
 
-[5. Calculations with different units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-calculations-with-different-units)
+[5. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-unit-conversion-in-qudt)
 
 [6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
 
@@ -106,13 +106,44 @@ where the only non-zero exponents are for L (length), M (mass), and T (time), i.
 
 Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
 
-## 4. Unit Conversion in QUDT
+## 4. Conversion Multipliers in QUDT
 
-Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for a foot (unit:FT) is 0.3048. That is, 1 Foot equals 0.3048 Meters.
+Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for an inch (unit:IN) is 0.0245. That is, 1 Inch equals 0.0245 Meters.
 
-(Important caveat: This example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. As an example of how to use conversion multipliers in QUDT, consider the following relationship to calculate the circumference of a rectangle:
 
-Building on the above discussion of dimension vector leads us to an elegant way to do unit conversions. You start with a given instance of a Unit, find out what QuantityKind it has, and from there, determine its QuantityKindDimensionVector. Then, go back and find out all the QuantityKinds that have that same QuantityKindDimensionVector, and from there find all the Units with those QuantityKinds. Now all you have to do is multiply your starting unit by its conversionMultiplier, and divide the result by the target unit conversionMultiplier. That is the logic behind the following SPARQL query:
+    rectangleCircumference = 2 x length + 2 * width
+
+Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to calculate the circumference in the base unit of Meters. The essence of the query, after doing some bindings for the values and the unit types, comes down to getting the conversion multipliers for the units and performing the calculation:
+
+    SELECT ?rectCircum
+    WHERE {
+        BIND (19 AS ?length) .
+        BIND (12 AS ?width) .
+        BIND (unit:IN AS ?arg1) .
+        BIND (unit:CentiM AS ?arg2) .
+        ?arg1  qudt:conversionMultiplier ?cm1 .
+        ?arg2  qudt:conversionMultiplier ?cm2 .
+        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCircum) .
+    }
+
+The query above produces the value of 1.2052, which is now in SI units of meter (M). Of course, we could add another last line (e.g., `BIND ((?rectCircum / ?cm1) AS ?rectCircumIN) .`, which produces `47.44881 in`, or `BIND ((?rectCircum / ?cm2) AS ?rectCircumCentiM) .`, which produces `120.52 cm`) to the query to return the circumference in either inches or centimeters, respectively. Alternatively, we could have just converted one of the two (length or width) to the other before calculating the circumference.
+
+## 5. Unit Conversion Example in QUDT
+
+Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+
+The approach we will use is shown in the following pseudocode:
+
+    1. start with a given instance of a Unit
+       1.1 find out what QuantityKind it has
+           1.1.1 determine its QuantityKindDimensionVector
+       1.2 find out all the QuantityKinds that have that same QuantityKindDimensionVector
+       1.3 find all the Units with those QuantityKinds
+    2. multiply your starting unit by its conversionMultiplier
+       2.1 divide the result by the target unit conversionMultiplier
+
+That is the logic behind the following SPARQL query:
 
     PREFIX qudt: http://qudt.org/schema/qudt/
     PREFIX rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -137,7 +168,7 @@ Building on the above discussion of dimension vector leads us to an elegant way 
     }
     ORDER BY ?label ?multiplier
 
-...producing output that looks like this:
+Executing this query produces output that looks like this:
 
     To convert	MilliGRAY	into	Kilocalorie per Gram			multiply by	2.390057361376673E-10
     To convert	MilliGRAY	into	MegaJ PER KiloGM			multiply by	1.0E-9
@@ -162,30 +193,10 @@ Building on the above discussion of dimension vector leads us to an elegant way 
 
 None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
 
-## 5. Calculations with different units
-
-Measurements that have the same QuantityKind can often be combined mathematically. For example, you can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. For example, consider the following relationship:
-
-    rectangleCircumference = 2 x length + 2 * width
-
-Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to complete the calculation:
-
-    SELECT ?rectCirc
-    WHERE {
-        BIND (19 AS ?length) .
-        BIND (12 AS ?width) .
-        BIND (unit:IN AS ?arg1) .
-        BIND (unit:CentiM AS ?arg2) .
-        ?arg1  qudt:conversionMultiplier ?cm1 .
-        ?arg2  qudt:conversionMultiplier ?cm2 .
-        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCirc) .
-    }
-
-The query above produces the value of 1.2052, which now in SI units of meter (M). Of course, we could add another line to return the circumference in either IN or CentiM.
-
 ## 6. Using Quantity Kinds with Dimensionless Quantities
 
 ## 7. A Quantity with multiple units
+
 Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
