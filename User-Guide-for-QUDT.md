@@ -9,7 +9,7 @@ This guide attempts to explain how the QUDT model should be used.
 
 [4. Conversion Multipliers in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-conversion-multipliers-in-qudt)
 
-[5. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-unit-conversion-in-qudt)
+[5. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-unit-conversion-example-in-qudt)
 
 [6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
 
