@@ -18,7 +18,7 @@ This guide attempts to explain how the QUDT model should be used.
 [8. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-other-systems-of-units)
 
 
-Please refer to the following architecture diagram for the key QUDT classes.
+Please refer to the following architecture diagram for the key QUDT classes (the QUDT architecture overview can be read <A HREF="http://www.qudt.org/pages/QUDToverviewPage.html">here</A>.
 
 ![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png)
 
