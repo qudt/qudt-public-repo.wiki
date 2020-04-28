@@ -18,14 +18,13 @@ This guide attempts to explain how the QUDT model should be used.
 [8. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-other-systems-of-units)
 
 
-
-
 Please refer to the following architecture diagram for the key QUDT classes.
 
 ![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png)
 
 ## 1. Simple use case
-Let's suppose you have a smart thermostat and it generates a digital signal for the temperature setting in degrees Fahrenheit. You could name the QUDT Quantity something like wiki-examples:MyThermostatSetting. The Quantity instance is yours - you can name it whatever you want, but in a professional/interoperability scenario the name might include the location of the thermostat. One way or another, the name establishes the context of the number you are storing. For the simple case, the Quantity instance has a property qudt:value, which you could assign a value of 72. The Quantity instance also points to an instance of qudt:Unit called [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F). 
+
+Let's suppose you have a smart thermostat and it generates a digital signal for the temperature setting in degrees Fahrenheit. You could name the QUDT Quantity something like wiki-examples:MyThermostatSetting. The Quantity instance is yours - you can name it whatever you want, but in a professional/interoperability scenario the name might include other information, such as the location of the thermostat. One way or another, the name establishes the context of the value you are storing. For the simple case, the Quantity instance has a property qudt:value, which you could assign the integer 72. The Quantity instance also points to an instance of qudt:Unit called [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F). 
 
 Here's the Turtle source code for this:
 
@@ -35,9 +34,44 @@ Here's the Turtle source code for this:
     qudt:value "72"^^qudt:valueUnion ;
     .
 
+The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through a DimensionVector:
+
+    SELECT ?un ?unl
+    WHERE {
+        BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
+        ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
+        BIND (afn:localname(?dv) AS ?dvn) .
+        FILTER (fn:contains(fn:upper-case(?dvn), fn:upper-case(?arg1))) .
+        ?qk qudt:hasDimensionVector ?dv .
+        ?un qudt:hasQuantityKind ?qk .
+        ?un rdfs:label ?unl .
+    } ORDER BY ?un
+
+which produces the following:
+
+    un                          unl
+    unit:DYN                    Dyne
+    unit:KIP_F                  Kip
+    unit:KiloEV-PER-MicroM      Kilo Electron Volt per Micrometer
+    unit:KiloGM_F               Kilogram Force
+    unit:KiloN                  KiloN
+    unit:KiloP                  Kilopond
+    unit:KiloPOND               KiloPOND
+    unit:LB_F                   Pound Force
+    unit:MegaEV-PER-CentiM      Mega Electron Volt per Centimeter
+    unit:MegaLB_F               Mega Pound Force
+    unit:MegaN                  MegaN
+    unit:MicroN                 MicroN
+    unit:MilliN                 MilliN
+    unit:N                      Newton
+    unit:OZ_F                   Imperial Ounce Force
+    unit:PDL                    Poundal
+    unit:PlanckForce            Planck Force
+    unit:TON_F_US               TON_F_US
+
 ## 2. Introducing Quantity Kinds
 
-The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind answers the question "_What is this measurement and unit a measure of?_" Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
+The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind is just that: a kind, and answers the question "_What is this measurement and unit a measure of?_". Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
 
 Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated. For example, the following SPARQL query produces 2 quantity kinds associated with the unit unit:A-PER-MilliM:
 
@@ -50,7 +84,7 @@ Every Unit is associated with at least one QuantityKind - sometimes more than on
         ?un qudt:hasQuantityKind ?qk
     } ORDER BY ?un
 
-producing
+which produces the following:
 
     un	                qk
     unit:A-PER-MilliM	quantitykind:LinearElectricCurrent
@@ -69,17 +103,18 @@ Of course, each QuantityKind could be measured in any of several units, such as 
 
 which results in 10 values for ?qku:
 
-    qk	                qku
-    quantitykind:Force	unit:DYN
-    quantitykind:Force	unit:KIP_F
-    quantitykind:Force	unit:KiloGM_F
-    quantitykind:Force	unit:KiloP
-    quantitykind:Force	unit:LB_F
-    quantitykind:Force	unit:MegaLB_F
-    quantitykind:Force	unit:N
-    quantitykind:Force	unit:OZ_F
-    quantitykind:Force	unit:PDL
-    quantitykind:Force	unit:PlanckForce
+    qk			qku			qkl
+    quantitykind:Force	unit:DYN		Dyne
+    quantitykind:Force	unit:OZ_F		Imperial Ounce Force
+    quantitykind:Force	unit:KiloGM_F		Kilogram Force
+    quantitykind:Force	unit:KiloP		Kilopond
+    quantitykind:Force	unit:KIP_F		Kip
+    quantitykind:Force	unit:MegaLB_F		Mega Pound Force
+    quantitykind:Force	unit:N			Newton
+    quantitykind:Force	unit:PlanckForce	Planck Force
+    quantitykind:Force	unit:LB_F		Pound Force
+    quantitykind:Force	unit:PDL		Poundal
+
 
 ## 3. Introducing Dimension Vectors (for SI units)
 
