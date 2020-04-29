@@ -2,7 +2,7 @@
 
 [Introductory user guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT)
 
-[Advanced user guide](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide) (under development)
+[Advanced user guide](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide)
 
 # Submission Guides
 
