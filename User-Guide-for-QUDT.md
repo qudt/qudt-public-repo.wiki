@@ -234,6 +234,10 @@ A whole category of units are actually dimensionless, and QUDT has a specific mo
 
 To address this need, unit:PERCENT_RH has an additional property, qudt:hasContextualQuantityKind, that points to quantitykind:PressureRatio. quantitykind:PressureRatio has a dimensionality that is the result of a combination of other quantity kinds. In this specific case, it is the ratio of two pressures. quantitykind:PressureRatio points to the dimension vector of qkdv:A0E0L0I0M0H0T0D1 (the dimensionless dimension vector), but it also has two other properties, qudt:qkdvDenominator and qudt:qkdvNumerator. In this example, they are both populated with qkdv:A0E0L-1I0M1H0T-2D0, the dimension vector for a pressure. Using this pattern, the model captures the fact that unit:PERCENT_RH is dimensionless, but also that it derives from the ratio of two pressures.
 
+Here's a diagram that shows the final result:
+
+![Relative Humidity Example](https://github.com/qudt/qudt-public-repo/wiki/PERCENT_RHDiagram.png)
+
 Most of the ContextualQuantityKind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
 
 ## 7. A Quantity with multiple units
