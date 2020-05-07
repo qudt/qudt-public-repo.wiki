@@ -104,6 +104,7 @@ quantitykind:AbsorbedDose
   rdf:type qudt:QuantityKind ;
   qudt:applicableUnit unit:RAD_R ;
   qudt:hasDimensionVector <http://qudt.org/vocab/dimension/A0E0L2I0M0H0T-2D0> ;
+  qudt:plainTextDescription "Absorbed Dose (also known as Total Ionizing Dose, TID) is a measure of the energy deposited in a medium by ionizing radiation. It is equal to the energy deposited per unit mass of medium, and so has the unit J/kg, which is given the special name Gray (Gy)." ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;
   rdfs:label "Absorbed Dose" ;
   skos:broader quantitykind:SpecificEnergy ;
@@ -113,7 +114,7 @@ In other words,
 - rdf:type . qudt:QuantityKind, and optionally any other qudt class names in the QuantityKind class hierarchy
 - qudt:applicableUnit . The unit associated with this quantity kind
 - qudt:hasDimensionVector . The system-of-quantities agnostic dimensions associated with this quantity kind
-- qudt:description . Some sort of description
+- qudt:plainTextDescription . Some sort of description
 - rtfs:label . The appropriate label for this quantitykind
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
 - skos:broader . Required if this is a subtype of another quantity
@@ -123,7 +124,6 @@ There are additional recommended properties, shown in this excerpt:
 quantitykind:AbsorbedDose
   rdf:type qudt:QuantityKind ;
   qudt:applicableUnit unit:RAD_R ;
-  qudt:description "\"Absorbed Dose\" (also known as Total Ionizing Dose, TID) is a measure of the energy deposited in a medium by ionizing radiation. It is equal to the energy deposited per unit mass of medium, and so has the unit \\(J/kg\\), which is given the special name Gray (\\(Gy\\))."^^rdf:HTML ;
   qudt:hasDimensionVector <http://qudt.org/vocab/dimension/A0E0L2I0M0H0T-2D0> ;
   qudt:symbol "D" ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;

@@ -1,0 +1,261 @@
+This guide attempts to explain how the QUDT model should be used.
+
+## Contents
+[1. Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/#1-simple-use-case)
+
+[2. Introducing Quantity Kinds](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT/#2-Introducing-Quantity-Kinds)
+
+[3. Introducing Dimension Vectors (for SI units)](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#3-introducing-dimension-vectors-for-si-units)
+
+[4. Conversion Multipliers in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-conversion-multipliers-in-qudt)
+
+[5. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-unit-conversion-example-in-qudt)
+
+[6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
+
+[7. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-a-quantity-with-multiple-units)
+
+[8. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-other-systems-of-units)
+
+
+Please refer to the following architecture diagram for the key QUDT classes (the QUDT architecture overview can be read <A HREF="http://www.qudt.org/pages/QUDToverviewPage.html">here</A>.
+
+![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png)
+
+## 1. Simple use case
+
+Let's suppose you have a smart thermostat and it generates a digital signal for the temperature setting in degrees Fahrenheit. You could name the QUDT Quantity something like wiki-examples:MyThermostatSetting. The Quantity instance is yours - you can name it whatever you want, but in a professional/interoperability scenario the name might include other information, such as the location of the thermostat. One way or another, the name establishes the context of the value you are storing. For the simple case, the Quantity instance has a property qudt:value, which you could assign the integer 72. The Quantity instance also points to an instance of qudt:Unit called [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F). 
+
+Here's the Turtle source code for this:
+
+    wiki-examples:MyThermostatSetting
+    rdf:type qudt:Quantity ;
+    qudt:unit unit:DEG_F ;
+    qudt:value "72"^^qudt:valueUnion ;
+    .
+
+The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through a DimensionVector:
+
+    SELECT ?un ?unl
+    WHERE {
+        BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
+        ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
+        BIND (afn:localname(?dv) AS ?dvn) .
+        FILTER (fn:contains(fn:upper-case(?dvn), fn:upper-case(?arg1))) .
+        ?qk qudt:hasDimensionVector ?dv .
+        ?un qudt:hasQuantityKind ?qk .
+        ?un rdfs:label ?unl .
+    } ORDER BY ?un
+
+which produces the following:
+
+    un                          unl
+    unit:DYN                    Dyne
+    unit:KIP_F                  Kip
+    unit:KiloEV-PER-MicroM      Kilo Electron Volt per Micrometer
+    unit:KiloGM_F               Kilogram Force
+    unit:KiloN                  KiloN
+    unit:KiloP                  Kilopond
+    unit:KiloPOND               KiloPOND
+    unit:LB_F                   Pound Force
+    unit:MegaEV-PER-CentiM      Mega Electron Volt per Centimeter
+    unit:MegaLB_F               Mega Pound Force
+    unit:MegaN                  MegaN
+    unit:MicroN                 MicroN
+    unit:MilliN                 MilliN
+    unit:N                      Newton
+    unit:OZ_F                   Imperial Ounce Force
+    unit:PDL                    Poundal
+    unit:PlanckForce            Planck Force
+    unit:TON_F_US               TON_F_US
+
+## 2. Introducing Quantity Kinds
+
+The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind is just that: a kind, and answers the question "_What is this measurement and unit a measure of?_". Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
+
+Every Unit is associated with at least one QuantityKind - sometimes more than one if there are different ways people refer to a QuantityKind, but usually just one. You don't need to populate that link, it is already populated. For example, the following SPARQL query produces 2 quantity kinds associated with the unit unit:A-PER-MilliM:
+
+    SELECT ?un ?qk
+    WHERE {
+        BIND (unit:A-PER-MilliM AS ?arg1) .
+        ?un rdf:type qudt:Unit .
+        BIND (afn:localname(?un) AS ?unn) .
+        FILTER (?un = ?arg1) .
+        ?un qudt:hasQuantityKind ?qk
+    } ORDER BY ?un
+
+which produces the following:
+
+    un	                qk
+    unit:A-PER-MilliM	quantitykind:LinearElectricCurrent
+    unit:A-PER-MilliM	quantitykind:MagneticFieldStrength
+
+Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. For example, the following SPARQL query shows the different units associated with the quantity kind quantitykind:Force: 
+
+    SELECT ?qk ?qku
+    WHERE {
+        BIND (quantitykind:Force AS ?arg1) .
+        ?qk rdf:type qudt:QuantityKind .
+        BIND (afn:localname(?qk) AS ?qkn) .
+        FILTER (?qk = ?arg1) .
+        ?qk qudt:applicableUnit ?qku
+    } ORDER BY ?qk
+
+which results in 10 values for ?qku:
+
+    qk			qku			qkl
+    quantitykind:Force	unit:DYN		Dyne
+    quantitykind:Force	unit:OZ_F		Imperial Ounce Force
+    quantitykind:Force	unit:KiloGM_F		Kilogram Force
+    quantitykind:Force	unit:KiloP		Kilopond
+    quantitykind:Force	unit:KIP_F		Kip
+    quantitykind:Force	unit:MegaLB_F		Mega Pound Force
+    quantitykind:Force	unit:N			Newton
+    quantitykind:Force	unit:PlanckForce	Planck Force
+    quantitykind:Force	unit:LB_F		Pound Force
+    quantitykind:Force	unit:PDL		Poundal
+
+
+## 3. Introducing Dimension Vectors (for SI units)
+
+Here is where the power of the QUDT ontology starts to reveal itself. In the SI system of units, all physical measurements can be described in terms of 7 basic dimensions, and the associated base units:
+
+### The SI Dimensions and Units
+* Length - meter (m)
+* Time - second (s)
+* Amount of substance - mole (mole)
+* Electric current - ampere (A)
+* Temperature - kelvin (K)
+* Luminous intensity - candela (cd)
+* Mass - kilogram (kg)
+
+(Note that the choice of what the basic dimensions are could have been different. The SI community could have chosen Electric charge instead of Electric current, for example, in which case the Coulomb would have been the base unit for SI. This is important, because there are other systems of units, such as the CGS-EMU system, and the CGS-ESU system, that made different choices for the base dimensions.)
+
+In QUDT every dimension vector is comprised of each of the above base dimensions and an associated exponent. This way they can be compared easily. An example for the QuantityKindDimensionVector associated with Force is:
+
+    qkdv:A0E0L1I0M1H0T-2D0
+
+where the only non-zero exponents are for L (length), M (mass), and T (time), i.e., M1L1T-2. (Please note that in QUDT we add a coefficient for dimensionless quantity kinds. This is the last item, D, in the example above. When a quantity kind is dimensionless all the base units will have zero exponents except D. An example of a dimensionless quantity kind is [TemperatureRatio](http://qudt.org/vocab/quantitykind/TemperatureRatio):
+
+    qkdv:A0E0L0I0M0H0T0D1
+
+Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
+
+## 4. Conversion Multipliers in QUDT
+
+Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for an inch (unit:IN) is 0.0245. That is, 1 Inch equals 0.0245 Meters.
+
+Measurements that have the same QuantityKind can often be combined mathematically. You can add two lengths, once you accommodate their conversion multipliers, but it doesn't make sense to add a length and a temperature - they are of different quantity kinds. As an example of how to use conversion multipliers in QUDT, consider the following relationship to calculate the circumference of a rectangle:
+
+    rectangleCircumference = 2 x length + 2 * width
+
+Lets say that, for the purposes of discussion, the length is measured in inches (IN) and the width is measured in centimeters (CentiM). Then if the length is 19 and the width is 12 we could use the following to calculate the circumference in the base unit of Meters. The essence of the query, after doing some bindings for the values and the unit types, comes down to getting the conversion multipliers for the units and performing the calculation:
+
+    SELECT ?rectCircum
+    WHERE {
+        BIND (19 AS ?length) .
+        BIND (12 AS ?width) .
+        BIND (unit:IN AS ?arg1) .
+        BIND (unit:CentiM AS ?arg2) .
+        ?arg1  qudt:conversionMultiplier ?cm1 .
+        ?arg2  qudt:conversionMultiplier ?cm2 .
+        BIND (((2 * ?length * ?cm1) + (2 * ?width * ?cm2)) AS ?rectCircum) .
+    }
+
+The query above produces the value of 1.2052, which is now in SI units of meter (M). Of course, we could add another last line (e.g., `BIND ((?rectCircum / ?cm1) AS ?rectCircumIN) .`, which produces `47.44881 in`, or `BIND ((?rectCircum / ?cm2) AS ?rectCircumCentiM) .`, which produces `120.52 cm`) to the query to return the circumference in either inches or centimeters, respectively. Alternatively, we could have just converted one of the two (length or width) to the other before calculating the circumference.
+
+## 5. Unit Conversion Example in QUDT
+
+Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+
+The approach we will use is shown in the following pseudocode:
+
+    1. start with a given instance of a Unit
+       1.1 find out what QuantityKind it has
+           1.1.1 determine its QuantityKindDimensionVector
+       1.2 find out all the QuantityKinds that have that same QuantityKindDimensionVector
+       1.3 find all the Units with those QuantityKinds
+    2. multiply your starting unit by its conversionMultiplier
+       2.1 divide the result by the target unit conversionMultiplier
+
+That is the logic behind the following SPARQL query:
+
+    PREFIX qudt: http://qudt.org/schema/qudt/
+    PREFIX rdfs: http://www.w3.org/2000/01/rdf-schema#
+    PREFIX smf: http://topbraid.org/sparqlmotionfunctions#
+    PREFIX fn: http://www.w3.org/2005/xpath-functions#
+    SELECT DISTINCT ?toConvert ?label ?into ?otherUnitLabel ?multiplyBy ?multiplier
+    WHERE {
+    BIND ("To convert" AS ?toConvert) .
+    BIND ("into" AS ?into) .
+    BIND ("multiply by" AS ?multiplyBy) .
+    ?unit a qudt:Unit .
+    ?unit rdfs:label ?label .
+    FILTER (fn:contains (smf:lowerCase(?label), "milligray")) .
+    ?unit qudt:conversionMultiplier ?cm1 .
+    ?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+    ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+    ?otherUnit a qudt:Unit .
+    FILTER (?otherUnit != ?unit) .
+    ?otherUnit qudt:conversionMultiplier ?cm2 .
+    ?otherUnit rdfs:label ?otherUnitLabel .
+    BIND ((?cm1/?cm2) AS ?multiplier) .
+    }
+    ORDER BY ?label ?multiplier
+
+Executing this query produces output that looks like this:
+
+    To convert	MilliGRAY	into	Kilocalorie per Gram			multiply by	2.390057361376673E-10
+    To convert	MilliGRAY	into	MegaJ PER KiloGM			multiply by	1.0E-9
+    To convert	MilliGRAY	into	CAL_IT PER GM				multiply by	2.388458966274959E-7
+    To convert	MilliGRAY	into	calorieIT per gram (calIT/g)		multiply by	2.388458966274959E-7
+    To convert	MilliGRAY	into	CAL_TH PER GM				multiply by	2.390057361376673E-7
+    To convert	MilliGRAY	into	calorieTH per gram (calTH/g)		multiply by	2.390057361376673E-7
+    To convert	MilliGRAY	into	BTU-IT-PER-lb				multiply by	4.299226139294927E-7
+    To convert	MilliGRAY	into	British Thermal Unit (TH) Per Pound	multiply by	4.30210433032265E-7
+    To convert	MilliGRAY	into	J PER GM				multiply by	1.0E-6
+    To convert	MilliGRAY	into	BTU_IT PER LB_F				multiply by	4.216100966554345E-6
+    To convert	MilliGRAY	into	Gray					multiply by	0.001e0
+    To convert	MilliGRAY	into	Joule per Kilogram			multiply by	0.001e0
+    To convert	MilliGRAY	into	Sievert					multiply by	0.001e0
+    To convert	MilliGRAY	into	Rad					multiply by	0.1e0
+    To convert	MilliGRAY	into	Rem					multiply by	0.1e0
+    To convert	MilliGRAY	into	MilliSV					multiply by	1.0e0
+    To convert	MilliGRAY	into	ERG PER GM				multiply by	10.0e0
+    To convert	MilliGRAY	into	Erg per Gram				multiply by	10.0e0
+    To convert	MilliGRAY	into	MilliR equivalent man			multiply by	3875.968992248062e0
+    To convert	MilliGRAY	into	MilliR					multiply by	3875.968992248062e0
+
+None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
+
+## 6. Using Quantity Kinds with Dimensionless Quantities
+
+A whole category of units are actually dimensionless, and QUDT has a specific modeling pattern to handle these. Think about the unit "relative humidity" which is generally expressed as a percentage. In QUDT, the instance is unit:PERCENT_RH. Strictly speaking, the unit is a dimensionless number, so the associated quantity kind in this case is quantitykind:DimensionlessRatio. But this doesn't fully capture the semantics of relative humidity, because it is actually the ratio of two partial pressures, and the dimensions cancel out because of the ratio. It is important to capture this, because it would be nonsensical to compare a relative humidity percentage with a savings account yield percentage, even though they are both just nondimensional percentages.
+
+To address this need, unit:PERCENT_RH has an additional property, qudt:hasContextualQuantityKind, that points to quantitykind:PressureRatio. quantitykind:PressureRatio has a dimensionality that is the result of a combination of other quantity kinds. In this specific case, it is the ratio of two pressures. quantitykind:PressureRatio points to the dimension vector of qkdv:A0E0L0I0M0H0T0D1 (the dimensionless dimension vector), but it also has two other properties, qudt:qkdvDenominator and qudt:qkdvNumerator. In this example, they are both populated with qkdv:A0E0L-1I0M1H0T-2D0, the dimension vector for a pressure. Using this pattern, the model captures the fact that unit:PERCENT_RH is dimensionless, but also that it derives from the ratio of two pressures.
+
+Most of the ContextualQuantityKind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
+
+## 7. A Quantity with multiple units
+
+Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when it has multiple values. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the diagram above. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
+
+    wiki-examples:MySmarterThermostatSetting
+    a qudt:Quantity ;
+    qudt:quantityValue wiki-examples:FarenheitSetting ;
+    qudt:quantityValue wiki-examples:KelvinSetting ;
+    .
+    wiki-examples:FarenheitSetting
+    rdf:type qudt:QuantityValue ;
+    qudt:unit unit:DEG_F ;
+    qudt:value "72"^^qudt:valueUnion ;
+    .
+    wiki-examples:KelvinSetting
+    rdf:type qudt:QuantityValue ;
+    qudt:unit unit:K ;
+    qudt:value "295.37"^^qudt:valueUnion ;
+    .
+
+## 8. Other Systems of Units
+
+

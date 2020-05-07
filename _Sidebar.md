@@ -1,0 +1,17 @@
+# User Guides
+
+[Introductory user guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT)
+
+[Advanced user guide](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide)
+
+# Submission Guides
+
+[Unit Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines)
+
+[Quantity Kind Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/QuantityKind-Vocabulary-Submission-Guidelines)
+
+[Dimension Vector Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/DimensionVector-Vocabulary-Submission-Guidelines)
+
+# Best Practices Guides for QUDT
+
+[Good Git Practices](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
