@@ -34,41 +34,6 @@ Here's the Turtle source code for this:
     qudt:value "72"^^qudt:valueUnion ;
     .
 
-The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through a DimensionVector:
-
-    SELECT ?un ?unl
-    WHERE {
-        BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
-        ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
-        BIND (afn:localname(?dv) AS ?dvn) .
-        FILTER (fn:contains(fn:upper-case(?dvn), fn:upper-case(?arg1))) .
-        ?qk qudt:hasDimensionVector ?dv .
-        ?un qudt:hasQuantityKind ?qk .
-        ?un rdfs:label ?unl .
-    } ORDER BY ?un
-
-which produces the following:
-
-    un                          unl
-    unit:DYN                    Dyne
-    unit:KIP_F                  Kip
-    unit:KiloEV-PER-MicroM      Kilo Electron Volt per Micrometer
-    unit:KiloGM_F               Kilogram Force
-    unit:KiloN                  KiloN
-    unit:KiloP                  Kilopond
-    unit:KiloPOND               KiloPOND
-    unit:LB_F                   Pound Force
-    unit:MegaEV-PER-CentiM      Mega Electron Volt per Centimeter
-    unit:MegaLB_F               Mega Pound Force
-    unit:MegaN                  MegaN
-    unit:MicroN                 MicroN
-    unit:MilliN                 MilliN
-    unit:N                      Newton
-    unit:OZ_F                   Imperial Ounce Force
-    unit:PDL                    Poundal
-    unit:PlanckForce            Planck Force
-    unit:TON_F_US               TON_F_US
-
 ## 2. Introducing Quantity Kinds
 
 The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind is just that: a kind, and answers the question "_What is this measurement and unit a measure of?_". Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
@@ -139,7 +104,44 @@ where the only non-zero exponents are for L (length), M (mass), and T (time), i.
 
     qkdv:A0E0L0I0M0H0T0D1
 
-Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
+Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). 
+
+The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through the DimensionVector:
+
+    SELECT ?un ?unl
+    WHERE {
+        BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
+        ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
+        BIND (afn:localname(?dv) AS ?dvn) .
+        FILTER (fn:contains(fn:upper-case(?dvn), fn:upper-case(?arg1))) .
+        ?qk qudt:hasDimensionVector ?dv .
+        ?un qudt:hasQuantityKind ?qk .
+        ?un rdfs:label ?unl .
+    } ORDER BY ?un
+
+which produces the following:
+
+    un                          unl
+    unit:DYN                    Dyne
+    unit:KIP_F                  Kip
+    unit:KiloEV-PER-MicroM      Kilo Electron Volt per Micrometer
+    unit:KiloGM_F               Kilogram Force
+    unit:KiloN                  KiloN
+    unit:KiloP                  Kilopond
+    unit:KiloPOND               KiloPOND
+    unit:LB_F                   Pound Force
+    unit:MegaEV-PER-CentiM      Mega Electron Volt per Centimeter
+    unit:MegaLB_F               Mega Pound Force
+    unit:MegaN                  MegaN
+    unit:MicroN                 MicroN
+    unit:MilliN                 MilliN
+    unit:N                      Newton
+    unit:OZ_F                   Imperial Ounce Force
+    unit:PDL                    Poundal
+    unit:PlanckForce            Planck Force
+    unit:TON_F_US               TON_F_US
+
+Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
 
 ## 4. Conversion Multipliers in QUDT
 
