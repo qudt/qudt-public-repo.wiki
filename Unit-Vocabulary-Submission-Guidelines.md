@@ -46,6 +46,8 @@ Number directly after a unit denotes that unit raised to the power of the number
       
     c) There can be only 1 -PER- per qname
 
+    (For a discussion using a contributor's example, see [Issue #129](https://github.com/qudt/qudt-public-repo/issues/129))
+
 * Rule 5: Order of Operations
 
 The rules above should be applied (and interpreted) in the following order:
