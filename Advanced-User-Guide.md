@@ -1,3 +1,15 @@
+## Connecting your application to the QUDT ontology
+
+The controlled vocabularies for units, quantity kinds, quantities, and quantity kind dimension vectors provide a rich set of terms to use in many settings. However, the terms are all instances of those classes. How do you actually create and connect your own measurements and other numerical information to the model?
+
+The answer is to use a subClass of the qudt:Quantity class called qudt:ExtrinsicQuantity. This class is there so that your application can make instances for whatever purpose. Here is a more complete example than the one in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT).
+
+You are building a schedule for your thermostat settings. You want a daytime setting and a nighttime setting. Here's the code for the instances, and a diagram:
+
+
+
+
+
 ## Customizing the QUDT ontology
 
 Some users have expressed a desire to tweak the behavior of the QUDT ontology. To support this, we have built an extension mechanism that works as follows:
