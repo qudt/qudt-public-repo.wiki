@@ -1,38 +1,3 @@
-## Connecting your application to the QUDT ontology
-
-The controlled vocabularies for units, quantity kinds, quantities, and quantity kind dimension vectors provide a rich set of terms to use in many settings. However, the terms are all instances of those classes. How do you actually create and connect your own measurements and other numerical information to the model? After all, you want to make instances that hold your numerical data. What if you don't find a defined qudt:Quantity that is specific enough for your needs? 
-
-The answer is to use a subClass of the qudt:Quantity class called qudt:ExtrinsicQuantity. This class is there so that you can define contextual quantity instances that are specializations of the controlled QUDT vocabulary terms. In our example, you might want to talk about ThermostatSetting as a specialized quantity. It is still associated with the qudt:Temperature quantity kind, but adds some context.
-
-So, here is a repeat example of the [simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case).
-
-You are building a schedule for your thermostat settings. You want a daytime setting and a nighttime setting. Here's the code for the instances, and a diagram:
-
-```
-ex:ThermostatSetting
-  rdf:type qudt:ExtrinsicQuantity ;
-  qudt:hasQuantityKind quantitykind:Temperature ;
-  rdfs:label "Thermostat setting" ;
-.
-ex:DaytimeSettingSummer2020
-  rdf:type qudt:ExtrinsicQuantity ;
-  qudt:definedAs ex:ThermostatSetting ;
-  qudt:unit unit:DEG_F ;
-  qudt:value "68"^^qudt:valueUnion ;
-  rdfs:label "Daytime thermostat setting" ;
-.
-ex:NighttimeSettingSummer2020
-  rdf:type qudt:ExtrinsicQuantity ;
-  qudt:definedAs ex:ThermostatSetting ;
-  qudt:unit unit:DEG_F ;
-  qudt:value "62"^^qudt:valueUnion ;
-  rdfs:label "Nighttime thermostat setting" ;
-.
-```
-
-
-
-
 
 ## Customizing the QUDT ontology
 
