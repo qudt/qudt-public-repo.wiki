@@ -4,7 +4,7 @@ The controlled vocabularies for units, quantity kinds, quantities, and quantity 
 
 The answer is to use a subClass of the qudt:Quantity class called qudt:ExtrinsicQuantity. This class is there so that you can define contextual quantity instances that are specializations of the controlled QUDT vocabulary terms. In our example, you might want to talk about ThermostatSetting as a specialized quantity. It is still associated with the qudt:Temperature quantity kind, but adds some context.
 
-So, here is a repeat example of the one in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT).
+So, here is a repeat example of the [simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case).
 
 You are building a schedule for your thermostat settings. You want a daytime setting and a nighttime setting. Here's the code for the instances, and a diagram:
 
