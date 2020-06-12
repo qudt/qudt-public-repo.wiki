@@ -43,7 +43,7 @@ example-schema:MyQuantityKind
   rdfs:subClassOf qudt:UserQuantityKind ;
 .
 ```
-The main reason to define your own subClass is so that your URIs don't collide with anybody else's.
+(The main reason to define your own subClass is so that your URIs don't collide with anybody else's.)
 
 In the data file:
 ```
@@ -57,6 +57,7 @@ wiki-examples:TriplePointTemperature
 
 The qudt:hasQuantityKind property allows your new quantity kind to be "plugged in" to the QUDT population, with the appropriate dimension vectors, etc. The skos:broader property further asserts that your new quantity kind is a specialization of quantitykind:Temperature (rather than, say, just your own alias).
 
+Now you can proceed to store instances of quantities that have values and units, as before.
 
 
 
