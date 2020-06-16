@@ -72,6 +72,7 @@ myMeasurements:TriplePoint_Propane
 .
 ```
 
+![Triple point diagram](https://github.com/qudt/qudt-public-repo/wiki/Triple-point-diagram.png)
 
 The qudt:hasQuantityKind property allows your new quantity kind to be "plugged in" to the QUDT population, with the appropriate dimension vectors, etc. The skos:broader property further asserts that your new quantity kind is a specialization of quantitykind:Temperature (rather than, say, just your own alias).
 
