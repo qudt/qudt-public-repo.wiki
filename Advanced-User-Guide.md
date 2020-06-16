@@ -22,6 +22,8 @@ myQuantityKinds:TriplePointTemperature
 .
 ```
 
+The qudt:hasQuantityKind property allows your new quantity kind to be "plugged in" to the QUDT population, with the appropriate dimension vectors, etc. The skos:broader property further asserts that your new quantity kind is a specialization of quantitykind:Temperature (rather than, say, just your own alias).
+
 You could also define your own Quantity subClass for your measurements - let's call it MeasuredTriplePoint. You will make instances of this class when you store measurements. (As in the [Simple Use Case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case), you could just directly make instances of qudt:Quantity, but it might be harder to deal with them as a set that way).
 
 ```
@@ -45,11 +47,7 @@ myMeasurements:TriplePoint_Propane
 ```
 
 ![Triple point diagram](https://github.com/qudt/qudt-public-repo/wiki/Triple-point-diagram.png)
-
-The qudt:hasQuantityKind property that points from myQuantityKinds:TriplePointTemperature to quantitykind:Temperature allows your new quantity kind to be "plugged in" to the QUDT population, with the appropriate dimension vectors, etc. The skos:broader property further asserts that your new quantity kind is a specialization of quantitykind:Temperature (rather than, say, just your own alias).
-
-Now you can proceed to store instances of quantities that have values and units, as before.
-
+Note that in this diagram, your own definitions are shown in orange, and the QUDT definitions are in blue. Classes are ovals, instances are rectangles.
 
 
 ## 2. Customizing the QUDT ontology
