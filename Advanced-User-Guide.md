@@ -1,6 +1,6 @@
 ## 1. Integrating QUDT into your application
 
-The simplest way of using QUDT in an application was given in the [Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case). In this section we will step through some increasingly complex examples that allow you to define your own subClasses of QUDT classes.
+The simplest way of using QUDT in an application was given in the [Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case). In this section we will step through some increasingly complex examples that allow you to extend and customize the QUDT ontologies and vocabularies.
 
 
 
