@@ -34,6 +34,11 @@ Here's the Turtle source code for this:
     qudt:value "72"^^qudt:valueUnion ;
     .
 
+Here's how it fits into the QUDT model. (Orange is your new instance, blue is defined by QUDT).
+
+![Simple use case](https://github.com/qudt/qudt-public-repo/wiki/Simple-use-case.png)
+
+
 ## 2. Introducing Quantity Kinds
 
 The next important concept to understand is the QuantityKind. Simply stated, a QuantityKind is just that: a kind, and answers the question "_What is this measurement and unit a measure of?_". Answers might be things like "Thermodynamic Temperature" (i.e. [quantitykind:ThermodynamicTemperature](http://qudt.org/vocab/quantitykind/ThermodynamicTemperature)). So the QuantityKind vocabulary is a set of all the kinds of things we might measure... [length](http://qudt.org/vocab/quantitykind/Length), [area](http://qudt.org/vocab/quantitykind/Area), [electrical capacitance](http://qudt.org/vocab/quantitykind/Capacitance), [torque](http://qudt.org/vocab/quantitykind/Torque), and really obscure ones like [power per area quartic temperature](http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature). This last one is measured in units of [Watts Per Square Meter Per Quartic Kelvin](http://qudt.org/vocab/unit/W-PER-M2-K4) by the way. 
@@ -57,29 +62,36 @@ which produces the following:
 
 Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. For example, the following SPARQL query shows the different units associated with the quantity kind quantitykind:Force: 
 
-    SELECT ?qk ?qku
+    SELECT ?qk ?qku ?qkl
     WHERE {
         BIND (quantitykind:Force AS ?arg1) .
         ?qk rdf:type qudt:QuantityKind .
-        BIND (afn:localname(?qk) AS ?qkn) .
         FILTER (?qk = ?arg1) .
-        ?qk qudt:applicableUnit ?qku
-    } ORDER BY ?qk
+        ?qku qudt:hasQuantityKind ?qk .
+       ?qku a qudt:Unit .
+       ?qku rdfs:label ?qkl .
+    } ORDER BY ?qku
 
-which results in 10 values for ?qku:
-
+which results in 16 values for ?qku:
+```
     qk			qku			qkl
-    quantitykind:Force	unit:DYN		Dyne
-    quantitykind:Force	unit:OZ_F		Imperial Ounce Force
-    quantitykind:Force	unit:KiloGM_F		Kilogram Force
-    quantitykind:Force	unit:KiloP		Kilopond
-    quantitykind:Force	unit:KIP_F		Kip
-    quantitykind:Force	unit:MegaLB_F		Mega Pound Force
-    quantitykind:Force	unit:N			Newton
-    quantitykind:Force	unit:PlanckForce	Planck Force
-    quantitykind:Force	unit:LB_F		Pound Force
-    quantitykind:Force	unit:PDL		Poundal
-
+quantitykind:Force	unit:DYN	        Dyne
+quantitykind:Force	unit:KIP_F	        Kip
+quantitykind:Force	unit:KiloGM_F	        Kilogram Force
+quantitykind:Force	unit:KiloN	        KiloN
+quantitykind:Force	unit:KiloP	        Kilopond
+quantitykind:Force	unit:KiloPOND	        KiloPOND
+quantitykind:Force	unit:LB_F	        Pound Force
+quantitykind:Force	unit:MegaLB_F	        Mega Pound Force
+quantitykind:Force	unit:MegaN	        MegaN
+quantitykind:Force	unit:MicroN	        MicroN
+quantitykind:Force	unit:MilliN	        MilliN
+quantitykind:Force	unit:N	                Newton
+quantitykind:Force	unit:OZ_F	        Imperial Ounce Force
+quantitykind:Force	unit:PDL	        Poundal
+quantitykind:Force	unit:PlanckForce	Planck Force
+quantitykind:Force	unit:TON_F_US	        TON_F_US
+```
 
 ## 3. Introducing Dimension Vectors (for SI units)
 
