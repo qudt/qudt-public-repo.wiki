@@ -5,7 +5,9 @@ The simplest way of using QUDT in an application was given in the [Simple use ca
 
 
 ### A. Extending the qudt:QuantityKind vocabulary
-What if you are measuring or controlling some property that is not defined in the qudt:QuantityKind vocabulary? Or what if the qudt:QuantityKind is too general for your needs? This is where you might want to define your own quantity kinds. However, because qudt:QuantityKind is a class with many properties you might not want to deal with, there is a simpler class called qudt:UserQuantityKind. All you need to do is to create an instance of qudt:UserQuantityKind to meet your needs. Perhaps the concept of the triple-point temperature is relevant and useful to you. Currently QUDT does not define such a quantity kind. 
+What if you are measuring or controlling some property that is not defined in the qudt:QuantityKind vocabulary? Or what if the qudt:QuantityKind is too general for your needs? This is where you might want to define your own quantity kinds. However, because qudt:QuantityKind is a class with many properties you might not want to deal with, there is a simpler class called qudt:UserQuantityKind. All you need to do is to create an instance of qudt:UserQuantityKind to meet your needs. 
+
+Here's an example. Perhaps the concept of the triple-point temperature is relevant and useful to you. Currently QUDT does not define such a quantity kind. 
 
 
 
@@ -34,7 +36,7 @@ mySchema:MeasuredTriplePoint
 
 ```
 myMeasurements:TriplePoint_Propane
-  rdf:type example-schema:MeasuredTriplePoint ;
+  rdf:type mySchema:MeasuredTriplePoint ;
   qudt:hasQuantityKind myQuantityKinds:TriplePointTemperature ;
   rdfs:label "Propane triple point" ;
   qudt:unit unit:DEG_C ;
