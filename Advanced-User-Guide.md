@@ -1,3 +1,11 @@
+## Contents
+[[1. Integrating QUDT into your application|Advanced-User-Guide#1-integrating-qudt-into-your-application]]
+
+- [[1A. Extending the qudt:QuantityKind vocabulary|Advanced-User-Guide#a-extending-the-qudtquantitykind-vocabulary]]
+
+[[2. Customizing the QUDT ontology|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#2-customizing-the-qudt-ontology]]
+
+
 ## 1. Integrating QUDT into your application
 
 The simplest way of using QUDT in an application was given in the [Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case). In this section we will step through some increasingly complex examples that illustrate how to extend and customize the QUDT ontologies and vocabularies.
