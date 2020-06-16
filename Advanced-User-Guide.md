@@ -2,40 +2,10 @@
 
 The simplest way of using QUDT in an application was given in the [Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case). In this section we will step through some increasingly complex examples that allow you to define your own subClasses of QUDT classes.
 
-### A. Specializing the qudt:Quantity class
-In the [Simple use case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case), we described a scenario where you create an instance of qudt:Quantity, naming it whatever you like. Let's consider the case where you have a variety of measurements or settings that you plan to support, and don't want to rely on just naming conventions to organize them (which is a good way to proceed!). In this scenario, we recommend you define your own subClasses of qudt:Quantity so that you can easily find them later with a query. Here are some examples:
 
-In your schema file:
-```
-example-schema:ThermostatSetting
-  rdf:type owl:Class ;
-  rdfs:label "My thermostat settings" ;
-  rdfs:subClassOf qudt:Quantity ;
-.
-```
 
-...and in your data file:
-```
-wiki-examples:DaytimeSummer2020
-  rdf:type example-schema:ThermostatSetting ;
-  qudt:hasQuantityKind quantitykind:Temperature ;
-  qudt:unit unit:DEG_F ;
-  qudt:value "68"^^qudt:valueUnion ;
-  rdfs:label "Daytime thermostat setting" ;
-.
-wiki-examples:NighttimeSummer2020
-  rdf:type example-schema:ThermostatSetting ;
-  qudt:hasQuantityKind quantitykind:Temperature ;
-  qudt:unit unit:DEG_F ;
-  qudt:value "62"^^qudt:valueUnion ;
-  rdfs:label "Nighttime thermostat setting" ;
-.
-```
-
-In future queries, you could just look for instances of example-schema:ThermostatSetting to get all your thermostat settings, rather than instances of qudt:Quantity.
-
-### B. Specializing the qudt:QuantityKind class
-Moving forward one more level of complexity, you may notice that the above instances still identify what kind of thing is being quantified by means of the qudt:hasQuantityKind property, which is pointing to quantitykind:Temperature. What if you are measuring or controlling some property that is not defined in the qudt:QuantityKind vocabulary? Or what if the qudt:QuantityKind is too general for your needs? This is where you might want to define your own quantity kinds. However, because qudt:QuantityKind is a class with many properties you might not want to deal with, there is a simpler class called qudt:UserQuantityKind. All you need to do is to create an instance of qudt:UserQuantityKind to meet your needs. Perhaps the concept of the triple-point temperature is relevant and useful to you. Currently QUDT does not define such a quantity kind. 
+### A. Extending the qudt:QuantityKind vocabulary
+What if you are measuring or controlling some property that is not defined in the qudt:QuantityKind vocabulary? Or what if the qudt:QuantityKind is too general for your needs? This is where you might want to define your own quantity kinds. However, because qudt:QuantityKind is a class with many properties you might not want to deal with, there is a simpler class called qudt:UserQuantityKind. All you need to do is to create an instance of qudt:UserQuantityKind to meet your needs. Perhaps the concept of the triple-point temperature is relevant and useful to you. Currently QUDT does not define such a quantity kind. 
 
 
 
@@ -50,7 +20,7 @@ myQuantityKinds:TriplePointTemperature
 .
 ```
 
-As in the previous example, you could define your own Quantity subClass for your measurements - let's call it MeasuredTriplePoint. You will make instances of this class when you store measurements. (As before, you could just directly make instances of qudt:Quantity, but it might be harder to deal with them as a set that way).
+You could also define your own Quantity subClass for your measurements - let's call it MeasuredTriplePoint. You will make instances of this class when you store measurements. (As in the [Simple Use Case](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#1-simple-use-case), you could just directly make instances of qudt:Quantity, but it might be harder to deal with them as a set that way).
 
 ```
 mySchema:MeasuredTriplePoint
