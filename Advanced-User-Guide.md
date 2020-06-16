@@ -53,7 +53,7 @@ myQuantityKinds:TriplePointTemperature
 As in the previous example, you could define your own Quantity subClass for your measurements - let's call it MeasuredTriplePoint. You will make instances of this class when you store measurements. (As before, you could just directly make instances of qudt:Quantity, but it might be harder to deal with them as a set that way).
 
 ```
-example-schema:MeasuredTriplePoint
+mySchema:MeasuredTriplePoint
   rdf:type owl:Class ;
   rdfs:label "The set of triple point measurements" ;
   rdfs:subClassOf qudt:Quantity ;
