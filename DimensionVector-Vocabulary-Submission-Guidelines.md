@@ -85,19 +85,9 @@ In other words,
 There are additional recommended properties, shown in this excerpt:
 ```
 qkdv:A0E-1L0I0M1H0T-1D0
-  rdf:type qudt:ISO-DimensionVector ;
-  qudt:dimensionExponentForAmountOfSubstance "0"^^xsd:float ;
-  qudt:dimensionExponentForElectricCurrent "-1"^^xsd:float ;
-  qudt:dimensionExponentForLength "0"^^xsd:float ;
-  qudt:dimensionExponentForLuminousIntensity "0"^^xsd:float ;
-  qudt:dimensionExponentForMass "1"^^xsd:float ;
-  qudt:dimensionExponentForThermodynamicTemperature "0"^^xsd:float ;
-  qudt:dimensionExponentForTime "-1"^^xsd:float ;
-  qudt:dimensionlessExponent "0"^^xsd:float ;
   qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
   qudt:isDimensionInSystem qudt:SOQ_SI ;
   qudt:symbol "M T^-1 I^-1" ;
-  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/dimension> ;
 .
 ```
 All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
