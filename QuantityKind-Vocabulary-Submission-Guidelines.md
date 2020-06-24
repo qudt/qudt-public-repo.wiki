@@ -102,7 +102,6 @@ The absolute minimum set of required properties are shown in the following examp
 ```
 quantitykind:AbsorbedDose
   rdf:type qudt:QuantityKind ;
-  qudt:applicableUnit unit:RAD_R ;
   qudt:hasDimensionVector <http://qudt.org/vocab/dimension/A0E0L2I0M0H0T-2D0> ;
   qudt:plainTextDescription "Absorbed Dose (also known as Total Ionizing Dose, TID) is a measure of the energy deposited in a medium by ionizing radiation. It is equal to the energy deposited per unit mass of medium, and so has the unit J/kg, which is given the special name Gray (Gy)." ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;
@@ -112,23 +111,16 @@ quantitykind:AbsorbedDose
 ```
 In other words,
 - rdf:type . qudt:QuantityKind, and optionally any other qudt class names in the QuantityKind class hierarchy
-- qudt:applicableUnit . The unit associated with this quantity kind
 - qudt:hasDimensionVector . The system-of-quantities agnostic dimensions associated with this quantity kind
 - qudt:plainTextDescription . Some sort of description
 - rtfs:label . The appropriate label for this quantitykind
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
-- skos:broader . Required if this is a subtype of another quantity
+- skos:broader . Required if this is a specialization of another quantity (i.e. it has the same dimensionality, but is more specific).
 
 There are additional recommended properties, shown in this excerpt:
 ```
 quantitykind:AbsorbedDose
-  rdf:type qudt:QuantityKind ;
-  qudt:applicableUnit unit:RAD_R ;
-  qudt:hasDimensionVector <http://qudt.org/vocab/dimension/A0E0L2I0M0H0T-2D0> ;
   qudt:symbol "D" ;
-  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;
-  rdfs:label "Absorbed Dose" ;
-  skos:broader quantitykind:SpecificEnergy ;
   skos:exactMatch <http://dbpedia.org/resource/Absorbed_dose> ;
   skos:prefLabel "Absorbed Dose" ;
   prov:wasDerivedFrom <http://www.iso.org/iso/catalogue_detail?csnumber=31895> ;
