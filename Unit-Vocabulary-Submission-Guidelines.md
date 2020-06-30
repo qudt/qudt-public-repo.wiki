@@ -67,6 +67,7 @@ The absolute minimum set of required properties are shown in the following examp
 ```
 unit:M
   rdf:type qudt:Unit ;
+  rdfs:label "Meter" ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
   qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
@@ -76,6 +77,7 @@ unit:M
 ```
 In other words,
 - rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
+- rdfs:label "Meter" . A human-readable label
 - qudt:conversionMultiplier . The multiplier to convert to the SI base unit of this quantity kind
 - qudt:conversionOffset . The offset used to convert to the SI base unit of this quantity kind
 - qudt:plainTextDescription . Some sort of description
@@ -103,8 +105,6 @@ unit:M
   qudt:ucumCode "M"^^qudt:UCUMci-term ;
   qudt:ucumCode "m"^^qudt:UCUMcs-term ;
   qudt:uneceCommonCode "MTR" ;
-  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
-  rdfs:label "Meter" ;
   skos:exactMatch <http://dbpedia.org/resource/Metre> ;
   skos:prefLabel "meter" ;
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
