@@ -254,7 +254,7 @@ Here's a diagram that shows the final result:
 
 ![Relative Humidity Example](https://github.com/qudt/qudt-public-repo/wiki/PERCENT_RHDiagram.png)
 
-Most of the ContextualQuantityKind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
+Most of the dimensionless quantity kind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
 
 ## 7. A Quantity with multiple units
 
