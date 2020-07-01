@@ -31,7 +31,7 @@ Here's the Turtle source code for this:
     wiki-examples:MyThermostatSetting
     rdf:type qudt:Quantity ;
     qudt:unit unit:DEG_F ;
-    qudt:value "72"^^qudt:valueUnion ;
+    qudt:value "72.0"^^xsd:float ;
     .
 
 Here's how it fits into the QUDT model. (Orange is your new instance, blue is defined by QUDT).
