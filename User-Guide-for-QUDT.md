@@ -268,12 +268,12 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
     wiki-examples:FarenheitSetting
     rdf:type qudt:QuantityValue ;
     qudt:unit unit:DEG_F ;
-    qudt:value "72"^^qudt:valueUnion ;
+    qudt:value "72.0"^^xsd:float ;
     .
     wiki-examples:KelvinSetting
     rdf:type qudt:QuantityValue ;
     qudt:unit unit:K ;
-    qudt:value "295.37"^^qudt:valueUnion ;
+    qudt:value "295.37"^^xsd:float ;
     .
 
 ## 8. Other Systems of Units
