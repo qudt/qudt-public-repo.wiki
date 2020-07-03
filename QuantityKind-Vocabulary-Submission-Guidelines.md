@@ -34,6 +34,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
 
       Example:
       ElectricDipoleMoment_CubicPerEnergy_Squared where Cubic is the exponent for the ElectricDipoleMoment base quantity in the numerator, and Squared is the exponent for the Energy base quantity in the denominator
+
 * Rule 5: Complex (numerator/denominator) quantity kinds
 
 	Include "Per" in the Name
@@ -148,5 +149,5 @@ Alternatively, you could copy an existing quantitykind graph and modify it, maki
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2019-12-05 by Steve Ray)
+(File last modified 2020-07-03 by Jack Hodges)
 
