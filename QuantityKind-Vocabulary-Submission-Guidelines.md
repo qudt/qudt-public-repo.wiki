@@ -34,7 +34,6 @@ Of course, each qname must be unique in the quantitykind: namespace.
 
       Example:
       ElectricDipoleMoment_CubicPerEnergy_Squared where Cubic is the exponent for the ElectricDipoleMoment base quantity in the numerator, and Squared is the exponent for the Energy base quantity in the denominator
-
 * Rule 5: Complex (numerator/denominator) quantity kinds
 
 	Include "Per" in the Name
