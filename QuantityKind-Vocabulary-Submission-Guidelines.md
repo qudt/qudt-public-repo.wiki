@@ -12,7 +12,7 @@ This document describes the required procedures to submit a conforming quantity 
 ## Adding a quantity kind to an existing vocabulary file. (Recommended method)
 
 To add a new quantity kind to the existing vocabularies, code should be added to a staging file in the /vocab/quantitykinds folder. (If there is uncertainty, please ask.) Example entries are given below.
-The following 4 rules apply:
+The following 5 naming rules apply:
 ### Qname naming rules
 
 Of course, each qname must be unique in the quantitykind: namespace.
@@ -35,7 +35,15 @@ Of course, each qname must be unique in the quantitykind: namespace.
       Example:
       ElectricDipoleMoment_CubicPerEnergy_Squared where Cubic is the exponent for the ElectricDipoleMoment base quantity in the numerator, and Squared is the exponent for the Energy base quantity in the denominator
 
-* Rule 5: Constant quantity kinds
+* Rule 5: Complex (numerator/denominator) quantity kinds
+
+	Include "Per" in the Name
+
+      Example:
+      CubicElectricDipoleMomentPerSquareEnergy where CubicElectricDipoleMoment is one quantity, SquareEnergy is another, and the combination is this quantity kind
+The following 6 rules apply to specialty quantity kinds
+
+* Rule 6: Constant quantity kinds
 
 	Base quantity is terminated by the word "Constant"
 
@@ -44,7 +52,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       BoltzmannConstant
       DecayConstant
 
-* Rule 6: Coefficient quantity kinds
+* Rule 7: Coefficient quantity kinds
 
 	Base quantity is terminated by the word "Coefficient"
 
@@ -53,7 +61,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       DiffusionCoefficient
       DragCoefficient
 
-* Rule 7: Threshold quantity kinds
+* Rule 8: Threshold quantity kinds
 
 	Base quantity is terminated by the word "Threshold"
 
@@ -62,7 +70,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       OlfactoryThreshold
       SignalDetectionThreshold
 
-* Rule 8: Factor quantity kinds
+* Rule 9: Factor quantity kinds
 
 	Base quantity is terminated by the word "Factor"
 
@@ -71,7 +79,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       CouplingFactor
       Debye-WallerFactor
 
-* Rule 9: Ratio quantity kinds
+* Rule 10: Ratio quantity kinds
 
 	Base quantity is terminated by the word "Ratio"
 
@@ -80,7 +88,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       ElectricalPowerToMassRatio
       HeatCapacityRatio
 
-* Rule 10: Number quantity kinds
+* Rule 11: Number quantity kinds
 
 	No real base quantity, the word "Number" is part of the unitless quantity kind
 
@@ -89,13 +97,6 @@ Of course, each qname must be unique in the quantitykind: namespace.
       ChargeNumber
       QuantumNumber
       StoichiometricNumber
-
-* Rule 11: Complex (numerator/denominator) quantity kinds
-
-	Include "Per" in the Name
-
-      Example:
-      CubicElectricDipoleMomentPerSquareEnergy where CubicElectricDipoleMoment is one quantity, SquareEnergy is another, and the combination is this quantity kind
 
 ### Required quantity kind properties
 
