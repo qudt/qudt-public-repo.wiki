@@ -11,7 +11,7 @@ This document describes the required procedures to submit a conforming quantity 
 
 ## Adding a quantity kind to an existing vocabulary file. (Recommended method)
 
-To add a new quantity kind to the existing vocabularies, code should be added to a staging file in the /vocab/quantitykinds folder. (If there is uncertainty, please ask.) Example entries are given below.
+To add a new quantity kind to the existing vocabularies, code should be added either directly to the file, or to a staging file in the /submissions folder (If there is uncertainty, please ask).  Example entries are given below.
 The following 5 naming rules apply:
 ### Qname naming rules
 
