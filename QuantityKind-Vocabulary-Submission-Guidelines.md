@@ -12,28 +12,30 @@ This document describes the required procedures to submit a conforming quantity 
 ## Adding a quantity kind to an existing vocabulary file. (Recommended method)
 
 To add a new quantity kind to the existing vocabularies, code should be added to a staging file in the /vocab/quantitykinds folder. (If there is uncertainty, please ask.) Example entries are given below.
-The following 2 rules apply:
+The following 4 rules apply:
 ### Qname naming rules
 
 Of course, each qname must be unique in the quantitykind: namespace.
 
-* Rule 1: Camel Case notation
+* Rule 1: Camel Case notation (no hyphens or underscores allowed except as per Rule 2)
 
       Example:
-      ShearStress
+      AtmosphericPressure
 
 * Rule 2: Concept qualifiers (sub types, as in skos:broader) follow the base quantity with an underscore
 
       Examples:
       Charge_Atomic where Atomic is the qualifier and Charge is the base quantity
       Mass_Atomic where Atomic is the qualifier and Mass is the base quantity
+      
+* Rule 3: Where multiple concept qualifiers exist for a unit they will be aggregated as per Rule 1, (camel case)
 
-* Rule 3: Exponents, when they occur in the quantity kind, appear as text after the base quantity
+* Rule 4: Exponents, when they occur in the quantity kind, appear as text after the base quantity
 
       Example:
       ElectricDipoleMoment_CubicPerEnergy_Squared where Cubic is the exponent for the ElectricDipoleMoment base quantity in the numerator, and Squared is the exponent for the Energy base quantity in the denominator
 
-* Rule 4: Constant quantity kinds
+* Rule 5: Constant quantity kinds
 
 	Base quantity is terminated by the word "Constant"
 
@@ -42,7 +44,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       BoltzmannConstant
       DecayConstant
 
-* Rule 5: Coefficient quantity kinds
+* Rule 6: Coefficient quantity kinds
 
 	Base quantity is terminated by the word "Coefficient"
 
@@ -51,7 +53,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       DiffusionCoefficient
       DragCoefficient
 
-* Rule 6: Threshold quantity kinds
+* Rule 7: Threshold quantity kinds
 
 	Base quantity is terminated by the word "Threshold"
 
@@ -60,7 +62,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       OlfactoryThreshold
       SignalDetectionThreshold
 
-* Rule 7: Factor quantity kinds
+* Rule 8: Factor quantity kinds
 
 	Base quantity is terminated by the word "Factor"
 
@@ -69,7 +71,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       CouplingFactor
       Debye-WallerFactor
 
-* Rule 8: Ratio quantity kinds
+* Rule 9: Ratio quantity kinds
 
 	Base quantity is terminated by the word "Ratio"
 
@@ -78,7 +80,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       ElectricalPowerToMassRatio
       HeatCapacityRatio
 
-* Rule 9: Number quantity kinds
+* Rule 10: Number quantity kinds
 
 	No real base quantity, the word "Number" is part of the unitless quantity kind
 
@@ -88,7 +90,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
       QuantumNumber
       StoichiometricNumber
 
-* Rule 10: Complex (numerator/denominator) quantity kinds
+* Rule 11: Complex (numerator/denominator) quantity kinds
 
 	Include "Per" in the Name
 
