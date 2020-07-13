@@ -44,6 +44,7 @@ Of course, each qname must be unique in the unit: namespace.
    Rule 2.4: Jurisdiction qualifiers (e.g., _UK, _US, _IT) follow System qualifiers
 
       Example: TON_US for US mass ton
+               OZ_VOL_US for U.S. liquid ounce
       
    Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
 
