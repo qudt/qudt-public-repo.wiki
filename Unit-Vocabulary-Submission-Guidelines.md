@@ -104,13 +104,13 @@ unit:M
 In other words,
 - rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
 - rdfs:label "Meter" . A human-readable label
-- qudt:conversionMultiplier . The multiplier to convert to the SI base unit of this quantity kind
-- qudt:conversionOffset . The offset used to convert to the SI base unit of this quantity kind
+- qudt:conversionMultiplier . The multiplier to convert to the SI unit of this quantity kind
+- qudt:conversionOffset . The offset used to convert to the SI unit of this quantity kind
 - qudt:plainTextDescription . Some sort of description
 - qudt:hasQuantityKind . The appropriate quantity kind for this unit
 - rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
-There are additional recommended properties, shown in this excerpt:
+There are additional recommended properties, shown in this excerpt. (Note that some of these are subject to revision in future versions)
 ```
 unit:M
   a qudt:BaseUnit ;
