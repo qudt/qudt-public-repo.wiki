@@ -24,11 +24,13 @@ Of course, each qname must be unique in the unit: namespace.
       
 * Rule 2: Concept qualifier type ordering
 
-   Rule 2.1: Dimensional qualifiers will be first to follow the unit and defaults to _M
-
+   Rule 2.1: Dimensional qualifiers will be first to follow the unit. The default interpretation is mass.
+```
       Example:
-      LB_M for mass, LB_F for force
-
+      LB_M is not needed for pound of mass - just LB
+      OZ_VOL for volume (but also see rule 2.4 about jurisdictions)
+      LB_F for pound of force
+```
    Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty
 
       Example:
@@ -37,11 +39,11 @@ Of course, each qname must be unique in the unit: namespace.
    Rule 2.3: System qualifiers (e.g., _Metric, _Imperial, _SI) will follow Context qualifiers and defaults to _SI
 
       Example:
-      TON_M_Metric for metric mass ton
+      TON_Metric for metric mass ton
       
    Rule 2.4: Jurisdiction qualifiers (e.g., _UK, _US, _IT) follow System qualifiers
 
-      Example: TON_M_US for US mass ton
+      Example: TON_US for US mass ton
       
    Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
 
