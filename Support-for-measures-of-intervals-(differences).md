@@ -73,8 +73,7 @@ To support this, the qudt:Quantity class has a property qudt:isDeltaQuantity. It
 It should be noted that in these cases, the unit is still the same unit on the same scale. There is nothing special about the _unit_.
 
 
--
--
+
 
 
 #### Logarithmic scales
@@ -82,6 +81,9 @@ It should be noted that in these cases, the unit is still the same unit on the s
 The slope is not a constant for logarithmic or other nonlinear scales. Rather, if for example
 
 <img src="https://render.githubusercontent.com/render/math?math=y = a  \cdot \log_10 x %2B b">
+
+>
+then
 
 >
 <img src="https://render.githubusercontent.com/render/math?math=\frac{\delta y}{\delta x} = \frac{a}{x \ln (10)}">
