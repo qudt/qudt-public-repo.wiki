@@ -5,6 +5,8 @@
 
 [[2. Customizing the QUDT ontology|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#2-customizing-the-qudt-ontology]]
 
+[3. Discussion of absolute and difference measurements](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-intervals-(differences))
+
 
 ## 1. Integrating QUDT into your application
 
