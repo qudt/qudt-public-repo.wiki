@@ -180,7 +180,7 @@ The query above produces the value of 1.2052, which is now in SI units of meter 
 
 ## 5. Unit Conversion Example in QUDT
 
-Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celsius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. This example does not handle absolute values for units with offsets (think Celsius and Fahrenheit degrees). QUDT supports that too - the QUDT treatment of absolute and incremental values is discussed [here](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-intervals-(differences)).
 
 The approach we will use is shown in the following pseudocode:
 
@@ -240,7 +240,7 @@ Executing this query produces output that looks like this:
     To convert	MilliGRAY	into	MilliR equivalent man			multiply by	3875.968992248062e0
     To convert	MilliGRAY	into	MilliR					multiply by	3875.968992248062e0
 
-None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
+None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion using our [EDG server](http://www.qudt.org/edg/tbl). There is an introductory video there that shows how to bring up the SPARQL query interface.
 
 ## 6. Using Quantity Kinds with Dimensionless Quantities
 
