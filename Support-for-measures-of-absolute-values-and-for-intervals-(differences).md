@@ -1,4 +1,4 @@
-Every unit is on a scale.
+A common error is to confuse the conversion of absolute measurements from interval measurements. For example, a temperature of 32 degrees Fahrenheit is equal to 0 degrees Celsius. But a temperature _difference_ of 32 degrees Fahrenheit equals a temperature _difference_ of 17.8 degrees Celsius.
 
 ### Converting units on Linear Scales
 
