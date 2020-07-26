@@ -69,7 +69,7 @@ or
 >
 What does this mean for our ontology?
 
-We need to be able to state whether a Quantity is a delta value or an ordinal value. Or better, the user needs to say if they are dealing with a delta(Quantity), because in that case conversions use the equation for <img src="https://render.githubusercontent.com/render/math?math=\frac{\delta z}{\delta y}"> instead of the equation for <img src="https://render.githubusercontent.com/render/math?math=z(y)">.
+We need to be able to state whether a Quantity is a delta value or an absolute value. Or better, the user needs to say if they are dealing with a delta(Quantity), because in that case conversions use the equation for <img src="https://render.githubusercontent.com/render/math?math=\frac{\delta z}{\delta y}"> instead of the equation for <img src="https://render.githubusercontent.com/render/math?math=z(y)">.
 
 To support this, the qudt:Quantity class has a property _qudt:isDeltaQuantity_. It is associated with the qudt:Quantity because the quantity describes the context of the measurment. _qudt:isDeltaQuantity_ is a boolean property to record whether the measurement is an absolute value of the Quantity instance, or a delta (or difference) value. Setting _isDeltaQuantity_ to "true" means the measurement is an interval. _isDeltaQuantity_ set to "false" means the measurement is an absolute value. An application can then take the appropriate action, such as in unit conversion, etc.
 
