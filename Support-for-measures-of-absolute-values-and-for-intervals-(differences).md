@@ -1,6 +1,9 @@
 Every unit is on a scale.
 
 ### Converting units on Linear Scales
+
+#### Converting absolute values
+
 Most scales are linear, described by
 
 <img src="https://render.githubusercontent.com/render/math?math=y = ax %2B b">
@@ -52,7 +55,7 @@ To convert unit <img src="https://render.githubusercontent.com/render/math?math=
 >
 <img src="https://render.githubusercontent.com/render/math?math=z(y) = \frac{{(y %2B CO_{y})}  \cdot CM_y}{CM_z} - CO_{z}">
 
-#### Intervals
+#### Converting interval values
 For *intervals* of a unit, we are talking about <img src="https://render.githubusercontent.com/render/math?math=\delta y">, the incremental change of y, which is really the slope, or the first derivative of <img src="https://render.githubusercontent.com/render/math?math=y">. If the scale of the unit is *linear*, then the slope is a constant regardless of the value, and is equal to <img src="https://render.githubusercontent.com/render/math?math=a">, or <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{CM_y}">.
 
 This is why converting intervals becomes simpler for linear scales. The offsets disappear when you take the derivative:
@@ -68,7 +71,7 @@ What does this mean for our ontology?
 
 We need to be able to state whether a Quantity is a delta value or an ordinal value. Or better, the user needs to say if they are dealing with a delta(Quantity), because in that case conversions use the equation for <img src="https://render.githubusercontent.com/render/math?math=\frac{\delta z}{\delta y}"> instead of the equation for <img src="https://render.githubusercontent.com/render/math?math=z(y)">.
 
-To support this, the qudt:Quantity class has a property qudt:isDeltaQuantity. It is associated with the qudt:Quantity because the quantity describes the context of the measurment, The qudt:isDeltaQuantity is a boolean to record whether the measurement is an absolute value of the Quantity instance, or a delta (or difference) value. An application can then take the appropriate action, such as unit conversion, etc.
+To support this, the qudt:Quantity class has a property _qudt:isDeltaQuantity_. It is associated with the qudt:Quantity because the quantity describes the context of the measurment. _qudt:isDeltaQuantity_ is a boolean property to record whether the measurement is an absolute value of the Quantity instance, or a delta (or difference) value. Setting _isDeltaQuantity_ to "true" means the measurement is an interval. _isDeltaQuantity_ set to "false" means the measurement is an absolute value. An application can then take the appropriate action, such as in unit conversion, etc.
 
 It should be noted that in these cases, the unit is still the same unit on the same scale. There is nothing special about the _unit_.
 
