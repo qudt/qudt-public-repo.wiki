@@ -1,6 +1,6 @@
 Every unit is on a scale.
 
-### Linear Scales
+### Converting units on Linear Scales
 Most scales are linear, described by
 
 <img src="https://render.githubusercontent.com/render/math?math=y = ax %2B b">
