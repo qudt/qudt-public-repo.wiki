@@ -262,10 +262,10 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
 
     wiki-examples:MySmarterThermostatSetting
     a qudt:Quantity ;
-    qudt:quantityValue wiki-examples:FarenheitSetting ;
+    qudt:quantityValue wiki-examples:FahrenheitSetting ;
     qudt:quantityValue wiki-examples:KelvinSetting ;
     .
-    wiki-examples:FarenheitSetting
+    wiki-examples:FahrenheitSetting
     rdf:type qudt:QuantityValue ;
     qudt:unit unit:DEG_F ;
     qudt:value "72.0"^^xsd:float ;
