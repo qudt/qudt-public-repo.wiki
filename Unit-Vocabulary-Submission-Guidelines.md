@@ -11,31 +11,57 @@ This document describes the required procedures to submit a conforming unit to a
 
 ## Adding a unit to an existing vocabulary file. (Recommended method)
 
-To add a new unit to the existing vocabulary, code should be added either directly to the file, or to a staging file in the /submissions folder. (If there is uncertainty, please ask). Example entries are given below.
-The following 5 rules apply:
+To add a new unit to the existing vocabulary, code should be added either directly to the file, or to a staging file in the /submissions folder (If there is uncertainty, please ask). Example entries are given below.
+The following 6 rules apply:
 ### Qname naming rules
 
 Of course, each qname must be unique in the unit: namespace.
 
-* Rule 1: Underscore: concept qualifiers
+* Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores
 
       Example:
       GAL_IMP means "Imperial Gallon"
+      
+* Rule 2: Concept qualifier type ordering
 
-* Rule 2: Numeric multipliers/prefixes aren't separated from the unit
+   Rule 2.1: Dimensional qualifiers will be first to follow the unit. The default interpretation is mass.
+```
+      Example:
+      LB_M is not needed for pound of mass - just LB
+      OZ_VOL for volume (but also see rule 2.4 about jurisdictions)
+      LB_F for pound of force
+```
+   Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty
+
+      Example:
+      GM_Carbon for grams of carbon
+      
+   Rule 2.3: System qualifiers (e.g., _Metric, _Imperial, _SI) will follow Context qualifiers and defaults to _SI
+
+      Example:
+      TON_Metric for metric mass ton
+      
+   Rule 2.4: Jurisdiction qualifiers (e.g., _UK, _US, _IT) follow System qualifiers
+
+      Example: TON_US for US mass ton
+               OZ_VOL_US for U.S. liquid ounce
+      
+   Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
+
+* Rule 3: Numeric multipliers/prefixes aren't separated from the unit
 
       Example:
       MilliSEC
       KiloGM
 
-* Rule 3: Exponents (power)
+* Rule 4: Exponents (power)
 
 Number directly after a unit denotes that unit raised to the power of the number (cannot be negative)
 
       Example:
       M3 means "Cubic Meter"
 
-* Rule 4: Hyphens
+* Rule 5: Hyphens
 
     a) - separates units that should be multiplied together
 
@@ -48,7 +74,7 @@ Number directly after a unit denotes that unit raised to the power of the number
 
     (For a discussion using a contributor's example, see [Issue #129](https://github.com/qudt/qudt-public-repo/issues/129))
 
-* Rule 5: Order of Operations
+* Rule 6: Order of Operations
 
 The rules above should be applied (and interpreted) in the following order:
 1. Qualifiers
@@ -78,13 +104,13 @@ unit:M
 In other words,
 - rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
 - rdfs:label "Meter" . A human-readable label
-- qudt:conversionMultiplier . The multiplier to convert to the SI base unit of this quantity kind
-- qudt:conversionOffset . The offset used to convert to the SI base unit of this quantity kind
+- qudt:conversionMultiplier . The multiplier to convert to the SI unit of this quantity kind
+- qudt:conversionOffset . The offset used to convert to the SI unit of this quantity kind
 - qudt:plainTextDescription . Some sort of description
 - qudt:hasQuantityKind . The appropriate quantity kind for this unit
 - rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
-There are additional recommended properties, shown in this excerpt:
+There are additional recommended properties, shown in this excerpt. (Note that some of these are subject to revision in future versions)
 ```
 unit:M
   a qudt:BaseUnit ;
@@ -129,5 +155,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2019-12-05 by Steve Ray)
+(File last modified 2020-07-03 by Jack Hodges)
 

@@ -24,14 +24,14 @@ Please refer to the following architecture diagram for the key QUDT classes (the
 
 ## 1. Simple use case
 
-Let's suppose you have a smart thermostat and it generates a digital signal for the temperature setting in degrees Fahrenheit. You could name the QUDT Quantity something like wiki-examples:MyThermostatSetting. The Quantity instance is yours - you can name it whatever you want, but in a professional/interoperability scenario the name might include other information, such as the location of the thermostat. One way or another, the name establishes the context of the value you are storing. For the simple case, the Quantity instance has a property qudt:value, which you could assign the integer 72. The Quantity instance also points to an instance of qudt:Unit called [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F). 
+Let's suppose you have a smart thermostat and it generates a digital signal for the temperature setting in degrees Fahrenheit. You could name the QUDT Quantity something like wiki-examples:MyThermostatSetting. The Quantity instance is yours - you can name it whatever you want, but in a professional/interoperability scenario the name might include other information, such as the location of the thermostat. One way or another, the name establishes the context of the value you are storing. For the simple case, the Quantity instance has a property qudt:value, which you could assign the value 72.0. The Quantity instance also points to an instance of qudt:Unit called [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F). 
 
 Here's the Turtle source code for this:
 
     wiki-examples:MyThermostatSetting
     rdf:type qudt:Quantity ;
     qudt:unit unit:DEG_F ;
-    qudt:value "72"^^qudt:valueUnion ;
+    qudt:value "72.0"^^xsd:float ;
     .
 
 Here's how it fits into the QUDT model. (Orange is your new instance, blue is defined by QUDT).
@@ -180,7 +180,7 @@ The query above produces the value of 1.2052, which is now in SI units of meter 
 
 ## 5. Unit Conversion Example in QUDT
 
-Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. It does not handle absolute values for units with offsets (think Celcius and Fahrenheit degrees). QUDT supports that too, but it will be described later. Also, converting nonlinear units is more complicated.)
+Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. This example does not handle absolute values for units with offsets (think Celsius and Fahrenheit degrees). QUDT supports that too - the QUDT treatment of absolute and incremental values is discussed [here](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences)).
 
 The approach we will use is shown in the following pseudocode:
 
@@ -240,7 +240,7 @@ Executing this query produces output that looks like this:
     To convert	MilliGRAY	into	MilliR equivalent man			multiply by	3875.968992248062e0
     To convert	MilliGRAY	into	MilliR					multiply by	3875.968992248062e0
 
-None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector.
+None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion using our [EDG server](http://www.qudt.org/edg/tbl). There is an introductory video there that shows how to bring up the SPARQL query interface.
 
 ## 6. Using Quantity Kinds with Dimensionless Quantities
 
@@ -254,26 +254,26 @@ Here's a diagram that shows the final result:
 
 ![Relative Humidity Example](https://github.com/qudt/qudt-public-repo/wiki/PERCENT_RHDiagram.png)
 
-Most of the ContextualQuantityKind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
+Most of the dimensionless quantity kind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
 
 ## 7. A Quantity with multiple units
 
-Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Farenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
+Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Fahrenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
     a qudt:Quantity ;
-    qudt:quantityValue wiki-examples:FarenheitSetting ;
+    qudt:quantityValue wiki-examples:FahrenheitSetting ;
     qudt:quantityValue wiki-examples:KelvinSetting ;
     .
-    wiki-examples:FarenheitSetting
+    wiki-examples:FahrenheitSetting
     rdf:type qudt:QuantityValue ;
     qudt:unit unit:DEG_F ;
-    qudt:value "72"^^qudt:valueUnion ;
+    qudt:value "72.0"^^xsd:float ;
     .
     wiki-examples:KelvinSetting
     rdf:type qudt:QuantityValue ;
     qudt:unit unit:K ;
-    qudt:value "295.37"^^qudt:valueUnion ;
+    qudt:value "295.37"^^xsd:float ;
     .
 
 ## 8. Other Systems of Units
