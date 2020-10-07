@@ -23,35 +23,38 @@ Of course, each qname must be unique in the unit: namespace.
       unit:A for Ampere, and unit:ANGSTROM for Angstrom
 ```
 * Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores
-
+```
       Example:
       GAL_IMP means "Imperial Gallon"
-      
+```      
 * Rule 2: Concept qualifier type ordering
 
-   Rule 2.1: Dimensional qualifiers will be first to follow the unit. The default interpretation is mass.
+* Rule 2.1: Dimensional qualifiers will be first to follow the unit. The default interpretation is mass.
+
 ```
       Example:
       LB_M is not needed for pound of mass - just LB
       OZ_VOL for volume (but also see rule 2.4 about jurisdictions)
       LB_F for pound of force
 ```
-   Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty
 
+   * Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty
+
+```
       Example:
       GM_Carbon for grams of carbon
-      
-   Rule 2.3: System qualifiers (e.g., _Metric, _Imperial, _SI) will follow Context qualifiers and defaults to _SI
-
+```
+   * Rule 2.3: System qualifiers (e.g., _Metric, _Imperial, _SI) will follow Context qualifiers and defaults to _SI
+```
       Example:
       TON_Metric for metric mass ton
-      
-   Rule 2.4: Jurisdiction qualifiers (e.g., _UK, _US, _IT) follow System qualifiers
-
+```   
+   * Rule 2.4: Jurisdiction qualifiers (e.g., _UK, _US, _IT) follow System qualifiers
+```
       Example: TON_US for US mass ton
                OZ_VOL_US for U.S. liquid ounce
-      
-   Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
+```   
+   * Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
 
 * Rule 3: Numeric multipliers/prefixes aren't separated from the unit
 
@@ -64,16 +67,18 @@ Of course, each qname must be unique in the unit: namespace.
 Number directly after a unit denotes that unit raised to the power of the number (cannot be negative)
 
       Example:
-      M3 means "Cubic Meter"
+      M3 means "Cubic Metre"
 
 * Rule 5: Hyphens
 
     a) - separates units that should be multiplied together
 
+    b) Units separated by hyphens should appear in alphabetical order
+
     b) -PER- separates numerator units from denominator units
       
       Example:
-      M-K-PER-W means "Meter * Kelvin / Watt"
+      K-M-PER-W means "Kelvin * Metre / Watt"
       
     c) There can be only 1 -PER- per qname
 
@@ -88,8 +93,8 @@ The rules above should be applied (and interpreted) in the following order:
 4. Hyphens
     
       Example:
-      KiloM3 means (Kilometer)\**3, or cubic kilometers, not Kilo(M\**3), or 1000 cubic meters, because Prefixes precede Power.
-      Thus, the conversionMultiplier to cubic meters is 10\**9 rather than 10\**3.
+      KiloM3 means (Kilometre)\**3, or cubic kilometres, not Kilo(M\**3), or 1000 cubic metres, because Prefixes precede Power.
+      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3.
 
 ### Required unit properties
 
@@ -102,7 +107,7 @@ unit:M
   rdfs:label "Meter"@en-us ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
-  qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
+  qudt:plainTextDescription "The metric and SI base unit of distance.   The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
   qudt:hasQuantityKind quantitykind:Length ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
 .
@@ -134,7 +139,7 @@ unit:M
   qudt:abbreviation "m" ;
   qudt:code "1090" ;
   qudt:hasQuantityKind quantitykind:Length ;
-  qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the meter as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 meters per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
+  qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the metre as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 metres per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:symbol "m" ;
   qudt:ucumCode "m"^^qudt:UCUMcs-term ;
   qudt:uneceCommonCode "MTR" ;
