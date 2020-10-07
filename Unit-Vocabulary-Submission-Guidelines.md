@@ -17,6 +17,11 @@ The following 6 rules apply:
 
 Of course, each qname must be unique in the unit: namespace.
 
+* Rule 0: Use the common symbol for the qname, if it does not conflict with an even more common use for that symbol.
+```
+      Example:
+      unit:A for Ampere, and unit:ANGSTROM for Angstrom
+```
 * Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores
 
       Example:
@@ -93,7 +98,8 @@ The absolute minimum set of required properties are shown in the following examp
 ```
 unit:M
   rdf:type qudt:Unit ;
-  rdfs:label "Meter" ;
+  rdfs:label "Metre"@en ;
+  rdfs:label "Meter"@en-us ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
   qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
@@ -103,12 +109,21 @@ unit:M
 ```
 In other words,
 - rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
-- rdfs:label "Meter" . A human-readable label
+- rdfs:label "Metre"@en . A human-readable label. 
 - qudt:conversionMultiplier . The multiplier to convert to the SI unit of this quantity kind
 - qudt:conversionOffset . The offset used to convert to the SI unit of this quantity kind
 - qudt:plainTextDescription . Some sort of description
 - qudt:hasQuantityKind . The appropriate quantity kind for this unit
 - rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
+
+#### Conventions for rdfs:label
+A few more comments regarding labeling conventions:
+* Note that we are using international spelling for labels, with the @en language tag. When the U.S. spelling differs, we add a second label instance with the @en-us tag.
+* For units raised to some power, we use the terms "Square xyz", "Cubic xyz", "Quartic xyz"... rather that "xyz Squared"
+* For reciprocal units, we use the term "Reciprocal xyz" rather than "Per xyz", e.g. "Reciprocal Hour". But note Rule 5 regarding the separation of numerator and denominator in compound units, using "-PER-"
+* Prefixed units are capitalized, e.g. "PicoCoulomb"
+
+
 
 There are additional recommended properties, shown in this excerpt. (Note that some of these are subject to revision in future versions)
 ```
@@ -116,23 +131,14 @@ unit:M
   a qudt:BaseUnit ;
   a qudt:LengthUnit ;
   a qudt:MKS-Unit ;
-  a qudt:Unit ;
   qudt:abbreviation "m" ;
   qudt:code "1090" ;
-  qudt:conversionMultiplier "1"^^xsd:double ;
-  qudt:conversionOffset "0.0"^^xsd:double ;
-  qudt:plainTextDescription "The metric and SI base unit of distance.   The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:hasQuantityKind quantitykind:Length ;
-  qudt:id "U000E1090" ;
   qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the meter as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 meters per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:symbol "m" ;
-  qudt:ucumCaseInsensitiveCode "M"^^qudt:UCUMci-term ;
-  qudt:ucumCaseSensitiveCode "m"^^qudt:UCUMcs-term ;
-  qudt:ucumCode "M"^^qudt:UCUMci-term ;
   qudt:ucumCode "m"^^qudt:UCUMcs-term ;
   qudt:uneceCommonCode "MTR" ;
   skos:exactMatch <http://dbpedia.org/resource/Metre> ;
-  skos:prefLabel "meter" ;
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
 .
 ```
