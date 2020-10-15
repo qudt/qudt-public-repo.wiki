@@ -73,7 +73,7 @@ Number directly after a unit denotes that unit raised to the power of the number
 
     a) - separates units that should be multiplied together
 
-    b) Units separated by hyphens should appear in alphabetical order
+    b) Units separated by hyphens should appear in alphabetical order as a general rule. This rule is, however, relaxed when the common usage of a term is not alphabetical (such as Newton-Metre, unit:N-M, instead of Metre-Newton, unit:M-N). This is done for ease of use.
 
     b) -PER- separates numerator units from denominator units
       
