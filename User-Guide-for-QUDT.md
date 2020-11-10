@@ -196,8 +196,6 @@ That is the logic behind the following SPARQL query:
 
     PREFIX qudt: http://qudt.org/schema/qudt/
     PREFIX rdfs: http://www.w3.org/2000/01/rdf-schema#
-    PREFIX smf: http://topbraid.org/sparqlmotionfunctions#
-    PREFIX fn: http://www.w3.org/2005/xpath-functions#
     SELECT DISTINCT ?toConvert ?label ?into ?otherUnitLabel ?multiplyBy ?multiplier
     WHERE {
     BIND ("To convert" AS ?toConvert) .
@@ -205,7 +203,7 @@ That is the logic behind the following SPARQL query:
     BIND ("multiply by" AS ?multiplyBy) .
     ?unit a qudt:Unit .
     ?unit rdfs:label ?label .
-    FILTER (fn:contains (smf:lowerCase(?label), "milligray")) .
+    FILTER(CONTAINS (LCASE(STR(?label)), "milligray")) .
     ?unit qudt:conversionMultiplier ?cm1 .
     ?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
     ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
