@@ -68,3 +68,13 @@ Some users have expressed a desire to tweak the behavior of the QUDT ontology. T
 * To use any extensions in your own application, simply import the desired extension files into your local copy of imports.ttl.
 * If you would like to have any other extensions available to the broader community, please submit a pull request with your new extensions file in the extensions folder. Please choose an intuitive file name and base URI. You can use the skos.ttl file as a template.
 
+## 3. Discussion of absolute and difference measurements
+
+Please follow [link](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
+
+## 4. Finding appropriate units for a QuantityKind
+
+The core QUDT schema pattern [here]() shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every appropriate Unit to point to every relevant QuantityKind. Instead, the QUDT ontology supports an algorithm that calculates the appropriate units for a quantity kind according to the algorithm below.
+
+![AppropriateUnitAlgorithm](https://github.com/qudt/qudt-public-repo/wiki/AppropriateUnitAlgorithm.png)
+
