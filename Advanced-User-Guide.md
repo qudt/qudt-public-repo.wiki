@@ -74,7 +74,7 @@ Please follow [link](https://github.com/qudt/qudt-public-repo/wiki/Support-for-m
 
 ## 4. Finding appropriate units for a QuantityKind
 
-The core QUDT schema pattern [here]() shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every appropriate Unit to point to every relevant QuantityKind. Instead, the QUDT ontology supports an algorithm that calculates the appropriate units for a quantity kind according to the algorithm below.
+The core QUDT schema pattern [here](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.png) shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every appropriate Unit to point to every relevant QuantityKind. Instead, the QUDT ontology supports an algorithm that calculates the appropriate units for a quantity kind according to the algorithm below.
 
 ![AppropriateUnitAlgorithm](https://github.com/qudt/qudt-public-repo/wiki/AppropriateUnitAlgorithm.png)
 
