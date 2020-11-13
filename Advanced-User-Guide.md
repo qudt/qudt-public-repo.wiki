@@ -7,8 +7,7 @@
 
 [3. Discussion of absolute and difference measurements](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
 
-[[4. Finding appropriate units for a QuantityKind|
-https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind]]
+[[4. Finding appropriate units for a QuantityKind|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind]]
 
 
 ## 1. Integrating QUDT into your application
