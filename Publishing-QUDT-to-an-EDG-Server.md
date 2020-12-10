@@ -1,5 +1,7 @@
 This page describes the procedure for uploading the QUDT schema and vocabularies to a remote TopBraid EDG server (separate from the localhost server running with TopBraid Composer). While the steps are being described in batches, the EDG interface encourages you to step through the whole procedure for one graph before proceeding to the next one. The approach you use is entirely up to you.
 
+Keep in mind that there is a publicly available EDG server instance for QUDT [here](http://www.qudt.org/edg/tbl), so you would only need to do this if you need a private version.
+
 There is also a "quick and dirty" method of deploying QUDT to your server described at the bottom of this page, but it offers more limited capabilities (e.g. no search capability from the home page using "Search the EDG")
 
 ### 1. Create EDG Collections
