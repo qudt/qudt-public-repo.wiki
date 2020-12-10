@@ -48,5 +48,7 @@ On this same Settings page, you may need to verify that the Includes section lis
 
 If all goes well, at this point you should be all set!
 
+----
+
 ### Alternative "Quick and Dirty" method of deployment
 To be described soon...
