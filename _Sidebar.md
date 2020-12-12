@@ -4,6 +4,8 @@
 
 [Advanced user guide](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide)
 
+[Publishing QUDT to a TopBraid EDG Server](https://github.com/qudt/qudt-public-repo/wiki/Publishing-QUDT-to-an-EDG-Server)
+
 # Submission Guides
 
 [Unit Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines)
