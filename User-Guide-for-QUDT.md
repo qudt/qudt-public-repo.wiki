@@ -98,17 +98,33 @@ quantitykind:Force	unit:TON_F_US	        TON_F_US
 Here is where the power of the QUDT ontology starts to reveal itself. In the SI system of units, all physical measurements can be described in terms of 7 basic dimensions, and the associated base units:
 
 ### The SI Dimensions and Units
-* Length - meter (m)
-* Time - second (s)
 * Amount of substance - mole (mole)
 * Electric current - ampere (A)
-* Temperature - kelvin (K)
+* Length - meter (m)
 * Luminous intensity - candela (cd)
 * Mass - kilogram (kg)
+* Temperature - kelvin (K)
+* Time - second (s)
 
 (Note that the choice of what the basic dimensions are could have been different. The SI community could have chosen Electric charge instead of Electric current, for example, in which case the Coulomb would have been the base unit for SI. This is important, because there are other systems of units, such as the CGS-EMU system, and the CGS-ESU system, that made different choices for the base dimensions.)
 
-In QUDT every dimension vector is comprised of each of the above base dimensions and an associated exponent. This way they can be compared easily. An example for the QuantityKindDimensionVector associated with Force is:
+In QUDT every dimension vector is comprised of each of the above base dimensions and an associated exponent in the following way: 
+```
+(Dimension1 * dimensional_exponent1) * (Dimension2 * dimensional_exponent2) * ...
+```
+This is repeated for all 7 dimensions and the dimensionless indicator in the following order:
+
+```
+Amount of substance, Electric current, Length, Luminous intensity, Mass, Temperature, Time, Dimensionless
+```
+
+The dimensions and the dimensionless value are indicated with single letter codes which, for the above dimensions and dimensionless are, in order, as above:
+
+```
+A E L I M H T D
+```
+
+An example for the QuantityKindDimensionVector associated with Force is:
 
     qkdv:A0E0L1I0M1H0T-2D0
 
