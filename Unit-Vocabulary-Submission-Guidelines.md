@@ -107,6 +107,7 @@ unit:M
   rdfs:label "Meter"@en-us ;
   qudt:conversionMultiplier "1"^^xsd:double ;
   qudt:conversionOffset "0.0"^^xsd:double ;
+  qudt:hasDimensionVector qkdv:A0E0L1I0M0H0T0D0 ;
   qudt:plainTextDescription "The metric and SI base unit of distance.   The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
   qudt:hasQuantityKind quantitykind:Length ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
@@ -117,8 +118,9 @@ In other words,
 - rdfs:label "Metre"@en . A human-readable label. 
 - qudt:conversionMultiplier . The multiplier to convert to the SI unit of this quantity kind
 - qudt:conversionOffset . The offset used to convert to the SI unit of this quantity kind
+- qudt:hasDimensionVector . The dimension vector associated with this unit
 - qudt:plainTextDescription . Some sort of description
-- qudt:hasQuantityKind . The appropriate quantity kind for this unit
+- qudt:hasQuantityKind . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind)
 - rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
 #### Conventions for rdfs:label
@@ -138,12 +140,11 @@ unit:M
   a qudt:MKS-Unit ;
   qudt:abbreviation "m" ;
   qudt:code "1090" ;
-  qudt:hasQuantityKind quantitykind:Length ;
   qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the metre as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 metres per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:symbol "m" ;
   qudt:ucumCode "m"^^qudt:UCUMcs-term ;
   qudt:uneceCommonCode "MTR" ;
-  skos:exactMatch <http://dbpedia.org/resource/Metre> ;
+  qudt:exactMatch <http://dbpedia.org/resource/Metre> ;
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
 .
 ```
