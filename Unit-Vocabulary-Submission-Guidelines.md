@@ -99,29 +99,30 @@ The rules above should be applied (and interpreted) in the following order:
 ### Required unit properties
 
 The absolute minimum set of required properties are shown in the following example:
-
 ```
-unit:M
+unit:MilliM
   rdf:type qudt:Unit ;
-  rdfs:label "Metre"@en ;
-  rdfs:label "Meter"@en-us ;
-  qudt:conversionMultiplier "1"^^xsd:double ;
-  qudt:conversionOffset "0.0"^^xsd:double ;
+  rdfs:label "Millimetre"@en ;
+  rdfs:label "Millimeter"@en-us ;
+  qudt:conversionMultiplier 0.001 ;
+  qudt:conversionOffset 0.0 ; # mandatory for interval scales only
   qudt:hasDimensionVector qkdv:A0E0L1I0M0H0T0D0 ;
-  qudt:plainTextDescription "The metric and SI base unit of distance.   The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."^^rdf:HTML ;
-  qudt:hasQuantityKind quantitykind:Length ;
+  qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch."^^rdf:HTML ;
+  qudt:hasQuantityKind quantitykind:Length ; 
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
 .
 ```
 In other words,
-- rdf:type . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
-- rdfs:label "Metre"@en . A human-readable label. 
-- qudt:conversionMultiplier . The multiplier to convert to the SI unit of this quantity kind
-- qudt:conversionOffset . The offset used to convert to the SI unit of this quantity kind
-- qudt:hasDimensionVector . The dimension vector associated with this unit
-- qudt:plainTextDescription . Some sort of description
-- qudt:hasQuantityKind . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind)
-- rdfs:isDefinedBy . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
+
+- `rdf:type` . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
+- `rdfs:label` . A human-readable label.
+- `qudt:conversionMultiplier` . The multiplier to convert quantities using this unit to quantities using the SI unit for this quantity kind
+- `qudt:conversionOffset` (optional) . The offset used to convert units for interval scales to the SI unit of this quantity kind
+- `qudt:hasDimensionVector` . The dimension vector associated with this unit
+- `qudt:plainTextDescription` . Some sort of description
+- `qudt:hasQuantityKind` . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind) for a description of the consequences of populating this property
+- `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
+
 
 #### Conventions for rdfs:label
 A few more comments regarding labeling conventions:
@@ -131,8 +132,7 @@ A few more comments regarding labeling conventions:
 * Prefixed units are capitalized, e.g. "PicoCoulomb"
 
 
-
-There are additional recommended properties, shown in this excerpt. (Note that some of these are subject to revision in future versions)
+There are additional recommended properties, shown in this excerpt for the Metre. (Note that some of these are subject to revision in future versions)
 ```
 unit:M
   a qudt:BaseUnit ;
