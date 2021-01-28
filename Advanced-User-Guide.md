@@ -74,7 +74,7 @@ Some users have expressed a desire to tweak the behavior of the QUDT ontology. T
 
 Please follow [link](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
 
-## 4. Finding applicable units for a QuantityKind
+## 4. Computing applicable units for a QuantityKind
 
 The core QUDT schema pattern shown in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#contents) shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every applicable Unit to point to every relevant QuantityKind. Instead, the QUDT ontology includes an algorithm (implemented in both OWL and SHACL) that calculates the applicable units for a quantity kind according to the algorithm below.
 
