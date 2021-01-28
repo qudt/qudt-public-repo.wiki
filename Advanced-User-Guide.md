@@ -86,15 +86,15 @@ Please note that the figure is a simplified example. Indeed, if you, the reader,
 
 Using the above algorithm, the values for qudt:applicableUnit are inferred and asserted in the Quantity Kind graph.
 
-The use of the appropriateUnit property in a query is straightforward. Here's a simple example:
+The use of the applicableUnit property in a query is straightforward. Here's a simple example:
 
 ```
 SELECT ?unit
 WHERE {
-quantitykind:ElectricPower qudt:appropriateUnit ?unit.
+quantitykind:ElectricPower qudt:applicableUnit ?unit.
 }
 ```
 
-On our [EDG server](http://www.qudt.org/edg/tbl), the appropriateUnit values are displayed when viewing any QuantityKind. Here's a screenshot for quantitykind:Work.
+On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are displayed when viewing any QuantityKind. Here's a screenshot for quantitykind:Work.
 
 ![image](https://user-images.githubusercontent.com/1130189/98973421-9235f180-24c8-11eb-99dc-1c1e43ac075d.png)
