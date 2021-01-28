@@ -95,6 +95,4 @@ quantitykind:ElectricPower qudt:applicableUnit ?unit.
 }
 ```
 
-On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are displayed when viewing any QuantityKind. Here's a screenshot for quantitykind:Work.
-
-![image](https://user-images.githubusercontent.com/1130189/98973421-9235f180-24c8-11eb-99dc-1c1e43ac075d.png)
+On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are displayed when viewing any QuantityKind.
