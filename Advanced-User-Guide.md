@@ -74,15 +74,17 @@ Some users have expressed a desire to tweak the behavior of the QUDT ontology. T
 
 Please follow [link](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
 
-## 4. Finding appropriate units for a QuantityKind
+## 4. Finding applicable units for a QuantityKind
 
-The core QUDT schema pattern shown in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#contents) shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every appropriate Unit to point to every relevant QuantityKind. Instead, the QUDT ontology includes an algorithm (implemented in both OWL and SHACL) that calculates the appropriate units for a quantity kind according to the algorithm below.
+The core QUDT schema pattern shown in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#contents) shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every applicable Unit to point to every relevant QuantityKind. Instead, the QUDT ontology includes an algorithm (implemented in both OWL and SHACL) that calculates the applicable units for a quantity kind according to the algorithm below.
 
 ![AppropriateUnitAlgorithm](https://github.com/qudt/qudt-public-repo/wiki/AppropriateUnitAlgorithm.png)
 
-In the abbreviated view shown in the figure, the appropriate units for Power are BTU/Hour and Watt, because both of those units point to the quantity kind Power via the qudt:hasQuantityKind relation. Moving down the skos hierarchy, the appropriate units for Electrical Power are derived from those of Power, because no units explicitly reference Electrical Power. One step further down, Complex Power has only Volt-Amp as the appropriate unit, and not BTU/Hour or Watt, because of step 2 of the algorithm described in the figure. Similarly, appropriate units for Reactive Power are only Volt-Amp Reactive, while appropriate units for Active Power are derived from Complex Power. 
+In the abbreviated view shown in the figure, the applicable units for Power are BTU/Hour and Watt, because both of those units point to the quantity kind Power via the qudt:hasQuantityKind relation. Moving down the skos hierarchy, the applicable units for Electrical Power are derived from those of Power, because no units explicitly reference Electrical Power. One step further down, Complex Power has only Volt-Amp as the applicable unit, and not BTU/Hour or Watt, because of step 2 of the algorithm described in the figure. Similarly, applicable units for Reactive Power are only Volt-Amp Reactive, while applicable units for Active Power are derived from Complex Power. 
 
-Please note that the figure is a simplified example. Indeed, if you, the reader, feel that an appropriate unit is missing, please contact us by registering a [GitHub Issue](https://github.com/qudt/qudt-public-repo/issues).
+Please note that the figure is a simplified example. Indeed, if you, the reader, feel that an applicable unit is missing, please contact us by registering a [GitHub Issue](https://github.com/qudt/qudt-public-repo/issues).
+
+Using the above algorithm, the values for qudt:applicableUnit are inferred and asserted in the Quantity Kind graph.
 
 The use of the appropriateUnit property in a query is straightforward. Here's a simple example:
 
