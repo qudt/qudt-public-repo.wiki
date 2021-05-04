@@ -9,7 +9,7 @@
 
 [[4. Computing applicable units for a QuantityKind|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-computing-applicable-units-for-a-quantitykind]]
 
-[[5. Using the SHACL schema instead of the OWL schema|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#5-]]
+[[5. Using the SHACL schema instead of the OWL schema|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#5-using-the-shacl-schema-instead-of-the-owl-schema]]
 
 
 ## 1. Integrating QUDT into your application
