@@ -9,6 +9,8 @@
 
 [[4. Computing applicable units for a QuantityKind|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-computing-applicable-units-for-a-quantitykind]]
 
+[[5. Using the SHACL schema instead of the OWL schema|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#5-]]
+
 
 ## 1. Integrating QUDT into your application
 
@@ -96,3 +98,20 @@ quantitykind:ElectricPower qudt:applicableUnit ?unit.
 ```
 
 On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are displayed when viewing any QuantityKind.
+
+## 5. Using the SHACL schema instead of the OWL schema
+
+If you want to use the SHACL schema and not the OWL schema for QUDT, you will need to modify the graph URI for the SHACL graph from 
+
+```
+http://qudt.org/2.1/schema/shacl/qudt
+```
+
+to
+```
+http://qudt.org/2.1/schema/qudt
+```
+
+...in the file SCHEMA_QUDT_NoOWL-v2.1.7.ttl
+
+This is needed because all the vocabulary graphs import this URI. Depending on your environment, if it is not found, your IDE may go off to the web to find it, and it is out there as an OWL schema. Of course, you should NOT have the OWL schema in your environment either.
