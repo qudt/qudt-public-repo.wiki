@@ -101,7 +101,7 @@ On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are 
 
 ## 5. Using the SHACL schema instead of the OWL schema
 
-If you want to use the SHACL schema and not the OWL schema for QUDT, you will need to modify the graph URI for the SHACL graph from 
+One powerful aspect of the QUDT architecture is that you can use the vocabularies with either the OWL QUDT schema or with the SHACL QUDT schema. The is because the vocabularies are simply RDF graphs. If you want to use the SHACL schema and not the OWL schema for QUDT, you will need to modify all occurrences of the following URI (most notably the base URI for the SHACL graph) from 
 
 ```
 http://qudt.org/2.1/schema/shacl/qudt
@@ -112,6 +112,6 @@ to
 http://qudt.org/2.1/schema/qudt
 ```
 
-...in the file SCHEMA_QUDT_NoOWL-v2.1.7.ttl
+...in the file SCHEMA_QUDT_NoOWL-v2.1.7.ttl. This file is part of the QUDT Release set, and can be found in the /schema/shacl folder.
 
-This is needed because all the vocabulary graphs import this URI. Depending on your environment, if it is not found, your IDE may go off to the web to find it, and it is out there as an OWL schema. Of course, you should NOT have the OWL schema in your environment either.
+This is needed because all the vocabulary graphs import this URI. Depending on your environment, if it is not found, your IDE may go off to the web to find it, and it is out there as an OWL schema. Of course, you should NOT have the OWL schema in your environment either. Once you have made this change, you are now up and running in a SHACL world.
