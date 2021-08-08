@@ -118,7 +118,7 @@ In other words,
 - qudt:plainTextDescription . Some sort of description
 - rtfs:label . The appropriate label for this quantitykind
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
-- skos:broader . Required if this is a specialization of another quantity (i.e. it has the same dimensionality, but is more specific).
+- skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
 
 There are additional recommended properties, shown in this excerpt:
 ```
