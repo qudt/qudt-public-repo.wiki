@@ -11,7 +11,7 @@ This document describes the required procedures to submit a conforming unit to a
 
 ## Adding a unit to an existing vocabulary file. (Recommended method)
 
-To add a new unit to the existing vocabulary, code should be added either directly to the file, or to a staging file in the /submissions folder (If there is uncertainty, please ask). Example entries are given below.
+To add a new unit to the existing vocabulary, code should be added either directly to the file (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask). Example entries are given below.
 The following 6 rules apply:
 ### Qname naming rules
 
@@ -148,6 +148,12 @@ unit:M
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
 .
 ```
+#### Synonyms
+
+Sometimes units with different common names are really the same in magnitude and dimension, but there is not agreement on which is the "main" name. AMU (Atomic Mass Unit) and Da (Dalton) are examples. In these cases, rather than populating a skos:altLabel relation, it might be more appropriate to define both units, with each one pointing to the other using qudt:exactMatch.
+
+#### Final note
+
 All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
 
 ## Adding a new unit vocabulary
