@@ -210,8 +210,8 @@ The approach we will use is shown in the following pseudocode:
 
 That is the logic behind the following SPARQL query:
 
-    PREFIX qudt: http://qudt.org/schema/qudt/
-    PREFIX rdfs: http://www.w3.org/2000/01/rdf-schema#
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX qudt: <http://qudt.org/schema/qudt/>
     SELECT DISTINCT ?toConvert ?label ?into ?otherUnitLabel ?multiplyBy ?multiplier
     WHERE {
     BIND ("To convert" AS ?toConvert) .
