@@ -174,5 +174,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2020-07-03 by Jack Hodges)
+(File last modified 2022-10-25 by Steve Ray)
 
