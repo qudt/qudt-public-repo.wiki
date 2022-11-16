@@ -13,9 +13,11 @@ This guide attempts to explain how the QUDT model should be used.
 
 [6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
 
-[7. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-a-quantity-with-multiple-units)
+[7. Special case of Quantity Kind with no Dimension Vector](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-special-case-of-quantity-kind-with-no-dimension-vector)
 
-[8. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-other-systems-of-units)
+[8. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-a-quantity-with-multiple-units)
+
+[9. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#9-other-systems-of-units)
 
 
 Please refer to the following architecture diagram for the key QUDT classes (the QUDT architecture overview can be read <A HREF="http://www.qudt.org/pages/QUDToverviewPage.html">here</A>.
@@ -270,7 +272,11 @@ Here's a diagram that shows the final result:
 
 Most of the dimensionless quantity kind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
 
-## 7. A Quantity with multiple units
+## 7. Special case of Quantity Kind with no Dimension Vector
+
+Occasionally, one encounters a quantity kind that has no dimension vector. (Normally, all quantity kinds are required to have an associated dimension vector). A good example of this is quantitykind:Viscosity. There are multiple kinds of viscosity: DynamicViscosity, KinematicViscosity... and they have different dimensions. In QUDT, we relate these specific kinds of viscosity to quantitykind:Viscosity using the skos:broader relation, but quantitykind:Viscosity itself is a dimensionally ambiguous concept, and thus has no associated dimension vector. It is important to recognize this as distinct from quantity kinds that have a **dimensionless** dimension vector (i.e. A0E0L0I0M0H0T0D1). The entry for quantitykind:Viscosity appears in the quantity kind vocabulary because it is a familiar concept to many users, even though it is dimensionally ambiguous. Because it has no dimension vector, no units point to it.
+
+## 8. A Quantity with multiple units
 
 Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Fahrenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
@@ -290,6 +296,6 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
     qudt:value "295.37"^^xsd:float ;
     .
 
-## 8. Other Systems of Units
+## 9. Other Systems of Units
 
 
