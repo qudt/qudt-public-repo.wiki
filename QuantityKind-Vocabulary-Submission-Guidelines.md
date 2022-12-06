@@ -115,7 +115,7 @@ quantitykind:AbsorbedDose
 In other words,
 - rdf:type . qudt:QuantityKind, and optionally any other qudt class names in the QuantityKind class hierarchy
 - qudt:hasDimensionVector . The system-of-quantities agnostic dimensions associated with this quantity kind
-- qudt:plainTextDescription . Some sort of description
+- qudt:plainTextDescription . Some sort of description (No language tags here, please).
 - rtfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
 - skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
