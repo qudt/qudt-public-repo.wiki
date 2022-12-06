@@ -119,7 +119,7 @@ In other words,
 - `qudt:conversionMultiplier` . The multiplier to convert quantities using this unit to quantities using the SI unit for this quantity kind
 - `qudt:conversionOffset` (optional) . The offset used to convert units for interval scales to the SI unit of this quantity kind
 - `qudt:hasDimensionVector` . The dimension vector associated with this unit
-- `qudt:plainTextDescription` . Some sort of description
+- `qudt:plainTextDescription` . Some sort of description. (No language tags here, please, unlike rdfs:label, described below).
 - `qudt:hasQuantityKind` . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind) for a description of the consequences of populating this property
 - `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
