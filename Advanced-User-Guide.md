@@ -101,6 +101,8 @@ On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are 
 
 ## 5. Using the SHACL schema instead of the OWL schema
 
+**(Important note: As of the January 2023 Release, the default schema will be switched to the SHACL graph instead of the OWL graph)**
+
 One powerful aspect of the QUDT architecture is that you can use the vocabularies with either the OWL QUDT schema or with the SHACL QUDT schema. The is because the vocabularies are simply RDF graphs. If you want to use the SHACL schema and not the OWL schema for QUDT, you will need to change the import statement within schema/SCHEMA-FACADE_QUDT-v2.1.18.ttl (Graph URI is http://qudt.org/2.1/schema/facade/qudt) from 
 
 ```
