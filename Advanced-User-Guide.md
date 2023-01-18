@@ -101,19 +101,19 @@ On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are 
 
 ## 5. Using the SHACL schema instead of the OWL schema
 
-**(Important note: As of the January 2023 Release, the default schema will be switched to the SHACL graph instead of the OWL graph. This GitHub repository Facade file contains this change as of 2023-01-10)**
+**(Important note: As of the January 2023 Release, the default schema was switched to the SHACL graph instead of the OWL graph. This GitHub repository Facade file contains this change as of 2023-01-10)**
 
-One powerful aspect of the QUDT architecture is that you can use the vocabularies with either the OWL QUDT schema or with the SHACL QUDT schema. The is because the vocabularies are simply RDF graphs. If you want to use the SHACL schema and not the OWL schema for QUDT, you will need to change the import statement within schema/SCHEMA-FACADE_QUDT-v2.1.18.ttl (Graph URI is http://qudt.org/2.1/schema/facade/qudt) from 
+One powerful aspect of the QUDT architecture is that you can use the vocabularies with either the OWL QUDT schema or with the SHACL QUDT schema. This is because the vocabularies are simply RDF graphs. If you want to use the OWL schema and not the SHACL schema for QUDT, you will need to change the import statement within schema/SCHEMA-FACADE_QUDT-v2.1.18.ttl (Graph URI is http://qudt.org/2.1/schema/facade/qudt) from 
 
-```
-  owl:imports <http://qudt.org/2.1/schema/qudt> ;
-```
-
-to
 ```
   owl:imports <http://qudt.org/2.1/schema/shacl/qudt> ;
 ```
 
+to
+```
+  owl:imports <http://qudt.org/2.1/schema/qudt> ;
+```
+
 This file is part of the QUDT Release set, and can be found in the schema folder.
 
-Once you have made this change, you are now up and running in a SHACL world.
+Once you have made this change, you are back to running in an OWL world.
