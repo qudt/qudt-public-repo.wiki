@@ -124,7 +124,7 @@ There are additional recommended properties, shown in this excerpt:
 ```
 quantitykind:AbsorbedDose
   qudt:symbol "D" ;
-  skos:exactMatch <http://dbpedia.org/resource/Absorbed_dose> ;
+  qudt:exactMatch <http://dbpedia.org/resource/Absorbed_dose> ;
   skos:prefLabel "Absorbed Dose" ;
   prov:wasDerivedFrom <http://www.iso.org/iso/catalogue_detail?csnumber=31895> ;
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Absorbed_dose> ;
