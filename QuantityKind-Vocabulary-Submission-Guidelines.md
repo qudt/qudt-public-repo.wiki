@@ -40,7 +40,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
 	Include "Per" in the Name
 
       Example:
-      CubicElectricDipoleMomentPerSquareEnergy where CubicElectricDipoleMoment is one quantity, SquareEnergy is another, and the combination is this quantity kind
+      ElectricDipoleMoment_CubicPerEnergy_Squared where ElectricDipoleMoment_Cubic is one quantity, Energy_Squared is another, and the combination is this quantity kind
 The following 6 rules apply to specialty quantity kinds
 
 * Rule 6: Constant quantity kinds
