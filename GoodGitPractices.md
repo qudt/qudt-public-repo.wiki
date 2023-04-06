@@ -10,7 +10,7 @@ There are essentially three stages:
 ## Making changes to file(s)
 1. Ensure you are up to date on your fork of the repo:
 ```
-    git checkout master
+    git checkout main
     git pull
 ```
 
@@ -32,12 +32,12 @@ There are essentially three stages:
 ```
     git commit -m 'Descriptive message about the change'
 ```
-7. Bring in the latest changes in master before you push:
+7. Bring in the latest changes in main before you push:
 ```
-    git checkout master
+    git checkout main
     git pull
     git checkout srr-mynewbranch
-    git merge master
+    git merge main
 ```
 8. Push your branch to the remote. The first time, you'll need to create the branch on the remote:
 ```
@@ -51,7 +51,7 @@ There are essentially three stages:
 
 ## Submitting a pull request for review
 1. This is most easily done via the Github website. Once you have pushed your branch, 
-   it will show up under the "branches" tab. Just click the button that says "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. You will normally request to merge from your own fork/branch into the qudt/qudt-public-repo master branch.
+   it will show up under the "branches" tab. Just click the button that says "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. You will normally request to merge from your own fork/branch into the qudt/qudt-public-repo main branch.
 
 
 
