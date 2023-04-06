@@ -11,7 +11,7 @@ This document describes the required procedures to submit a conforming unit to a
 
 ## Adding a unit to an existing vocabulary file. (Recommended method)
 
-To add a new unit to the existing vocabulary, code should be added either directly to the file (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask). Example entries are given below.
+To add a new unit to the existing vocabulary, code should be added either directly to the Units vocabulary file, vocab/unit/VOCAB_QUDT-UNITS-ALL-v2.1.ttl (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask). Example entries are given below.
 The following 6 rules apply:
 ### Qname naming rules
 
