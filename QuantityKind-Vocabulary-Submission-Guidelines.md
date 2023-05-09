@@ -149,5 +149,5 @@ Alternatively, you could copy an existing quantitykind graph and modify it, maki
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2022-10-25 by Steve Ray)
+(File last modified 2023-05-09 by Steve Ray)
 
