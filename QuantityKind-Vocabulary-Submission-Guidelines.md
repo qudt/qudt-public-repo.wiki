@@ -105,7 +105,7 @@ The absolute minimum set of required properties are shown in the following examp
 ```
 quantitykind:AbsorbedDose
   rdf:type qudt:QuantityKind ;
-  qudt:hasDimensionVector <http://qudt.org/vocab/dimension/A0E0L2I0M0H0T-2D0> ;
+  qudt:hasDimensionVector qkdv:A0E0L2I0M0H0T-2D0 ;
   qudt:plainTextDescription "Absorbed Dose (also known as Total Ionizing Dose, TID) is a measure of the energy deposited in a medium by ionizing radiation. It is equal to the energy deposited per unit mass of medium, and so has the unit J/kg, which is given the special name Gray (Gy)." ;
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/quantitykind> ;
   rdfs:label "Absorbed Dose" ;
@@ -114,7 +114,7 @@ quantitykind:AbsorbedDose
 ```
 In other words,
 - rdf:type . qudt:QuantityKind, and optionally any other qudt class names in the QuantityKind class hierarchy
-- qudt:hasDimensionVector . The system-of-quantities agnostic dimensions associated with this quantity kind
+- qudt:hasDimensionVector . The dimensions associated with this quantity kind
 - qudt:plainTextDescription . Some sort of description (No language tags here, please).
 - rtfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
