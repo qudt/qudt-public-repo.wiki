@@ -22,7 +22,7 @@ Of course, each qname must be unique in the unit: namespace.
       Example:
       unit:A for Ampere, and unit:ANGSTROM for Angstrom
 ```
-* Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores
+* Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores. Also note that while units are always specified in UPPERCASE, qualifiers may be either UPPERCASE or CamelCase.
 ```
       Example:
       GAL_IMP means "Imperial Gallon"
@@ -56,7 +56,7 @@ Of course, each qname must be unique in the unit: namespace.
 ```   
    * Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
 
-* Rule 3: Numeric multipliers/prefixes aren't separated from the unit
+* Rule 3: Numeric multipliers/prefixes aren't separated from the unit. The prefixes supported are those found [here](https://www.qudt.org/doc/DOC_VOCAB-PREFIXES.html). Note that they are specified in CamelCase.
 
       Example:
       MilliSEC
