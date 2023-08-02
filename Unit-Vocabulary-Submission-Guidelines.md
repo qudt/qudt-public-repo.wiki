@@ -124,14 +124,40 @@ In other words,
 - `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
 
 
-#### Conventions for rdfs:label
+### Conventions for rdfs:label
 A few more comments regarding labeling conventions:
+* Titlecase will be used (see, for example, https://titlecase.com/). From that site: 
+> Title case basically means to capitalize every word with the exception of articles (a, an, the), coordinating conjunctions (and, or, but,...), and (short) prepositions (in, on, for, up,...).
 * Note that we are using international spelling for labels, with the @en language tag. When the U.S. spelling differs, we add a second label instance with the @en-us tag, and additional label instances for each additional language.
 * skos:altLabel with a language tag is appropriate for alternative ways of referring to that entity other than a direct translation of the label into another language, (e.g. unit:MilliIN has rdfs:label "Milli-inch"@en, skos:altLabel "mil"@en-us and skos:altLabel "thou"@en-gb.
 * For units raised to some power, we use the terms "Square xyz", "Cubic xyz", "Quartic xyz"... rather that "xyz Squared"
 * For reciprocal units, we use the term "Reciprocal xyz" rather than "Per xyz", e.g. "Reciprocal Hour". But note Rule 5 regarding the separation of numerator and denominator in compound units, using "-PER-"
-* Prefixed units are capitalized, e.g. "PicoCoulomb"
+* Case - In QUDT, Titlecase means that "per" will not be capitalized
+  - Microgray
+  - Picocoulomb
+  - Becquerel Second per Cubic Metre
+  - Erg per Gram Second
+  - Gray per Second
+  - Microradian 
+  - Minute
 
+* Plural vs. Singular - Everything will be singular
+  - Millimole per Kilogram
+  - Femtomole per Litre
+
+* Abbreviations - Terms will be written out fully, with the abbreviation in parentheses. Note that we record the symbol explicitly using qudt:symbol, which may be different from the abbreviation.
+  - British Thermal Unit (BTU)
+
+* Parentheses - It is also worth noting that qualifiers (denoted with an underscore in the URI) normally appear in the label within parentheses.
+
+* Hyphens - Just use Titlecase, but with a hyphen when it is commonly used in natural language
+  - Astronomical Unit (AU)
+  - Light-year
+  - Atomic Number
+
+These conventions are not perfect, nor are they comprehensive, underscoring the reason we have paid a lot of attention to removing ambiguity in naming URIs.
+
+Finally, since assigning these labels doesn't easily lend itself to automation, we look to you, the open source community, to help us with crowd-sourced fixes! We encourage you to submit pull requests!
 
 There are additional recommended properties, shown in this excerpt for the Metre. (Note that some of these are subject to revision in future versions)
 ```
@@ -174,5 +200,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2022-10-25 by Steve Ray)
+(File last modified 2023-08-02 by Steve Ray)
 
