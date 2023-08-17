@@ -22,7 +22,7 @@ Of course, each qname must be unique in the unit: namespace.
       Example:
       unit:A for Ampere, and unit:ANGSTROM for Angstrom
 ```
-* Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores. Also note that while units are always specified in UPPERCASE, qualifiers may be either UPPERCASE or CamelCase.
+* Rule 1: Underscore: concept qualifiers will be separated from the unit and other qualifiers with underscores. Also note that while units are always specified in UPPERCASE, qualifiers may be either UPPERCASE or TitleCase.
 ```
       Example:
       GAL_IMP means "Imperial Gallon"
@@ -33,7 +33,7 @@ Of course, each qname must be unique in the unit: namespace.
 
 ```
       Example:
-      LB_M is not needed for pound of mass - just LB
+      LB_M is not required for pound of mass - just LB (however the explicit version, LB_M is also in the vocabulary, related to LB by qudt:exactMatch
       OZ_VOL for volume (but also see rule 2.4 about jurisdictions)
       LB_F for pound of force
 ```
@@ -56,7 +56,7 @@ Of course, each qname must be unique in the unit: namespace.
 ```   
    * Rule 2.5: Everything else is added to the end of the qualifier list, in alphabetical order, and defaults to empty
 
-* Rule 3: Numeric multipliers/prefixes aren't separated from the unit. The prefixes supported are those found [here](https://www.qudt.org/doc/DOC_VOCAB-PREFIXES.html). Note that they are specified in CamelCase.
+* Rule 3: Numeric multipliers/prefixes aren't normally separated from the unit. However, note the example shown in Rule 6. The prefixes supported are those found [here](https://www.qudt.org/doc/DOC_VOCAB-PREFIXES.html). Note that they are specified in TitleCase.
 
       Example:
       MilliSEC
@@ -71,7 +71,7 @@ Number directly after a unit denotes that unit raised to the power of the number
 
 * Rule 5: Hyphens
 
-    a) - separates units that should be multiplied together
+    a) - separates units and/or prefixes that should be multiplied together (see Rule 6 for use of prefixes with hyphens)
 
     b) Units separated by hyphens should appear in alphabetical order as a general rule. This rule is, however, relaxed when the common usage of a term is not alphabetical (such as Newton-Metre, unit:N-M, instead of Metre-Newton, unit:M-N). This is done for ease of use.
 
@@ -86,15 +86,15 @@ Number directly after a unit denotes that unit raised to the power of the number
 
 * Rule 6: Order of Operations
 
-The rules above should be applied (and interpreted) in the following order:
+The rules above should be applied (and interpreted) according to the following precedence:
 1. Qualifiers
 2. Multipliers/Prefixes
 3. Exponents (power)
 4. Hyphens
     
       Example:
-      KiloM3 means (Kilometre)\**3, or cubic kilometres, not Kilo(M\**3), or 1000 cubic metres, because Prefixes precede Power.
-      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3.
+      KiloM3 means (Kilometre)\**3, or cubic kilometres, not Kilo(M\**3), or 1000 cubic metres, because prefixes precede exponents.
+      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3. To represent a unit defined as thousands of cubic metres, the URI would be Kilo-M3, because the exponent is evaluated before the hyphen.
 
 ### Required unit properties
 
@@ -200,5 +200,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2023-08-02 by Steve Ray)
+(File last modified 2023-08-16 by Steve Ray)
 
