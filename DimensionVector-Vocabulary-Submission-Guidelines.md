@@ -82,7 +82,7 @@ In other words,
 - qudt:isDimensionInSystem . The System of Quantities this dimension vector is part of (possibly multiple)
 - rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file)
 
-There are additional recommended properties, shown in this excerpt:
+There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
 ```
 qkdv:A0E-1L0I0M1H0T-1D0
   qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
