@@ -120,7 +120,7 @@ In other words,
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
 - skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
 
-There are additional recommended properties, shown in this excerpt:
+There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
 ```
 quantitykind:AbsorbedDose
   qudt:symbol "D" ;
