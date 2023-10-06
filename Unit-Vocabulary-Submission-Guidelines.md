@@ -159,7 +159,7 @@ These conventions are not perfect, nor are they comprehensive, underscoring the 
 
 Finally, since assigning these labels doesn't easily lend itself to automation, we look to you, the open source community, to help us with crowd-sourced fixes! We encourage you to submit pull requests!
 
-There are additional recommended properties, shown in this excerpt for the Metre. (Note that some of these are subject to revision in future versions)
+There are additional recommended properties, shown in this excerpt for the Metre. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions. (Note that some of these are subject to revision in future versions)
 ```
 unit:M
   a qudt:BaseUnit ;
