@@ -32,7 +32,7 @@ Here's the Turtle source code for this:
 
     wiki-examples:MyThermostatSetting
     rdf:type qudt:Quantity ;
-    qudt:unit unit:DEG_F ;
+    qudt:hasUnit unit:DEG_F ;
     qudt:value "72.0"^^xsd:float ;
     .
 
@@ -278,7 +278,7 @@ On rare occasions, one encounters a quantity kind that has no dimension vector. 
 
 ## 8. A Quantity with multiple units
 
-Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Fahrenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:unit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
+Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Fahrenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:hasUnit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
     wiki-examples:MySmarterThermostatSetting
     a qudt:Quantity ;
@@ -287,12 +287,12 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
     .
     wiki-examples:FahrenheitSetting
     rdf:type qudt:QuantityValue ;
-    qudt:unit unit:DEG_F ;
+    qudt:hasUnit unit:DEG_F ;
     qudt:value "72.0"^^xsd:float ;
     .
     wiki-examples:KelvinSetting
     rdf:type qudt:QuantityValue ;
-    qudt:unit unit:K ;
+    qudt:hasUnit unit:K ;
     qudt:value "295.37"^^xsd:float ;
     .
 
