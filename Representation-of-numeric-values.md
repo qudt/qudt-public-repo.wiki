@@ -5,7 +5,7 @@ There are tradeoffs regarding how numeric values are represented in QUDT. Some o
 First, some definitions to clarify some of the issues:
 
 - Number of Significant Figures - The number of decimal places that specify the precision with which a numerical value is given
-- Number of Zeroes - When representing a number as a simple decimal, the number of consecutive zeroes after the decimal point (for numbers smaller than 1.0 in magnitude, or the number of consecutive zeroes before the decimal point (for numbers larger than 1.0 in magnitude)
+- Scale (Number of Zeroes) - When representing a number as a simple decimal, the number of consecutive zeroes after the decimal point (for numbers smaller than 1.0 in magnitude, or the number of consecutive zeroes before the decimal point (for numbers larger than 1.0 in magnitude)
 
 #### 1. QUDT aims primarily to accurately and precisely record numerical values lexically, captured in the Turtle (.ttl) files.
 The implication of this position is that implementation consequences are not the principal responsibility of QUDT. As technology evolves, the implementation consequences can also change, but the lexical representation of numerical values is unaffected.
