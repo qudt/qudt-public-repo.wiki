@@ -107,7 +107,7 @@ unit:MilliM
   qudt:conversionMultiplierSN 1.0E-3 ;
   qudt:conversionOffset 0.0 ; # mandatory for interval scales only
   qudt:hasDimensionVector qkdv:A0E0L1I0M0H0T0D0 ;
-  qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch."^^rdf:HTML ;
+  qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch." ;
   qudt:hasQuantityKind quantitykind:Length ; 
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
 .
@@ -115,7 +115,7 @@ unit:MilliM
 In other words,
 
 - `rdf:type` . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
-- `rdfs:label` . A human-readable label.
+- `rdfs:label` . A human-readable ASCII label, with a language tag
 - `qudt:conversionMultiplier` . The multiplier to convert quantities using this unit to quantities using the SI unit for this quantity kind, expressed as an xsd:decimal
 - `qudt:conversionMultiplierSN` . The multiplier expressed in scientific notation
 - `qudt:conversionOffset` (optional) . The offset used to convert units for interval scales to the SI unit of this quantity kind
