@@ -94,7 +94,7 @@ The rules above should be applied (and interpreted) according to the following p
     
       Example:
       KiloM3 means (Kilometre)\**3, or cubic kilometres, not Kilo(M\**3), or 1000 cubic metres, because prefixes precede exponents.
-      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3. To represent a unit defined as thousands of cubic metres, we would define a "pseudo unit" CubicM to be used only when in combination with a prefix. The URI would thus be KiloCubicM, because the exponent is evaluated before the hyphen. (Currently, the only requested example of this is KiloCubicFT, meaning thousands of cubic feet).
+      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3. To represent a unit defined as thousands of cubic metres, we would define a "pseudo unit" CubicM to be used only when in combination with a prefix. The URI would thus be KiloCubicM. (Currently, the only requested example of this is KiloCubicFT, meaning thousands of cubic feet).
 
 ### Required unit properties
 
