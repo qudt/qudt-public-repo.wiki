@@ -71,7 +71,7 @@ Number directly after a unit denotes that unit raised to the power of the number
 
 * Rule 5: Hyphens
 
-    a) - separates units and/or prefixes that should be multiplied together (see Rule 6 for use of prefixes with hyphens)
+    a) - separates units that should be multiplied together
 
     b) Units separated by hyphens should appear in alphabetical order as a general rule. This rule is, however, relaxed when the common usage of a term is not alphabetical (such as Newton-Metre, unit:N-M, instead of Metre-Newton, unit:M-N). This is done for ease of use.
 
@@ -94,7 +94,7 @@ The rules above should be applied (and interpreted) according to the following p
     
       Example:
       KiloM3 means (Kilometre)\**3, or cubic kilometres, not Kilo(M\**3), or 1000 cubic metres, because prefixes precede exponents.
-      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3. To represent a unit defined as thousands of cubic metres, the URI would be Kilo-M3, because the exponent is evaluated before the hyphen.
+      Thus, the conversionMultiplier to cubic metres is 10\**9 rather than 10\**3. To represent a unit defined as thousands of cubic metres, we would define a "pseudo unit" CubicM to be used only when in combination with a prefix. The URI would thus be KiloCubicM, because the exponent is evaluated before the hyphen. (Currently, the only requested example of this is KiloCubicFT, meaning thousands of cubic feet).
 
 ### Required unit properties
 
@@ -201,5 +201,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2023-08-16 by Steve Ray)
+(File last modified 2024-06-25 by Steve Ray)
 
