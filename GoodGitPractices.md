@@ -32,12 +32,12 @@ There are essentially three stages:
 ```
     git commit -m 'Descriptive message about the change'
 ```
-7. Bring in the latest changes in main before you push:
+7. Bring in the latest changes in main before you push by **rebasing**:
 ```
     git checkout main
     git pull
     git checkout srr-mynewbranch
-    git merge main
+    git rebase main
 ```
 8. Push your branch to the remote. The first time, you'll need to create the branch on the remote:
 ```
@@ -47,16 +47,41 @@ There are essentially three stages:
 ```
     git push
 ```
+   If you had to rebase your branch after pushing, a subsequent push will fail because rebasing changes your commit history. In this case, you need to force-push:
+```
+    git push --force
+```
+To format the RDF sources and to run all the necessary checks, build the project with maven (see the [README](/qudt/qudt-public-repo/blob/main/README.md)):
+```
+   mvn spotless:apply install
+```
+
+## If you want feedback but are not done yet
+
+Submit a 'Draft' PR. Such a PR cannot be merged. You're safe.
+
+## Before Submitting a pull request
+
+Each PR will be squashed (all commits will be aggregated into one). The admins will try to create a good commit message from your commit history, but if you squash your commits before submitting the PR, you have more control over that message.
+
+Please use this checklist:
+
+- [ ] I have built the project locally with `mvn install` and it succeeded
+- [ ] I have added an entry to the [CHANGELOG.md](/qudt/qudt-public-repo/blob/main/CHANGELOG.md) file
 
 
 ## Submitting a pull request for review
-1. This is most easily done via the Github website. Once you have pushed your branch, 
-   it will show up under the "branches" tab. Just click the button that says "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. You will normally request to merge from your own fork/branch into the qudt/qudt-public-repo main branch.
-
+1. Go to the Github website once you have pushed your branch.
+2. Navigate to the code -> branches tab.
+3. Click "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. 
+4. Select your own fork/branch as source and the qudt/qudt-public-repo main branch as target.
+5. Give the qudt admins access to your branch, so they can fix minor things without having to get back to you (speeds things up)
+6. Submit the pull request
+7. Wait until the results of the server-side build is displayed. If there is a problem, have a look at the details and try to fix it. If you cannot, the admins will look into it.
 
 
 ## Reviewing and merging
 (done by a member of the Approver team).
 
    
-   (File last modified 2020-02-19 by Steve Ray)
+   (File last modified 2024-11-13 by fkleedorfer)
