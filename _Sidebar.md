@@ -1,3 +1,9 @@
+# Installation Guides
+
+[Installing QUDT for Consumers](https://github.com/qudt/qudt-public-repo/wiki/Installing-QUDT-for-Consumers)
+
+[Installing QUDT for Contributors](https://github.com/qudt/qudt-public-repo/wiki/Installing-QUDT-for-Contributors)
+
 # User Guides
 
 [Introductory user guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT)
