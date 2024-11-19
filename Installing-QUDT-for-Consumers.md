@@ -1,0 +1,1 @@
+This page describes installation methods for a "consumer" who just wants to use the QUDT ontology in their own application, but not to change it in any way. There is a companion page here that describes how a developer can install the QUDT in ways that support contributing new Units, QuantityKinds, or even community extensions.
