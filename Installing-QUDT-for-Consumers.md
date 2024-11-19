@@ -1,1 +1,11 @@
-This page describes installation methods for a "consumer" who just wants to use the QUDT ontology in their own application, but not to change it in any way. There is a companion page here that describes how a developer can install the QUDT in ways that support contributing new Units, QuantityKinds, or even community extensions.
+This page describes installation methods for a "consumer" who just wants to use the QUDT ontology in their own application, but not to change it in any way. There is a companion page [here](https://github.com/qudt/qudt-public-repo/wiki/Installing-QUDT-for-Contributors) that describes how a developer can install the QUDT in ways that support contributing new Units, QuantityKinds, or even community extensions, via GitHub Pull Requests.
+
+## Option 1 - Download the latest Release
+Go the the [Releases page](https://github.com/qudt/qudt-public-repo/releases) and choose any version. The latest version **not** marked "Snapshot" is the most recent stable release. If you want the absolute latest, choose the Snapshot release, but there may be some experimental, not-yet-stable changes. Once you have downloaded either the zip or tar.gz file, unzip the file to place the expanded folders wherever you need them.
+
+## Option 2 - Use Resolvable URIs
+For the Linked Data community, you can just refer to any of the QUDT graphs or instances as resolvable URIs. This approach works well with Protege using the "Open from URL" menu item. Since Protege transitively follows owl:imports statements, you probably want to just load http://qudt.org/vocab/unit/ and it will bring in all the other schema and vocabulary graphs needed.
+
+So, for example, if you want the latest Units graph in its entirety, refer to it as http://qudt.org/vocab/unit/ in your application. Variants such as https://qudt.org/vocab/unit/ and https://qudt.org/2.1/vocab/unit also work. (All http: requests are automatically redirected to https: requests). We will be moving toward full semantic versioning soon, so you can link to the latest, un-versioned URI, or to a specific version this way.
+
+In the same way, you can refer to an individual Unit (or other instance), such as http://qudt.org/vocab/unit/A for the Ampere. We use content negotiation, so if you enter that in a browser, you get an HTML page. The same URI from an application will give you a Turtle snippet. (You can look at the snippet in your browser by entering http://qudt.org/vocab/unit/A.ttl)
