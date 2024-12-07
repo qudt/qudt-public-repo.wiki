@@ -39,7 +39,12 @@ There are essentially three stages:
     git checkout srr-mynewbranch
     git rebase main
 ```
-8. Push your branch to the remote. The first time, you'll need to create the branch on the remote:
+8. If you have Maven installed locally, re-serialize the files with Maven (see the [README](/qudt/qudt-public-repo/blob/main/README.md)). If you don't do this step, you must do step 10 below. 
+```
+   mvn spotless:apply install
+```
+
+9. Push your branch to the remote. The first time, you'll need to create the branch on your remote fork:
 ```
     git push --set-upstream origin srr-mynewbranch
 ```
@@ -51,10 +56,12 @@ There are essentially three stages:
 ```
     git push --force
 ```
-To format the RDF sources and to run all the necessary checks, build the project with maven (see the [README](/qudt/qudt-public-repo/blob/main/README.md)):
-```
-   mvn spotless:apply install
-```
+
+ 10. If you did not re-serialize the files locally using Maven, do it now on the GitHub website:
+ -  a. Go to the GitHub website for your fork after you pushed your changes.
+ -  b. Select the Actions tab at the top and press the "Format sources and commit to branch" workflow.
+ -  c. Click on the "Run Workflow" button at the right, and choose your branch name from the list presented.
+ -  d. The workflow will re-serialize the files and commit the changes to the branch you chose. (If you want a copy of the changed files locally, you should execute 'git pull' back on your local machine).
 
 ## If you want feedback but are not done yet
 
@@ -66,7 +73,7 @@ Each PR will be squashed (all commits will be aggregated into one). The admins w
 
 Please use this checklist:
 
-- [ ] I have built the project locally with `mvn install` and it succeeded
+- [ ] I have built the project locally with `mvn install` and it succeeded, or I re-serialized my branch as described above
 - [ ] I have added an entry to the [CHANGELOG.md](/qudt/qudt-public-repo/blob/main/CHANGELOG.md) file
 
 
