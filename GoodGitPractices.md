@@ -32,12 +32,12 @@ There are essentially three stages:
 ```
     git commit -m 'Descriptive message about the change'
 ```
-7. Bring in the latest changes in main before you push by **rebasing**:
+7. Bring in the latest changes in main before you push by **merging**:
 ```
     git checkout main
     git pull
     git checkout srr-mynewbranch
-    git rebase main
+    git merge main
 ```
 8. If you have Maven installed locally, re-serialize the files with Maven (see the [README](/qudt/qudt-public-repo/blob/main/README.md)). If you don't do this step, you must do step 10 below. 
 ```
@@ -51,10 +51,6 @@ There are essentially three stages:
    Later, when you are on your branch, you can just say
 ```
     git push
-```
-   If you had to rebase your branch after pushing, a subsequent push will fail because rebasing changes your commit history. In this case, you need to force-push:
-```
-    git push --force
 ```
 
  10. If you did not re-serialize the files locally using Maven, do it now on the GitHub website:
@@ -74,7 +70,7 @@ Each PR will be squashed (all commits will be aggregated into one). The admins w
 Please use this checklist:
 
 - [ ] I have built the project locally with `mvn install` and it succeeded, or I re-serialized my branch on the GitHub website as described above
-- [ ] I have added an entry to the [CHANGELOG.md](/qudt/qudt-public-repo/blob/main/CHANGELOG.md) file
+- [ ] I have added an entry to the [CHANGELOG.md](/qudt/qudt-public-repo/blob/main/CHANGELOG.md)
 
 
 ## Submitting a pull request for review
