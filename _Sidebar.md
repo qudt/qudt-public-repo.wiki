@@ -20,6 +20,8 @@
 
 [Dimension Vector Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/DimensionVector-Vocabulary-Submission-Guidelines)
 
+[Source Formatting for PRs](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
+
 # Best Practices Guides for QUDT
 
 [Good Git Practices](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
