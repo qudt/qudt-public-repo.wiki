@@ -182,7 +182,7 @@ Sometimes units with different common names are really the same in magnitude and
 
 #### Final note
 
-All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
+All possible properties that could be included can be found in the QUDT Schema file src/main/rdf/schema/SCHEMA_QUDT.ttl (OWL) and src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl (SHACL) in this repository. These files can also be found on the [QUDT website catalog](https://www.qudt.org/catalog/qudt-catalog.html).
 
 ## Adding a new unit vocabulary
 
