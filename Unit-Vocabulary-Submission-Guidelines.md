@@ -110,6 +110,7 @@ unit:MilliM
   qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch." ;
   qudt:hasQuantityKind quantitykind:Length ; 
   rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
+  rdfs:label "metre"@en ;
 .
 ```
 In other words,
