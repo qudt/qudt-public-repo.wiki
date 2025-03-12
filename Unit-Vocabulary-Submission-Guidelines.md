@@ -38,7 +38,7 @@ Of course, each qname must be unique in the unit: namespace.
       LB_F for pound of force
 ```
 
-   * Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty
+   * Rule 2.2: Context qualifiers will follow Dimensional qualifiers, and defaults to empty. (Note also that units with context qualifiers would normally be declared as instances of qudt:ContextualUnit as well as qudt:Unit.)
 
 ```
       Example:
