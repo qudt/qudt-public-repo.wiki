@@ -17,7 +17,7 @@ The following 6 rules apply:
 
 Of course, each qname must be unique in the unit: namespace.
 
-* Rule 0: Use the common symbol for the qname, if it does not conflict with an even more common use for that symbol.
+* Rule 0: Use the common symbol in all UPPERCASE for the qname, if it does not conflict with an even more common use for that symbol.
 ```
       Example:
       unit:A for Ampere, and unit:ANGSTROM for Angstrom
