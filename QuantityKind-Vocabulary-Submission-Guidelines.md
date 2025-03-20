@@ -17,7 +17,7 @@ The following 5 naming rules apply:
 
 Of course, each qname must be unique in the quantitykind: namespace.
 
-* Rule 1: Camel Case notation (no hyphens or underscores allowed except as per Rule 2)
+* Rule 1: Title Case notation (no hyphens or underscores allowed except as per Rule 2)
 
       Example:
       AtmosphericPressure
