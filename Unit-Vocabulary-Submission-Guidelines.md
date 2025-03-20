@@ -122,8 +122,7 @@ In other words,
 - `qudt:hasDimensionVector` . The dimension vector associated with this unit
 - `qudt:plainTextDescription` . Some sort of description. (No language tags here, please, unlike rdfs:label, described below).
 - `qudt:hasQuantityKind` . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind) for a description of the consequences of populating this property
-- `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file)
-
+- `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
 
 ### Conventions for rdfs:label
 A few more comments regarding labeling conventions:
