@@ -117,7 +117,8 @@ In other words,
 - qudt:hasDimensionVector . The dimensions associated with this quantity kind
 - qudt:plainTextDescription . Some sort of description (No language tags here, please).
 - rtfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
-- rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file)
+- rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
+
 - skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
 
 There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
