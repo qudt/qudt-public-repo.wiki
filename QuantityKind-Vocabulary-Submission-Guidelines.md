@@ -3,7 +3,7 @@ This document describes the required procedures to submit a conforming quantity 
 [Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
 
 - [Qname naming rules](./QuantityKind%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
-- [Required quantity kind properties](./QuantityKind%20Vocabulary%20Submission%20Guidelines#required-quantity-kind-properties)
+- [Required quantity kind properties](./QuantityKind%20VoGcabulary%20Submission%20Guidelines#required-quantity-kind-properties)
 
 [Adding a new quantity kind vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-new-quantity-kind-vocabulary)
 
@@ -149,5 +149,5 @@ Alternatively, you could copy an existing quantitykind graph and modify it, maki
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2023-05-09 by Steve Ray)
+(File last modified 2025-03-19 by Steve Ray)
 
