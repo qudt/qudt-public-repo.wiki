@@ -109,7 +109,7 @@ unit:MilliM
   qudt:hasDimensionVector qkdv:A0E0L1I0M0H0T0D0 ;
   qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch." ;
   qudt:hasQuantityKind quantitykind:Length ; 
-  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/unit> ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
 .
 ```
 In other words,
@@ -182,7 +182,7 @@ Sometimes units with different common names are really the same in magnitude and
 
 #### Final note
 
-All possible properties that could be included can be found in the QUDT Schema file src/main/rdf/schema/SCHEMA_QUDT.ttl (OWL) and src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl (SHACL) in this repository. These files can also be found on the [QUDT website catalog](https://www.qudt.org/catalog/qudt-catalog.html).
+All possible properties that could be included can be found in the QUDT Schema file https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/SCHEMA_QUDT.ttl for OWL, or https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl for SHACL. These files can also be found on the [QUDT website catalog](https://www.qudt.org/catalog/qudt-catalog.html).
 
 ## Adding a new unit vocabulary
 
@@ -201,5 +201,5 @@ Alternatively, you could copy an existing unit graph and modify it, making sure 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2025-03-03 by Steve Ray)
+(File last modified 2025-03-19 by Steve Ray)
 
