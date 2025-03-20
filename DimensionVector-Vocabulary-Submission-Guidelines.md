@@ -65,7 +65,7 @@ qkdv:A0E-1L0I0M1H0T-1D0
   qudt:dimensionlessExponent "0"^^xsd:float ;
   qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
   qudt:isDimensionInSystem qudt:SOQ_ISQ ;
-  rdfs:isDefinedBy <http://qudt.org/2.1/vocab/dimension> ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/dimension> ;
   rdfs:label "A0E-1L0I0M1H0T-1D0" ;
 .
 ```
