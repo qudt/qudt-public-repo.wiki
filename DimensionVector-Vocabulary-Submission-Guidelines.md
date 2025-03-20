@@ -64,7 +64,6 @@ qkdv:A0E-1L0I0M1H0T-1D0
   qudt:dimensionExponentForTime "-1"^^xsd:float ;
   qudt:dimensionlessExponent "0"^^xsd:float ;
   qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
-  qudt:isDimensionInSystem qudt:SOQ_ISQ ;
   rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/dimension> ;
   rdfs:label "A0E-1L0I0M1H0T-1D0" ;
 .
@@ -80,35 +79,17 @@ In other words,
 - qudt:dimensionExponentForTime . The exponent representing the existing of Time in the dimension vector
 - qudt:dimensionlessExponent . The exponent representing the existing of Dimensionless in the dimension vector
 - qudt:hasReferenceQuantityKind . The reference QuantityKind for this dimension vector
-- qudt:isDimensionInSystem . The System of Quantities this dimension vector is part of (possibly multiple)
 - rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file)
 
 There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
 ```
 qkdv:A0E-1L0I0M1H0T-1D0
   qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
-  qudt:isDimensionInSystem qudt:SOQ_SI ;
-  qudt:symbol "M T^-1 I^-1" ;
 .
 ```
 All possible properties that could be included can be found in the QUDT Schema file https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/SCHEMA_QUDT.ttl for OWL, or https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl for SHACL.
 
-## Adding a new dimension vector vocabulary
-
-Adding an entirely new vocabulary involves some additional work related to defining an additional ontology along with the metadata for the ontology and the catalog entries needed to have it appear on the QUDT website. You can use the template vocabulary file found [here](./VOCAB_QUDT-DIMENSION-VECTORS-TEMPLATE-v2.1.ttl) can be used as a starting point. After making a copy of this template file, change all occurrences of:
-
-- "Template" to your vocabulary name
-- "2019-01-01" to the date of creation, publication, etc.
-- "9999" to an appropriate code number, if applicable
-- "Your name" to your name
-
-One sample dimension vector (with qname qkdv:ExampleTemplateDimensionVector) is included in the template file, which can be used for reference and then deleted. Remember to change the file name according to the content being added. Below is the file naming convention used in QUDT:
-
-- VOCAB_QUDT\-DIMENSION-VECTORS\-<TYPE\>\-v2.1.ttl
-
-Alternatively, you could copy an existing dimension vector graph and modify it, making sure to follow the naming and property rules.
-
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2025-03-19 by Steve Ray)
+(File last modified 2025-03-20 by Steve Ray)
 
