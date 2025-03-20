@@ -67,24 +67,20 @@ qkdv:A0E-1L0I0M1H0T-1D0
 .
 ```
 In other words,
-- rdf:type . qudt:ISO-DimensionVector, representing a vector run a System of Quantities (possibly multiple)
+- rdf:type . qudt:ISO-DimensionVector, representing a vector within a System of Quantities (possibly multiple)
 - qudt:dimensionExponentForAmountOfSubstance . The exponent to use when AmountOfSubstance is represented in the dimension vector
-- qudt:dimensionExponentForElectricCurrent . The exponent representing the existing of ElectricCurrent in the dimension vector
-- qudt:dimensionExponentForLength . The exponent representing the existing of Length in the dimension vector
-- qudt:dimensionExponentForLuminousIntensity . The exponent representing the existing of LuminousIntensity in the dimension vector
-- qudt:dimensionExponentForMass . The exponent representing the existing of Mass in the dimension vector
-- qudt:dimensionExponentForThermodynamicTemperature . The exponent representing the existing of ThermodynamicTemperature in the dimension vector
-- qudt:dimensionExponentForTime . The exponent representing the existing of Time in the dimension vector
-- qudt:dimensionlessExponent . The exponent representing the existing of Dimensionless in the dimension vector
-- qudt:hasReferenceQuantityKind . The reference QuantityKind for this dimension vector
-- rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file)
+- qudt:dimensionExponentForElectricCurrent . The exponent representing the existence of ElectricCurrent in the dimension vector
+- qudt:dimensionExponentForLength . The exponent representing the existence of Length in the dimension vector
+- qudt:dimensionExponentForLuminousIntensity . The exponent representing the existence of LuminousIntensity in the dimension vector
+- qudt:dimensionExponentForMass . The exponent representing the existence of Mass in the dimension vector
+- qudt:dimensionExponentForThermodynamicTemperature . The exponent representing the existence of ThermodynamicTemperature in the dimension vector
+- qudt:dimensionExponentForTime . The exponent representing the existence of Time in the dimension vector
+- qudt:dimensionlessExponent . The exponent representing the existence of Dimensionless in the dimension vector
+- qudt:hasReferenceQuantityKind . The reference QuantityKind for this dimension vector (optional)
+- rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file). Note the variable $$QUDT_VERSION$$ in the graph URI that gets converted to a version number during the build process.
 
-There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
-```
-qkdv:A0E-1L0I0M1H0T-1D0
-  qudt:hasReferenceQuantityKind quantitykind:MassPerElectricCharge ;
-.
-```
+Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
+
 All possible properties that could be included can be found in the QUDT Schema file https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/SCHEMA_QUDT.ttl for OWL, or https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl for SHACL.
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
