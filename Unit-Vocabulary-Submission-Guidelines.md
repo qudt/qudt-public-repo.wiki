@@ -5,8 +5,6 @@ This document describes the required procedures to submit a conforming unit to a
 - [Qname naming rules](./Unit%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
 - [Required unit properties](./Unit%20Vocabulary%20Submission%20Guidelines#required-unit-properties)
 
-[Adding a new unit vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines#adding-a-new-unit-vocabulary)
-
 --------------
 
 ## Adding a unit to an existing vocabulary file. (Recommended method)
@@ -185,22 +183,7 @@ Sometimes units with different common names are really the same in magnitude and
 
 All possible properties that could be included can be found in the QUDT Schema file https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/SCHEMA_QUDT.ttl for OWL, or https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl for SHACL. These files can also be found on the [QUDT website catalog](https://www.qudt.org/catalog/qudt-catalog.html).
 
-## Adding a new unit vocabulary
-
-Adding an entirely new vocabulary involves some additional work related to defining an additional ontology along with the metadata for the ontology and the catalog entries needed to have it appear on the QUDT website. You can use the template vocabulary file found [here](./VOCAB_QUDT-UNITS-TEMPLATE-v2.1.ttl) can be used as a starting point. After making a copy of this template file, change all occurrences of:
-
-- "Template" to your vocabulary name
-- "2019-01-01" to the date of creation, publication, etc.
-- "9999" to an appropriate code number, if applicable
-- "Your name" to your name
-
-One sample unit (with qname unit:ExampleTemplateUnit) is included in the template file, which can be used for reference and then deleted. Remember to change the file name according to the content being added. Below is the file naming convention used in QUDT:
-
-- VOCAB_QUDT\-UNITS\-\<TYPE\>\-v2.1.ttl
-
-Alternatively, you could copy an existing unit graph and modify it, making sure to follow the naming and property rules.
-
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2025-03-19 by Steve Ray)
+(File last modified 2025-03-20 by Steve Ray)
 
