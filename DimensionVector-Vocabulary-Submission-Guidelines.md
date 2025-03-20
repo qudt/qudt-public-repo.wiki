@@ -77,7 +77,7 @@ In other words,
 - qudt:dimensionExponentForTime . The exponent representing the existence of Time in the dimension vector
 - qudt:dimensionlessExponent . The exponent representing the existence of Dimensionless in the dimension vector
 - qudt:hasReferenceQuantityKind . The reference QuantityKind for this dimension vector (optional)
-- rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file). Note the variable $$QUDT_VERSION$$ in the graph URI that gets converted to a version number during the build process.
+- rdfs:isDefinedBy . The graph this dimension vector is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
 
 Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
 
