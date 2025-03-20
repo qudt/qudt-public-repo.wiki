@@ -130,7 +130,7 @@ quantitykind:AbsorbedDose
   prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Absorbed_dose> ;
 .
 ```
-All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
+All possible properties that could be included can be found in the QUDT Schema file https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/SCHEMA_QUDT.ttl for OWL, or https://github.com/qudt/qudt-public-repo/blob/main/src/main/rdf/schema/shacl/SCHEMA_QUDT_NoOWL.ttl for SHACL.
 
 ## Adding a new quantity kind vocabulary
 
