@@ -166,13 +166,15 @@ unit:M
   a qudt:LengthUnit ;
   a qudt:MKS-Unit ;
   qudt:abbreviation "m" ;
+  qudt:applicableSystem sou:SI ;
   qudt:code "1090" ;
+  qudt:dbpediaMatch "http://dbpedia.org/resource/Metre"^^xsd:anyURI ;
+  qudt:iec61360Code "0112/2///62720#UAA726" ;
+  qudt:informativeReference "http://en.wikipedia.org/wiki/Metre?oldid=495145797"^^xsd:anyURI ;
   qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the metre as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 metres per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:symbol "m" ;
-  qudt:ucumCode "m"^^qudt:UCUMcs-term ;
+  qudt:ucumCode "m"^^qudt:UCUMcs ;
   qudt:uneceCommonCode "MTR" ;
-  qudt:exactMatch <http://dbpedia.org/resource/Metre> ;
-  prov:wasInfluencedBy <http://en.wikipedia.org/wiki/Metre?oldid=495145797> ;
 .
 ```
 #### Synonyms
