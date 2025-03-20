@@ -91,7 +91,7 @@ qkdv:A0E-1L0I0M1H0T-1D0
   qudt:symbol "M T^-1 I^-1" ;
 .
 ```
-All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT-v2.1.ttl) in this repository.
+All possible properties that could be included can be found in the QUDT Schema file [/schema/SCHEMA_QUDT-v2.1.ttl](../schema/SCHEMA_QUDT.ttl) or [/schema/shacl/SCHEMA_QUDT_NoOWL.ttl](../schema/shacl/SCHEMA_QUDT_NoOWL.ttl) in this repository.
 
 ## Adding a new dimension vector vocabulary
 
@@ -110,5 +110,5 @@ Alternatively, you could copy an existing dimension vector graph and modify it, 
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2019-12-05 by Steve Ray)
+(File last modified 2025-03-19 by Steve Ray)
 
