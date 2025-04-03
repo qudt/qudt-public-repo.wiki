@@ -39,7 +39,7 @@ There are essentially three stages:
     git checkout srr-mynewbranch
     git merge main
 ```
-8. If you have Maven installed locally, re-serialize the files with Maven (see the [README](/qudt/qudt-public-repo/blob/main/README.md)). If you don't do this step, you must do step 10 below. 
+8. If you have Maven installed locally, re-serialize the files with Maven (see [how to set up your build environment](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md)). If you don't do this step, you must do step 10 below. 
 ```
    mvn spotless:apply install
 ```
