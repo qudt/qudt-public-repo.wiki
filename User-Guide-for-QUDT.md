@@ -63,36 +63,47 @@ which produces the following:
     unit:A-PER-MilliM	quantitykind:MagneticFieldStrength
 ```
 Of course, each QuantityKind could be measured in any of several units, such as different units for temperature, or different units for length. For example, the following SPARQL query shows the different units associated with the quantity kind quantitykind:Force: 
-
-    SELECT ?qk ?qku ?qkl
-    WHERE {
-        BIND (quantitykind:Force AS ?arg1) .
-        ?qk rdf:type qudt:QuantityKind .
-        FILTER (?qk = ?arg1) .
-        ?qku qudt:hasQuantityKind ?qk .
-       ?qku a qudt:Unit .
-       ?qku rdfs:label ?qkl .
-    } ORDER BY ?qku
-
-which results in 16 values for ?qku:
 ```
-    qk			qku			qkl
-quantitykind:Force	unit:DYN	        Dyne
-quantitykind:Force	unit:KIP_F	        Kip
-quantitykind:Force	unit:KiloGM_F	        Kilogram Force
-quantitykind:Force	unit:KiloN	        KiloN
-quantitykind:Force	unit:KiloP	        Kilopond
-quantitykind:Force	unit:KiloPOND	        KiloPOND
-quantitykind:Force	unit:LB_F	        Pound Force
-quantitykind:Force	unit:MegaLB_F	        Mega Pound Force
-quantitykind:Force	unit:MegaN	        MegaN
-quantitykind:Force	unit:MicroN	        MicroN
-quantitykind:Force	unit:MilliN	        MilliN
-quantitykind:Force	unit:N	                Newton
-quantitykind:Force	unit:OZ_F	        Imperial Ounce Force
-quantitykind:Force	unit:PDL	        Poundal
-quantitykind:Force	unit:PlanckForce	Planck Force
-quantitykind:Force	unit:TON_F_US	        TON_F_US
+SELECT DISTINCT ?qk ?qku (COALESCE(?labelEn, ?qkl) AS ?label)
+WHERE {
+    BIND (quantitykind:Force AS ?arg1) .
+    ?qk rdf:type qudt:QuantityKind .
+    FILTER (?qk = ?arg1) .
+    ?qku qudt:hasQuantityKind ?qk .
+   ?qku a qudt:Unit .
+   ?qku rdfs:label ?qkl .
+    OPTIONAL {
+    ?qku rdfs:label ?labelEn .
+    FILTER (lang(?labelEn) = "en")
+  }
+} ORDER BY ?qku
+```
+which results in 23 values for ?qku:
+```
+qk	            qku	                    label
+qudtqk:Force	unit:CentiN	            CentiNewton
+qudtqk:Force	unit:DYN	            Dyne
+qudtqk:Force	unit:DeciN	            DeciNewton
+qudtqk:Force	unit:GM_F	            Gram Force
+qudtqk:Force	unit:GigaN	            GigaN
+qudtqk:Force	unit:KIP_F	            Kip
+qudtqk:Force	unit:KiloGM-M-PER-SEC2	    kilogram metre per second squared
+qudtqk:Force	unit:KiloGM_F	            Kilogram Force
+qudtqk:Force	unit:KiloLB_F	            KiloPound Force
+qudtqk:Force	unit:KiloN	            Kilonewton
+qudtqk:Force	unit:KiloPOND	            Kilopond
+qudtqk:Force	unit:LB_F	            Pound Force
+qudtqk:Force	unit:MegaLB_F	            Mega Pound Force
+qudtqk:Force	unit:MegaN	            Meganewton
+qudtqk:Force	unit:MicroN	            Micronewton
+qudtqk:Force	unit:MilliN	            Millinewton
+qudtqk:Force	unit:N	                    newton
+qudtqk:Force	unit:NanoN	            NanoN
+qudtqk:Force	unit:OZ_F	            Imperial Ounce Force
+qudtqk:Force	unit:PDL	            Poundal
+qudtqk:Force	unit:POND	            pond
+qudtqk:Force	unit:PlanckForce	    Planck Force
+qudtqk:Force	unit:TON_F_US	            Ton Force (US Short)
 ```
 
 ## 3. Introducing Dimension Vectors (for SI units)
