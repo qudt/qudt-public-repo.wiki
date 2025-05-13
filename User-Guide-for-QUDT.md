@@ -147,41 +147,67 @@ where the only non-zero exponents are for L (length), M (mass), and T (time), i.
 
 Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). 
 
-The QUDT vocabulary contains over a thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through the DimensionVector:
-
-    SELECT ?un ?unl
-    WHERE {
-        BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
-        ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
-        BIND (afn:localname(?dv) AS ?dvn) .
-        FILTER (fn:contains(fn:upper-case(?dvn), fn:upper-case(?arg1))) .
-        ?qk qudt:hasDimensionVector ?dv .
-        ?un qudt:hasQuantityKind ?qk .
-        ?un rdfs:label ?unl .
-    } ORDER BY ?un
-
+The QUDT vocabulary contains over two thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through the DimensionVector:
+```
+SELECT DISTINCT ?un (COALESCE(?labelEn, ?unl) AS ?label)
+WHERE {
+    BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
+    ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
+    BIND(REPLACE(STR(?dv), ".*[#/]", "") AS ?dvn) .
+    FILTER CONTAINS(UCASE(STR(?dvn)), UCASE(STR(?arg1)))
+    ?qk qudt:hasDimensionVector ?dv .
+    ?un qudt:hasQuantityKind ?qk .
+    ?un a qudt:Unit .
+    ?un rdfs:label ?unl .
+      OPTIONAL {
+    ?un rdfs:label ?labelEn .
+    FILTER (lang(?labelEn) = "en")
+} 
+}
+ORDER BY ?un
+```
 which produces the following:
+```
+un	                    label
+unit:CentiN	            CentiNewton
+unit:DYN	            Dyne
+unit:DeciN	            DeciNewton
+unit:ERG-PER-CentiM	    Erg per Centimetre
+unit:EV-PER-ANGSTROM	    Electronvolt per Angstrom
+unit:EV-PER-M	            Electronvolt per Metre
+unit:GM_F	            Gram Force
+unit:GigaN	            GigaN
+unit:J-PER-M	            Joule per Metre
+unit:KIP_F	            Kip
+unit:KiloEV-PER-MicroM	    Kilo Electron Volt per Micrometre
+unit:KiloGM-M-PER-SEC2	    kilogram metre per second squared
+unit:KiloGM_F	            Kilogram Force
+unit:KiloLB_F	            KiloPound Force
+unit:KiloN	            Kilonewton
+unit:KiloN-M-PER-DEG-M	    kilonewton metre per degree metre
+unit:KiloN-M-PER-M	    Kilonewton Metre per metre
+unit:KiloPOND	            Kilopond
+unit:LB_F	            Pound Force
+unit:LB_F-FT-PER-IN	    pound-force foot per inch
+unit:LB_F-IN-PER-IN	    pound-force inch per inch
+unit:MegaEV-PER-CentiM	    Mega Electron Volt per Centimetre
+unit:MegaLB_F	            Mega Pound Force
+unit:MegaN	            Meganewton
+unit:MicroN	            Micronewton
+unit:MilliN	            Millinewton
+unit:N	                    newton
+unit:N-M-PER-DEG-M	    Newton metre per degree metre
+unit:N-M-PER-M	            Newton metre per metre
+unit:N-M-PER-M-RAD	    Newton Metre per Metre Radian
+unit:N-PER-RAD	            Newton per radian
+unit:NanoN	            NanoN
+unit:OZ_F	            Imperial Ounce Force
+unit:PDL	            Poundal
+unit:POND	            pond
+unit:PlanckForce	    Planck Force
+unit:TON_F_US	            Ton Force (US Short)
 
-    un                          unl
-    unit:DYN                    Dyne
-    unit:KIP_F                  Kip
-    unit:KiloEV-PER-MicroM      Kilo Electron Volt per Micrometer
-    unit:KiloGM_F               Kilogram Force
-    unit:KiloN                  KiloN
-    unit:KiloP                  Kilopond
-    unit:KiloPOND               KiloPOND
-    unit:LB_F                   Pound Force
-    unit:MegaEV-PER-CentiM      Mega Electron Volt per Centimeter
-    unit:MegaLB_F               Mega Pound Force
-    unit:MegaN                  MegaN
-    unit:MicroN                 MicroN
-    unit:MilliN                 MilliN
-    unit:N                      Newton
-    unit:OZ_F                   Imperial Ounce Force
-    unit:PDL                    Poundal
-    unit:PlanckForce            Planck Force
-    unit:TON_F_US               TON_F_US
-
+```
 Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
 
 ## 4. Conversion Multipliers in QUDT
