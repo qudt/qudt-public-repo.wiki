@@ -248,52 +248,73 @@ The approach we will use is shown in the following pseudocode:
        2.1 divide the result by the target unit conversionMultiplier
 
 That is the logic behind the following SPARQL query:
-
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX qudt: <http://qudt.org/schema/qudt/>
-    SELECT DISTINCT ?toConvert ?label ?into ?otherUnitLabel ?multiplyBy ?multiplier
-    WHERE {
-    BIND ("To convert" AS ?toConvert) .
-    BIND ("into" AS ?into) .
-    BIND ("multiply by" AS ?multiplyBy) .
-    ?unit a qudt:Unit .
-    ?unit rdfs:label ?label .
-    FILTER(CONTAINS (LCASE(STR(?label)), "milligray")) .
-    ?unit qudt:conversionMultiplier ?cm1 .
-    ?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
-    ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
-    ?otherUnit a qudt:Unit .
-    FILTER (?otherUnit != ?unit) .
-    ?otherUnit qudt:conversionMultiplier ?cm2 .
-    ?otherUnit rdfs:label ?otherUnitLabel .
-    BIND ((?cm1/?cm2) AS ?multiplier) .
-    }
-    ORDER BY ?label ?multiplier
-
+```
+SELECT DISTINCT ?toConvert ?label ?into (COALESCE(?labelEn, ?otherUnitLabel) AS ?otherlabel) ?multiplyBy ?multiplier
+WHERE {
+BIND ("To convert" AS ?toConvert) .
+BIND ("into" AS ?into) .
+BIND ("multiply by" AS ?multiplyBy) .
+BIND (unit:MilliGRAY as ?unit) .
+?unit rdfs:label ?label .
+?unit qudt:conversionMultiplier ?cm1 .
+?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
+?otherUnit a qudt:Unit .
+FILTER (?otherUnit != ?unit) .
+?otherUnit qudt:conversionMultiplier ?cm2 .
+?otherUnit rdfs:label ?otherUnitLabel .
+  OPTIONAL {
+    ?otherUnit rdfs:label ?labelEn .
+    FILTER (lang(?labelEn) = "en") .
+} 
+BIND ((?cm1/?cm2) AS ?multiplier) .
+}
+ORDER BY ?otherlabel
+```
 Executing this query produces output that looks like this:
-
-    To convert	MilliGRAY	into	Kilocalorie per Gram			multiply by	2.390057361376673E-10
-    To convert	MilliGRAY	into	MegaJ PER KiloGM			multiply by	1.0E-9
-    To convert	MilliGRAY	into	CAL_IT PER GM				multiply by	2.388458966274959E-7
-    To convert	MilliGRAY	into	calorieIT per gram (calIT/g)		multiply by	2.388458966274959E-7
-    To convert	MilliGRAY	into	CAL_TH PER GM				multiply by	2.390057361376673E-7
-    To convert	MilliGRAY	into	calorieTH per gram (calTH/g)		multiply by	2.390057361376673E-7
-    To convert	MilliGRAY	into	BTU-IT-PER-lb				multiply by	4.299226139294927E-7
-    To convert	MilliGRAY	into	British Thermal Unit (TH) Per Pound	multiply by	4.30210433032265E-7
-    To convert	MilliGRAY	into	J PER GM				multiply by	1.0E-6
-    To convert	MilliGRAY	into	BTU_IT PER LB_F				multiply by	4.216100966554345E-6
-    To convert	MilliGRAY	into	Gray					multiply by	0.001e0
-    To convert	MilliGRAY	into	Joule per Kilogram			multiply by	0.001e0
-    To convert	MilliGRAY	into	Sievert					multiply by	0.001e0
-    To convert	MilliGRAY	into	Rad					multiply by	0.1e0
-    To convert	MilliGRAY	into	Rem					multiply by	0.1e0
-    To convert	MilliGRAY	into	MilliSV					multiply by	1.0e0
-    To convert	MilliGRAY	into	ERG PER GM				multiply by	10.0e0
-    To convert	MilliGRAY	into	Erg per Gram				multiply by	10.0e0
-    To convert	MilliGRAY	into	MilliR equivalent man			multiply by	3875.968992248062e0
-    To convert	MilliGRAY	into	MilliR					multiply by	3875.968992248062e0
-
-None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion using our [EDG server](http://www.qudt.org/edg/tbl). There is an introductory video there that shows how to bring up the SPARQL query interface.
+```
+To convert	Milligray	into	BTU-IT-PER-lb	                                multiply by	0.000000429922613929492691
+To convert	Milligray	into	British Thermal Unit (TH) per Pound	        multiply by	0.000000430210433032265002
+To convert	Milligray	into	Calorie (international Table) per Gram	        multiply by	0.000000238845896627495939
+To convert	Milligray	into	Calorie (thermochemical) per Gram	        multiply by	0.000000239005736137667304
+To convert	Milligray	into	Erg per Gram	                                multiply by	10.0
+To convert	Milligray	into	Gigapascal Cubed Centimetre per Gram	        multiply by	0.000000001
+To convert	Milligray	into	Joule per Gram	                                multiply by	0.000001
+To convert	Milligray	into	Joule per Kilogram	                        multiply by	0.001
+To convert	Milligray	into	Kilocalorie per Gram	                        multiply by	0.000000000239005736137667
+To convert	Milligray	into	Kilojoule per Kilogram	                        multiply by	0.000001
+To convert	Milligray	into	Megajoule per Kilogram	                        multiply by	0.000000001
+To convert	Milligray	into	MicroGray	                                multiply by	1000.0
+To convert	Milligray	into	MicroSievert	                                multiply by	1000.0
+To convert	Milligray	into	MilliRad	                                multiply by	100.0
+To convert	Milligray	into	Millijoule per Gram	                        multiply by	0.001
+To convert	Milligray	into	Milliroentgen Equivalent Man	                multiply by	100.0
+To convert	Milligray	into	Millisievert	                                multiply by	1.0
+To convert	Milligray	into	NanoGRAY	                                multiply by	1000000.0
+To convert	Milligray	into	NanoSV	                                        multiply by	1000000.0
+To convert	Milligray	into	Newton Metre per Kilogram	                multiply by	0.001
+To convert	Milligray	into	Pound Force Foot per Pound	                multiply by	0.000000334552554358935413
+To convert	Milligray	into	Rad	                                        multiply by	0.1
+To convert	Milligray	into	Rem	                                        multiply by	0.1
+To convert	Milligray	into	Square kilometres per square second	        multiply by	0.000000001
+To convert	Milligray	into	Square metres per square second	                multiply by	0.001
+To convert	Milligray	into	centigray	                                multiply by	0.1
+To convert	Milligray	into	gray	                                        multiply by	0.001
+To convert	Milligray	into	kilogray	                                multiply by	0.000001
+To convert	Milligray	into	megagray	                                multiply by	0.000000001
+To convert	Milligray	into	roentgen equivalent man	                        multiply by	0.1
+To convert	Milligray	into	sievert	                                        multiply by	0.001
+To convert	Milligray	into	watt hour per kilogram	                        multiply by	0.000000277777777777777777
+```
+None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion, as well as any of the above examples, using our [SPARQL endpoint](https://www.qudt.org/fuseki/#/dataset/qudt/query). Just copy the query, and stick the following prefix definitions at the top of the query window:
+```
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+```
 
 ## 6. Using Quantity Kinds with Dimensionless Quantities
 
