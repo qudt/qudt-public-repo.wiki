@@ -49,12 +49,9 @@ Every Unit is associated with at least one QuantityKind - sometimes more than on
 ```
 SELECT ?un ?qk
 WHERE {
-    BIND (unit:A-PER-MilliM AS ?arg1) .
-    ?un rdf:type qudt:Unit .
-    BIND(REPLACE(STR(?un), ".*[#/]", "") AS ?unn) .
-    FILTER (?un = ?arg1) .
+    BIND (unit:A-PER-MilliM AS ?un) .
     ?un qudt:hasQuantityKind ?qk
-} ORDER BY ?un
+}
 ```
 which produces the following:
 ```
