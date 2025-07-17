@@ -39,9 +39,10 @@ There are essentially three stages:
     git checkout srr-mynewbranch
     git merge main
 ```
-8. If you have Maven installed locally, re-serialize the files with Maven (see [how to set up your build environment](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md)). If you don't do this step, you must do step 10 below. 
+8. If you have Maven installed locally, validate the files with Maven (see [how to set up your build environment](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md)). If you don't do this step, you must do step 10 below. 
 ```
    mvn spotless:apply install
+   mvn install
 ```
 
 9. Push your branch to the remote. The first time, you'll need to create the branch on your remote fork:
