@@ -66,7 +66,7 @@ Each PR will be squashed (all commits will be aggregated into one). The admins w
 
 Please use this checklist:
 
-- [ ] I have built the project locally with `mvn install` and it succeeded, or I re-serialized my branch on the GitHub website as described above
+- [ ] I have built the project locally with `mvn install` and it succeeded, or I validated my branch on the GitHub website as described above
 - [ ] I have added an entry to the [CHANGELOG.md](/qudt/qudt-public-repo/blob/main/CHANGELOG.md)
 
 
