@@ -7,5 +7,5 @@ Building
 
 Note that the QUDT files stored on GitHub are the source files (in the src folder), which are different from the files to be used in your application. The distribution files (i.e. the release files) are built both locally using Maven (stored in the dist folder), and in GitHub as part of the Release publication process.
 
-Detailed instructions on how to make contributions are [here](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md).
+Detailed instructions on how to make contributions are [here](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices).
 
