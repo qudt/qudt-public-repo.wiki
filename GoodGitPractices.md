@@ -53,15 +53,12 @@ There are essentially three stages:
     git push
 ```
 
- 10. If you did not re-serialize the files locally using Maven, do it now on the GitHub website:
+ 10. If you did not validate the files locally using Maven, do it now on the GitHub website:
  -  a. Go to the GitHub website for your fork after you pushed your changes.
- -  b. Select the Actions tab at the top and press the "Format sources and commit to branch" workflow.
- -  c. Click on the "Run Workflow" button at the right, and choose your branch name from the list presented.
- -  d. The workflow will re-serialize the files and commit the changes to the branch you chose. (If you want a copy of the changed files locally, you should execute 'git pull' back on your local machine).
+ -  b. Create a Pull Request to merge your new branch into the main branch ***on your fork***
+ -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine.
 
-## If you want feedback but are not done yet
-
-Submit a 'Draft' PR. Such a PR cannot be merged. You're safe.
+ 11. Once you have passed validation, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
 
 ## Before Submitting a pull request
 
@@ -87,4 +84,4 @@ Please use this checklist:
 (done by a member of the Approver team).
 
    
-   (File last modified 2024-11-13 by fkleedorfer)
+   (File last modified 2025-07-17 by steveraysteveray)
