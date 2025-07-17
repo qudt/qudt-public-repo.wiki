@@ -32,7 +32,7 @@ There are essentially three stages:
 ```
     git commit -m 'Descriptive message about the change'
 ```
-7. Bring in the latest changes in main before you push by **merging**:
+7. Keep your fork in sync with the QUDT remote, and bring in any latest changes in main before you push by **merging**:
 ```
     git checkout main
     git pull
