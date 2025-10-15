@@ -18,5 +18,4 @@ Contextual units constitute a subset of the unit vocabulary that have unusual pr
    - unit:CYC-PER-SEC. While this is still used in some circles instead of Hertz, few if any people refer to a cycle on its own.
    - unit:DEG_C_GROWING_CEREAL-DAY. Same argument, but the compound unit is used in farming.
    
-   
-- The rule is that any compound unit composed of a qudt:ContextualUnit must itself be declared a qudt:ContextualUnit.
+- ### **The rule is that any compound unit composed of a qudt:ContextualUnit must itself be declared a qudt:ContextualUnit.**
