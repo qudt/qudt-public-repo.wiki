@@ -8,6 +8,10 @@ There are essentially three stages:
 
 
 ## Making changes to file(s)
+Here's a picture showing the relationships between the public repo and your fork:
+<img width="1391" height="701" alt="image" src="https://github.com/user-attachments/assets/a355ac22-9aa6-404e-bec8-413f33228a63" />
+
+
 1. Ensure you are up to date on your fork of the repo:
 ```
     git checkout main
