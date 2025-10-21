@@ -1,4 +1,4 @@
-Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch (say, new-branch) off of the main branch in a user's fork of the QUDT public repo.
+Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch (say, new-branch) off of the main branch in a user's fork of the QUDT public repo. It also assumes you have installed the Maven package as instructed [here](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md).
 
 First, create a new edit in src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl
 ```
