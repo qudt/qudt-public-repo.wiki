@@ -237,3 +237,5 @@ Success! These two new units are now at least minimally comformant with the unit
 - qudt:hasQuantityKind
 - qudt:informativeReference
 - qudt:symbol
+
+Once you have filled in any additional triples and are getting no errors after rerunning the build, you have basically completed steps 1-8 of our [GoodGitPractices](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices). Carry on, starting at step 9.
