@@ -1,4 +1,4 @@
-Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch off of the main branch in a user's fork of the QUDT public repo.
+Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch (say, new-branch) off of the main branch in a user's fork of the QUDT public repo.
 
 First, create a new edit in src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl
 ```
@@ -6,7 +6,7 @@ unit:RANDOM-M-SEC
 a qudt:Unit ;
 .
 ```
-Then run 
+Then, from the root of your fork in new-branch, run 
 ```
 mvn clean; mvn spotless:apply; mvn install
 ```
@@ -27,6 +27,8 @@ Output: ...lots of messages, ending with:
 [ERROR]
 [ERROR]                                                             mvn -Pfix install
 ```
+(A note of interest. If you want to see what errors are going to be fixed in this next step, you can see what it will do in the file target/src-errors/errors.txt)
+
 OK, so I need to run the following:
 ```
 mvn -Pfix install
@@ -34,12 +36,14 @@ mvn -Pfix install
 ...which modifies the source file as follows:
 ```
 unit:RANDOM
-a qudt:ContextualUnit, qudt:Unit .
+  a qudt:ContextualUnit, qudt:Unit ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> .
 
 unit:RANDOM-M-SEC
-a qudt:Unit ;
-qudt:conversionMultiplier 0.0 ;
-qudt:conversionMultiplierSN 0.0E0 .
+  a qudt:Unit ;
+  qudt:conversionMultiplier 0.0 ;
+  qudt:conversionMultiplierSN 0.0E0 ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> .
 ```
 A couple of things to note in the  
 1. A new component unit has been stubbed in, and declared a qudt:ContextualUnit because it is unknown and not built out of any known units.
@@ -69,26 +73,22 @@ The output ends with:
 [INFO]         Focus node: Violation
 [INFO]         Message   : Property needs to have at least 1 value
 [INFO]
-[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM-M-SEC
-[INFO]         Focus node: Violation
-[INFO]         Message   : Resource '<http://qudt.org/vocab/unit/RANDOM-M-SEC>' lacks an rdfs:isDefinedBy property.
-[INFO]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 ```
-OK, I add the missing triples:
+OK, I manually add the missing triples:
 ```
 unit:RANDOM
-a qudt:ContextualUnit, qudt:Unit ;
-rdfs:label "RANDOM".
+  a qudt:ContextualUnit, qudt:Unit ;
+  rdfs:label "RANDOM" ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> .
 
 unit:RANDOM-M-SEC
-a qudt:Unit ;
-qudt:conversionMultiplier 0.0 ;
-qudt:conversionMultiplierSN 0.0E0 ;
-rdfs:label "RANDOM-M-SEC" ;
-rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
-.
+  a qudt:Unit ;
+  qudt:conversionMultiplier 0.0 ;
+  qudt:conversionMultiplierSN 0.0E0 ;
+  rdfs:label "RANDOM-M-SEC" ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> .
 ```
 ...and get the following error after running 'mvn install'
 ```
@@ -114,16 +114,17 @@ Now I get this error:
 So, add a dimension vector. I'm choosing to make this new unit dimensionless. Here's the edited source:
 ```
 unit:RANDOM
-a qudt:ContextualUnit, qudt:Unit ;
-qudt:hasDimensionVector qkdv:A0E0L0I0M0H0T0D1 ;
-rdfs:label "RANDOM" .
+  a qudt:ContextualUnit, qudt:Unit ;
+  qudt:hasDimensionVector qkdv:A0E0L0I0M0H0T0D1 ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
+  rdfs:label "RANDOM" .
 
 unit:RANDOM-M-SEC
-a qudt:Unit ;
-qudt:conversionMultiplier 0.0 ;
-qudt:conversionMultiplierSN 0.0E0 ;
-rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
-rdfs:label "RANDOM-M-SEC" .
+  a qudt:Unit ;
+  qudt:conversionMultiplier 0.0 ;
+  qudt:conversionMultiplierSN 0.0E0 ;
+  rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
+  rdfs:label "RANDOM-M-SEC" .
 ```
 Run the build again:
 ```
@@ -133,7 +134,7 @@ mvn spotless:apply; mvn install
 ```
 [ERROR]                                                             mvn -Pfix install
 ```
-OK, run that again:
+This time, it has more information to work with, so it has more additions. OK, run that again:
 ```
 mvn -Pfix install
 ```
@@ -178,10 +179,6 @@ rdfs:label "RANDOM Metre Second"@en .
 [INFO]         - articles and prepositions must be lowercase
 [INFO]
 [INFO]
-[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM
-[INFO]         Focus node: Violation
-[INFO]         Message   : Resource '<http://qudt.org/vocab/unit/RANDOM>' lacks an rdfs:isDefinedBy property.
-[INFO]
 [INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM-M-SEC
 [INFO]         Focus node: Violation
 [INFO]         Message   : <http://qudt.org/vocab/unit/RANDOM-M-SEC>: The value of rdfs:label, 'RANDOM Meter Second'@en-US, is not in title case.
@@ -209,7 +206,7 @@ rdfs:label "RANDOM Metre Second"@en .
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 ```
-OK, edit the source to address those errors (titlecase labels, and an rdfs:isDefinedBy triple)
+OK, edit the source to address those errors (titlecase labels)
 ```
 unit:RANDOM
 a qudt:ContextualUnit, qudt:Unit ;
