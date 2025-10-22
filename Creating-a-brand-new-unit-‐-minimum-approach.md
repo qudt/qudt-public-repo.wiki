@@ -49,7 +49,7 @@ unit:RANDOM-M-SEC
   qudt:conversionMultiplierSN 0.0E0 ;
   rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> .
 ```
-A couple of things to note in the  
+A couple of things to note in the modified file:
 1. A new component unit has been stubbed in, and declared a qudt:ContextualUnit because it is unknown and not built out of any known units.
 2. A conversion multiplier of 0.0 has been added. That's because nothing is known about the magnitude of RANDOM.
 So, let's try the build again
