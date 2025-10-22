@@ -80,13 +80,13 @@ Please use this checklist:
 2. Navigate to the code -> branches tab.
 3. Click "New pull request". Pay attention to what the pull-downs say about what repository and branch is being merged into what other repository and branch. 
 4. Select your own fork/branch as source and the qudt/qudt-public-repo main branch as target.
-5. Give the qudt admins access to your branch, so they can fix minor things without having to get back to you (speeds things up)
+5. Optional: Give the qudt admins access to your branch, so they can fix minor things without having to get back to you (speeds things up)
 6. Submit the pull request
 7. Wait until the results of the server-side build is displayed. If there is a problem, have a look at the details and try to fix it. If you cannot, the admins will look into it.
 
 
 ## Reviewing and merging
-(done by a member of the Approver team).
+Reviewing your submission is done by a member of the QUDT team, using the GitHub approval process.
 
    
-   (File last modified 2025-07-17 by steveraysteveray)
+   (File last modified 2025-10-22 by steveraysteveray)
