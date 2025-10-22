@@ -61,7 +61,7 @@ Here's a picture showing the relationships between the public repo and your fork
  -  b. Create a Pull Request to merge your new branch into the main branch ***on your fork***. Be careful with this step, because the default behavior on GitHub is to create the Pull Request to merge your new branch to the main branch on the qudt-public-repo main branch. That is not as good because you will not be able to readily invoke any of the Actions that are available, and the automatic workflow will halt until one of the QUDT codeowners approves the workflow run. So when creating the Pull Request, make sure to select the destination of the PR to be your own fork's main branch.
  -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine.
 
- 11. Once you have passed validation, merge your PR on your fork. Then, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
+ 11. Once you have passed validation, merge the PR of your branch to the main branch on your fork. Then, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
 
 ## Before Submitting a pull request to the QUDT public repo
 
