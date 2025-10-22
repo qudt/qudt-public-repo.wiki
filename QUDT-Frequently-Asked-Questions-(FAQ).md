@@ -1,1 +1,1 @@
-Page ready for content!
+This is now handled within the [Discussions section of the QUDT repo](https://github.com/qudt/qudt-public-repo/discussions/categories/q-a).
