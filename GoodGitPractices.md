@@ -63,7 +63,7 @@ Here's a picture showing the relationships between the public repo and your fork
 
  11. Once you have passed validation, merge your PR on your fork. Then, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
 
-## Before Submitting a pull request
+## Before Submitting a pull request to the QUDT public repo
 
 Each PR will be squashed (all commits will be aggregated into one). The admins will try to create a good commit message from your commit history, but if you squash your commits before submitting the PR, you have more control over that message.
 
