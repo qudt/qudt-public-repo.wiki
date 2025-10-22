@@ -1,7 +1,7 @@
 This page describes installation methods for a "consumer" who just wants to use the QUDT ontology in their own application, but not to change it in any way. There is a companion page [here](https://github.com/qudt/qudt-public-repo/wiki/Installing-QUDT-for-Contributors) that describes how a developer can install the QUDT in ways that support contributing new Units, QuantityKinds, or even community extensions, via GitHub Pull Requests.
 
 ## Option 1 - Download the latest Release
-Go the the [Releases page](https://github.com/qudt/qudt-public-repo/releases) and choose any version. The latest version **not** marked "Snapshot" is the most recent stable release. If you want the absolute latest, choose the Snapshot release, but there may be some experimental, not-yet-stable changes. Once you have downloaded either the zip or tar.gz file. After expanding the file, the easiest things to do is to simply load one of: 
+Go the the [Releases page](https://github.com/qudt/qudt-public-repo/releases) and choose any version. The latest version **not** marked "Snapshot" is the most recent stable release. If you want the absolute latest, choose the Snapshot release, but there may be some experimental, not-yet-stable changes. Download either the zip or tar.gz file. After expanding the file, the easiest things to do is to simply load one of: 
 -    QUDT-all-in-one-SHACL.ttl
 -    QUDT-all-in-one-OWL.ttl
 
