@@ -7,8 +7,7 @@ There are essentially three stages:
 1. [Reviewing and merging](./GoodGitPractices#Reviewing-and-merging)
 
 Here's a picture showing the relationships between the public repo and your fork:
-<img width="1226" height="620" alt="image" src="https://github.com/user-attachments/assets/f17029ed-8a65-4b31-ab7c-baadd5b9802d" />
-## Making changes to file(s)
+<img width="1225" height="622" alt="image" src="https://github.com/user-attachments/assets/3ddfe37f-2465-4073-80eb-650878d45952" />## Making changes to file(s)
 
 
 1. Ensure you are up to date on your fork of the repo:
