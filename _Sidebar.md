@@ -24,4 +24,6 @@
 
 # Tutorials
 
+[Defining a new unit (local Maven validation)](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach)
+
 [Good Git Practices](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
