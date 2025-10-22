@@ -235,6 +235,13 @@ Rerun the build:
 ```
 mvn spotless:apply; mvn install
 ```
+Here's the output:
+```
+...lots of output...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+```
 Success! These two new units are now at least minimally comformant with the units ontology. They are still missing some triples that really ought to be there:
 - dcterms:description
 - qudt:applicableSystem
