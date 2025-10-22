@@ -22,6 +22,6 @@
 
 [Source Formatting for PRs](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
 
-# Best Practices Guides for QUDT
+# Tutorials
 
 [Good Git Practices](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
