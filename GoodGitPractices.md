@@ -47,7 +47,7 @@ Here's a picture showing the relationships between the public repo and your fork
    mvn install
 ```
 
-9. Push your branch to the remote. The first time, you'll need to create the branch on your remote fork:
+9. Push your branch to your fork. The first time, you'll need to create the branch on your remote fork:
 ```
     git push --set-upstream origin srr-mynewbranch
 ```
