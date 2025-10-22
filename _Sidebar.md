@@ -20,8 +20,6 @@
 
 [Dimension Vector Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/DimensionVector-Vocabulary-Submission-Guidelines)
 
-[Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
-
 # Tutorials
 
 [Defining a new unit (local Maven validation)](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach)
@@ -35,4 +33,5 @@
 
 # Troubleshooting
 
+[Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
 
