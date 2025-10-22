@@ -1,5 +1,9 @@
 Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch (say, new-branch) off of the main branch in a user's fork of the QUDT public repo. It also assumes you have installed the Maven package as instructed [here](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md).
 
+Basically, you will repeat the following loop until you get no errors:
+
+<img width="1213" height="849" alt="image" src="https://github.com/user-attachments/assets/df70c7b3-b634-4648-a266-83352f377a8c" />
+
 First, create a new edit in src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl
 ```
 unit:RANDOM-M-SEC
