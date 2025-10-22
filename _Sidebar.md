@@ -28,5 +28,7 @@
 
 [Submitting a Pull Request](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
 
+[Installing the Maven tools](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md)
+
 # Explanation
 
