@@ -20,7 +20,7 @@
 
 [Dimension Vector Vocabulary Submission Guide](https://github.com/qudt/qudt-public-repo/wiki/DimensionVector-Vocabulary-Submission-Guidelines)
 
-[Source Formatting for PRs](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
+[Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
 
 # Tutorials
 
