@@ -96,31 +96,31 @@ The rules above should be applied (and interpreted) according to the following p
 
 ### Required unit properties
 
-The absolute minimum set of required properties are shown in the following example:
+The absolute minimum set of required properties are shown in the following example. Note that our Maven build process will auto-populate most of these triples when possible, as long as the unit URI and rdf:type is declared. See [this tutorial](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach) for details.
 ```
 unit:MilliM
   rdf:type qudt:Unit ;
-  rdfs:label "Millimetre"@en ;
+  dcterms:description "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch." ;
   qudt:conversionMultiplier 0.001 ;
   qudt:conversionMultiplierSN 1.0E-3 ;
   qudt:conversionOffset 0.0 ; # mandatory for interval scales only
   qudt:hasDimensionVector qkdv:A0E0L1I0M0H0T0D0 ;
-  qudt:plainTextDescription "The millimetre (International spelling as used by the International Bureau of Weights and Measures) or millimeter (American spelling) (SI unit symbol mm) is a unit of length in the metric system, equal to one thousandth of a metre, which is the SI base unit of length. It is equal to 1000 micrometres or 1000000 nanometres. A millimetre is equal to exactly 5/127 (approximately 0.039370) of an inch." ;
   qudt:hasQuantityKind quantitykind:Length ; 
   rdfs:isDefinedBy <http://qudt.org/$$QUDT_VERSION$$/vocab/unit> ;
+  rdfs:label "Millimetre"@en ;
 .
 ```
 In other words,
 
 - `rdf:type` . qudt:Unit, and optionally any other qudt class names in the Unit class hierarchy
-- `rdfs:label` . A human-readable ASCII label, with a language tag
+- `dcterms:description` . Some sort of description. (No language tags here, please, unlike rdfs:label, described below).
 - `qudt:conversionMultiplier` . The multiplier to convert quantities using this unit to quantities using the SI unit for this quantity kind, expressed as an xsd:decimal
 - `qudt:conversionMultiplierSN` . The multiplier expressed in scientific notation
 - `qudt:conversionOffset` (optional) . The offset used to convert units for interval scales to the SI unit of this quantity kind
 - `qudt:hasDimensionVector` . The dimension vector associated with this unit
-- `qudt:plainTextDescription` . Some sort of description. (No language tags here, please, unlike rdfs:label, described below).
 - `qudt:hasQuantityKind` . The quantity kind(s) for this unit. They should all be of the same dimensionality. Also, see [appropriateUnit](https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-finding-appropriate-units-for-a-quantitykind) for a description of the consequences of populating this property
 - `rdfs:isDefinedBy` . The graph this unit is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
+- `rdfs:label` . A human-readable ASCII label, with a language tag
 
 ### Conventions for rdfs:label
 A few more comments regarding labeling conventions:
@@ -159,22 +159,20 @@ Finally, since assigning these labels doesn't easily lend itself to automation, 
 
 ### Additional Properties
 
-There are additional recommended properties, shown in this excerpt for the Metre. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions. (Note that some of these are subject to revision in future versions)
+There are additional recommended properties, shown in this excerpt for the Metre. Please note that the value of qudt:symbol should be expressed in Unicode.
 ```
 unit:M
-  a qudt:BaseUnit ;
-  a qudt:LengthUnit ;
-  a qudt:MKS-Unit ;
-  qudt:abbreviation "m" ;
+  a qudt:Unit ;
   qudt:applicableSystem sou:SI ;
-  qudt:code "1090" ;
   qudt:dbpediaMatch "http://dbpedia.org/resource/Metre"^^xsd:anyURI ;
   qudt:iec61360Code "0112/2///62720#UAA726" ;
   qudt:informativeReference "http://en.wikipedia.org/wiki/Metre?oldid=495145797"^^xsd:anyURI ;
-  qudt:longDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the metre as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 metres per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
+  qudt:plainTextDescription "The metric and SI base unit of distance.  The 17th General Conference on Weights and Measures in 1983 defined the metre as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 metres per second. The speed of light in a vacuum, $c$, is one of the fundamental constants of nature. The metre is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches." ;
   qudt:symbol "m" ;
   qudt:ucumCode "m"^^qudt:UCUMcs ;
+  qudt:udunitsCode "m" ;
   qudt:uneceCommonCode "MTR" ;
+  qudt:wikidataMatch <http://www.wikidata.org/entity/Q11573> ;
 .
 ```
 #### Synonyms
@@ -187,5 +185,5 @@ All possible properties that could be included can be found in the QUDT Schema f
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2025-03-20 by Steve Ray)
+(File last modified 2025-10-23 by Steve Ray)
 
