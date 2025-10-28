@@ -38,6 +38,7 @@ Error:  Run 'mvn spotless:apply' to fix these violations.
 ```
 
 This is because the edited units file needs to be re-serialized. This the point where we can make use of the Action buttons:
+
 <img width="359" height="316" alt="image" src="https://github.com/user-attachments/assets/0ac92c5d-3d61-4445-bed1-401d6428b6ae" />
 
 Click on the run 'mvn spotless:apply' button. You will be presented with a 'Run workflow' button on the right hand side of the screen. Click it, and be sure to choose your new branch in the pull-down:
