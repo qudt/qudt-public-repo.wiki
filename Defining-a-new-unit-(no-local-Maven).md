@@ -45,40 +45,35 @@ Click on the run 'mvn spotless:apply' button. You will be presented with a 'Run 
 
 <img width="335" height="187" alt="image" src="https://github.com/user-attachments/assets/94298970-b423-476f-87a4-22845d698c2a" />
 
-You should see the Action status window where you can watch the workflow running. Once the action is done, you can re-run the build process that will validate the pull request. It runs automatically with each push to the remote, but this time, since the re-serialization was done on the remote, you need to manually invoke it. On the left of the screen is the list of Actions. Choose the one labeled "CI Build", and always choose your new branch from the pull-down menu, as before.
+You should see the Action status window where you can watch the workflow running. Once the action is done, you can re-run the build process that will validate the pull request. It runs automatically with each push to the remote, but this time, since the serialization was done on the remote, you need to manually invoke it. On the left of the screen is the list of Actions. Choose the one labeled "Manual Validation Build", and always choose your new branch from the pull-down menu, as before.
 
-(Problem here. CI Build won't run. Gives the following error:
+This time, the following error is generated:
+```
+[INFO]         SHACL VALIDATION REPORT
+[INFO]         =======================
+[INFO]         
+[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM
+[INFO]         Focus node: Violation
+[INFO]         Message   : A rdfs:label is required.
+[INFO]         
+[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM
+[INFO]         Focus node: Violation
+[INFO]         Message   : Property needs to have at least 1 value
+[INFO]         
+[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM-M-SEC
+[INFO]         Focus node: Violation
+[INFO]         Message   : A rdfs:label is required.
+[INFO]         
+[INFO]         Severity  : http://qudt.org/vocab/unit/RANDOM-M-SEC
+[INFO]         Focus node: Violation
+[INFO]         Message   : Property needs to have at least 1 value
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+```
+
+This error requires us to manually add some labels. What we need to do is 'git pull' to our local machine to make further changes. When you open the file for editing, you will also be in for a nice surprise: The -Pfix routine added a bunch of triples to your new unit definition, including a second unit!
 
 ```
-Run # as we aren't building main, let's fetch it
-  # as we aren't building main, let's fetch it
-  git fetch origin :
-  if [ "" != "stevepublic/qudt-public-repo" ]; then
-    # Fetch from contributor’s fork
-    git remote add fork 
-    git fetch fork :
-  else
-    # Fetch from the same repo
-    git fetch origin :
-  fi
-  shell: /usr/bin/bash -e {0}
-  env:
-    JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.16-8/x64
-    JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.16-8/x64
-    MAKE_SNAPSHOT_RELEASE: false
-  
-From https://github.com/stevepublic/qudt-public-repo
- * branch            HEAD       -> FETCH_HEAD
-usage: git remote add [<options>] <name> <url>
-    -f, --[no-]fetch      fetch the remote branches
-    --[no-]tags           import all tags and associated objects when fetching
-                          or do not fetch any tag at all (--no-tags)
-    -t, --[no-]track <branch>
-                          branch(es) to track
-    -m, --[no-]master <branch>
-                          master branch
-    --[no-]mirror[=(push|fetch)]
-                          set up remote as a mirror to push to or fetch from
-Error: Process completed with exit code 129.
-```
+
 
