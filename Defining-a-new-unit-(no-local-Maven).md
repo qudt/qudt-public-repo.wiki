@@ -82,9 +82,3 @@ usage: git remote add [<options>] <name> <url>
 Error: Process completed with exit code 129.
 ```
 
-Draft text once this problem is fixed:
-
-
-
-
-you can re-run the build process that will validate the pull request. It runs automatically with each push to the remote, but this time, since the re-serialization was done on the remote, you need to manually invoke it. On the left of the screen is the list of Actions. Choose the one labeled "CI Build", and always choose your new branch from the pull-down menu, as before.
