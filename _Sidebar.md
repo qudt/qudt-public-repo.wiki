@@ -24,6 +24,8 @@
 
 [Defining a new unit (local Maven validation)](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach)
 
+[Defining a new unit (no local Maven)](https://github.com/qudt/qudt-public-repo/wiki/Defining-a-new-unit-(no-local-Maven))
+
 [Submitting a Pull Request](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices)
 
 [Installing the Maven tools](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md)
