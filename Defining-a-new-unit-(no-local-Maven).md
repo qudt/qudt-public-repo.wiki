@@ -1,8 +1,8 @@
 This page describes the same scenario as shown [here](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach), but for a user who cannot (or decides not to) install Maven on their local machine. Instead the user relies on the Actions built in to the QUDT repository running on the GitHub remote.
 
-You still follow the same development loop until you get no errors...
+You still follow a similar development loop until you get no errors, but will be clicking the Actions buttons instead of typing Maven commands.
 
-<img width="1213" height="849" alt="image" src="https://github.com/user-attachments/assets/df70c7b3-b634-4648-a266-83352f377a8c" />
+<img width="1204" height="969" alt="image" src="https://github.com/user-attachments/assets/eb98d6b9-144c-4915-b11e-ee282c2304d1" />
 
 ...but this time you will run the Maven routines as described below. You should have created a fork of the QUDT repository (https://github.com/qudt/qudt-public-repo) and cloned that fork to your local environment. Then you create a new branch where you will do your editing. (See the diagram at the top of [this page](https://github.com/qudt/qudt-public-repo/wiki/GoodGitPractices) as a refresher).
 
