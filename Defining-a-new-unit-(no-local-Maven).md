@@ -45,7 +45,7 @@ Click on the run 'mvn spotless:apply' button. You will be presented with a 'Run 
 
 <img width="335" height="187" alt="image" src="https://github.com/user-attachments/assets/94298970-b423-476f-87a4-22845d698c2a" />
 
-You should see the Action status window where you can watch the workflow running. 
+You should see the Action status window where you can watch the workflow running. Once the action is done, you can re-run the build process that will validate the pull request. It runs automatically with each push to the remote, but this time, since the re-serialization was done on the remote, you need to manually invoke it. On the left of the screen is the list of Actions. Choose the one labeled "CI Build", and always choose your new branch from the pull-down menu, as before.
 
 (Problem here. CI Build won't run. Gives the following error:
 
