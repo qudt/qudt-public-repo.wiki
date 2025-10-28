@@ -1,4 +1,4 @@
-This page describes the same scenario as shown here, but for a user who cannot (or decides not to) install Maven on their local machine. Instead the user relies on the Actions built in to the QUDT repository running on the GitHub remote.
+This page describes the same scenario as shown [here](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach), but for a user who cannot (or decides not to) install Maven on their local machine. Instead the user relies on the Actions built in to the QUDT repository running on the GitHub remote.
 
 You still follow the same development loop until you get no errors...
 
