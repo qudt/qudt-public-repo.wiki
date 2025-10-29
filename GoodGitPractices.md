@@ -58,7 +58,7 @@ Here's a picture showing the relationships between the public repo and your fork
     git push
 ```
 
- 10. If you did not validate the files locally using Maven, do it now on the GitHub website:
+ 10. If you did not validate the files locally using Maven, do it now on the GitHub website. This is summarized below, but please see [this tutorial](https://github.com/qudt/qudt-public-repo/wiki/Defining-a-new-unit-(no-local-Maven)) for a detailed walk-through of using Maven on the GitHub website.
  -  a. Go to the GitHub website for your fork after you pushed your changes.
  -  b. Create a Pull Request to merge your new branch into the main branch ***on your fork***. Be careful with this step, because the default behavior on GitHub is to create the Pull Request to merge your new branch to the main branch on the qudt-public-repo main branch. That is not as good because you will not be able to readily invoke any of the Actions that are available, and the automatic workflow will halt until one of the QUDT codeowners approves the workflow run. So when creating the Pull Request, make sure to select the destination of the PR to be your own fork's main branch.
  -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine.
