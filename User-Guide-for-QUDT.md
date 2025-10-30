@@ -271,38 +271,39 @@ ORDER BY ?otherlabel
 ```
 Executing this query produces output that looks like this:
 ```
-To convert	Milligray	into	BTU-IT-PER-lb	                                multiply by	0.000000429922613929492691
-To convert	Milligray	into	British Thermal Unit (TH) per Pound	        multiply by	0.000000430210433032265002
-To convert	Milligray	into	Calorie (international Table) per Gram	        multiply by	0.000000238845896627495939
-To convert	Milligray	into	Calorie (thermochemical) per Gram	        multiply by	0.000000239005736137667304
-To convert	Milligray	into	Erg per Gram	                                multiply by	10.0
-To convert	Milligray	into	Gigapascal Cubed Centimetre per Gram	        multiply by	0.000000001
-To convert	Milligray	into	Joule per Gram	                                multiply by	0.000001
-To convert	Milligray	into	Joule per Kilogram	                        multiply by	0.001
-To convert	Milligray	into	Kilocalorie per Gram	                        multiply by	0.000000000239005736137667
-To convert	Milligray	into	Kilojoule per Kilogram	                        multiply by	0.000001
-To convert	Milligray	into	Megajoule per Kilogram	                        multiply by	0.000000001
-To convert	Milligray	into	MicroGray	                                multiply by	1000.0
-To convert	Milligray	into	MicroSievert	                                multiply by	1000.0
-To convert	Milligray	into	MilliRad	                                multiply by	100.0
-To convert	Milligray	into	Millijoule per Gram	                        multiply by	0.001
-To convert	Milligray	into	Milliroentgen Equivalent Man	                multiply by	100.0
-To convert	Milligray	into	Millisievert	                                multiply by	1.0
-To convert	Milligray	into	NanoGRAY	                                multiply by	1000000.0
-To convert	Milligray	into	NanoSV	                                        multiply by	1000000.0
-To convert	Milligray	into	Newton Metre per Kilogram	                multiply by	0.001
-To convert	Milligray	into	Pound Force Foot per Pound	                multiply by	0.000000334552554358935413
-To convert	Milligray	into	Rad	                                        multiply by	0.1
-To convert	Milligray	into	Rem	                                        multiply by	0.1
-To convert	Milligray	into	Square kilometres per square second	        multiply by	0.000000001
-To convert	Milligray	into	Square metres per square second	                multiply by	0.001
-To convert	Milligray	into	centigray	                                multiply by	0.1
-To convert	Milligray	into	gray	                                        multiply by	0.001
-To convert	Milligray	into	kilogray	                                multiply by	0.000001
-To convert	Milligray	into	megagray	                                multiply by	0.000000001
-To convert	Milligray	into	roentgen equivalent man	                        multiply by	0.1
-To convert	Milligray	into	sievert	                                        multiply by	0.001
-To convert	Milligray	into	watt hour per kilogram	                        multiply by	0.000000277777777777777777
+toConvert	label	    into	otherlabel	                                                    multiplyBy	multiplier
+To convert	Milligray	into	British Thermal Unit (international Definition) per Pound Mass	multiply by	0.000000429922613929492691
+To convert	Milligray	into	British Thermal Unit (thermochemical Definition) per Pound Mass	multiply by	0.00000043021032504326744
+To convert	Milligray	into	Centigray	                                                    multiply by	0.1
+To convert	Milligray	into	Erg per Gram	                                                multiply by	10.0
+To convert	Milligray	into	Gigapascal Cubic Centimetre per Gram	                        multiply by	0.000000001
+To convert	Milligray	into	Gray	                                                        multiply by	0.001
+To convert	Milligray	into	International Table Calorie per Gram	                        multiply by	0.000000238845896627495939
+To convert	Milligray	into	Joule per Gram	                                                multiply by	0.000001
+To convert	Milligray	into	Joule per Kilogram	                                            multiply by	0.001
+To convert	Milligray	into	Kilo Pound Force Foot per Pound Mass	                        multiply by	0.000000334552548302427649
+To convert	Milligray	into	Kilocalorie per Gram	                                        multiply by	0.000000000239005736137667
+To convert	Milligray	into	Kilogray	                                                    multiply by	0.000001
+To convert	Milligray	into	Kilojoule per Kilogram	                                        multiply by	0.000001
+To convert	Milligray	into	Megagray	                                                    multiply by	0.000000001
+To convert	Milligray	into	Megajoule per Kilogram	                                        multiply by	0.000000001
+To convert	Milligray	into	Microgray	                                                    multiply by	1000.0
+To convert	Milligray	into	Microsievert	                                                multiply by	1000.0
+To convert	Milligray	into	Milli Roentgen Equivalent Man	                                multiply by	100.0
+To convert	Milligray	into	Millijoule per Gram	                                            multiply by	0.001
+To convert	Milligray	into	Millirad	                                                    multiply by	100.0
+To convert	Milligray	into	Millisievert	                                                multiply by	1.0
+To convert	Milligray	into	Nanogray	                                                    multiply by	1000000.0
+To convert	Milligray	into	Nanosievert	                                                    multiply by	1000000.0
+To convert	Milligray	into	Newton Metre per Kilogram	                                    multiply by	0.001
+To convert	Milligray	into	Rad	                                                            multiply by	0.1
+To convert	Milligray	into	Rem	                                                            multiply by	0.1
+To convert	Milligray	into	Roentgen Equivalent Man	                                        multiply by	0.1
+To convert	Milligray	into	Sievert	                                                        multiply by	0.001
+To convert	Milligray	into	Square Kilometre per Square Second	                            multiply by	0.000000001
+To convert	Milligray	into	Square Metre per Square Second	                                multiply by	0.001
+To convert	Milligray	into	Thermochemical Calorie per Gram	                                multiply by	0.000000239005736137667304
+To convert	Milligray	into	Watt Hour per Kilogram	                                        multiply by	0.000000277777777777777777
 ```
 None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion, as well as any of the above examples, using our [SPARQL endpoint](https://www.qudt.org/fuseki/#/dataset/qudt/query). Just copy the query, and stick the following prefix definitions at the top of the query window:
 ```
