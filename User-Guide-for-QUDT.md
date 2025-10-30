@@ -258,6 +258,7 @@ BIND (unit:MilliGRAY as ?unit) .
 ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
 ?otherUnit a qudt:Unit .
 FILTER (?otherUnit != ?unit) .
+FILTER NOT EXISTS {?otherUnit qudt:deprecated true}
 ?otherUnit qudt:conversionMultiplier ?cm2 .
 ?otherUnit rdfs:label ?otherUnitLabel .
   OPTIONAL {
