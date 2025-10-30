@@ -37,7 +37,7 @@ Indeed, every new pull request requires an entry in CHANGELOG.md so that people 
 Error:  Run 'mvn spotless:apply' to fix these violations.
 ```
 
-This is because the edited units file needs to be re-serialized. This the point where we can make use of the Action buttons:
+This is because the edited units file needs to be re-serialized. This is the point where we can make use of the Action buttons:
 
 <img width="356" height="352" alt="image" src="https://github.com/user-attachments/assets/dca1cb83-de93-4c24-ba30-cb52a9cc35a9" />
 
