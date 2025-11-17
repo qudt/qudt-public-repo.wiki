@@ -253,6 +253,7 @@ BIND ("into" AS ?into) .
 BIND ("multiply by" AS ?multiplyBy) .
 BIND (unit:MilliGRAY as ?unit) .
 ?unit rdfs:label ?label .
+FILTER (lang(?label) = "en") .
 ?unit qudt:conversionMultiplier ?cm1 .
 ?unit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
 ?otherUnit qudt:hasQuantityKind/qudt:hasDimensionVector ?qkdv .
