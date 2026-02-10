@@ -82,7 +82,7 @@ The core QUDT schema pattern shown in the [Introductory User Guide](https://gith
 
 ![image](https://github.com/user-attachments/assets/343a91e1-dc31-4eef-8117-4ffa42e319a6)
 
-In the abbreviated view shown in the figure, the applicable units for Power are BTU/Hour and Watt, because both of those units point to the quantity kind Power via the qudt:hasQuantityKind relation. Moving down the skos hierarchy, the applicable units for Electrical Power are only Watt but not BTU/Hour. One step further down, Apparent Power has only Volt-Amp as the applicable unit, and not BTU/Hour or Watt, because of step 2 of the algorithm described in the figure. Similarly, applicable units for Reactive Power are only Volt-Amp Reactive, while applicable units for Active Power are only Watt (arrow not shown in the figure). 
+In the abbreviated view shown in the figure, the applicable units for Power are BTU/Hour and Watt, because both of those units point to the quantity kind Power via the qudt:hasQuantityKind relation. Moving down the skos hierarchy, the applicable units for Electrical Power are only Watt but not BTU/Hour. One step further down, Apparent Power has only Volt-Amp as the applicable unit, and not BTU/Hour or Watt, because of step 2 of the algorithm described in the figure. Similarly, applicable units for Reactive Power are only Volt-Amp Reactive, while applicable units for Active Power are only Watt because of step 3 in the algorithm. 
 
 Please note that the figure is a simplified example. Indeed, if you, the reader, feel that an applicable unit is missing, please contact us by registering a [GitHub Issue](https://github.com/qudt/qudt-public-repo/issues).
 
