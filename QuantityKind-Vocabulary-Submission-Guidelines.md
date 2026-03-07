@@ -11,7 +11,7 @@ This document describes the required procedures to submit a conforming quantity 
 
 ## Adding a quantity kind to an existing vocabulary file. (Recommended method)
 
-To add a new quantity kind to the existing vocabularies, code should be added either directly to the file, or to a staging file in the /submissions folder (If there is uncertainty, please ask).  Example entries are given below.
+To add a new quantity kind to the existing vocabularies, code should be added either directly to the file, Quanttity Kinds vocabulary file, vocab/unit/VOCAB_QUDT-QUANTITY-KINDS-ALL-v2.1.ttl (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask).  Example entries are given below.
 The following 5 naming rules apply:
 ### Qname naming rules
 
@@ -19,28 +19,40 @@ Of course, each qname must be unique in the quantitykind: namespace.
 
 * Rule 1: Title Case notation (no hyphens or underscores allowed except as per Rule 2)
 
-      Example:
-      AtmosphericPressure
+      Examples:
+      Action
+      AbsoluteActivity
 
-* Rule 2: Concept qualifiers (sub types, as in skos:broader) follow the base quantity with an underscore
+* Rule 2: Concept qualifiers (sub types, as in skos:broader) precede the base quantity kind. No underscores or hyphens are allowed
 
       Examples:
-      Charge_Atomic where Atomic is the qualifier and Charge is the base quantity
-      Mass_Atomic where Atomic is the qualifier and Mass is the base quantity
+      AtmosphericPressure, where Atmospheric is the qualifier and Pressure is the base quantity kind
+      AtomicCharge, where Atomic is the qualifier and [Electric]Charge is the base quantity kind
+      AtomicMass, where Atomic is the qualifier and Mass is the base quantity kind
       
-* Rule 3: Where multiple concept qualifiers exist for a unit they will be aggregated as per Rule 1, (camel case)
+* Rule 3: Where multiple concept qualifiers exist for a unit they will be aggregated as per Rule 1, (i.e., title case)
 
-* Rule 4: Exponents, when they occur in the quantity kind, appear as text after the base quantity
+      Examples:
+      BinaryLogarithmicMedianInformationFlow
+      ClosestApproachRadius
+      CommonLogarithmicMedianInformationFlow
+      CorrelatedColorTemperature
+
+* Rule 4: Exponents, when they occur in the quantity kind, appear as text before the base quantity kind
 
       Example:
-      ElectricDipoleMoment_CubicPerEnergy_Squared where Cubic is the exponent for the ElectricDipoleMoment base quantity in the numerator, and Squared is the exponent for the Energy base quantity in the denominator
+      CubicExpansionCoefficient, where Cubic is the exponent for the ExpansionCoefficient base quantity kind
+      SquareTime, where Square is the exponent for the Time base quantity kind
+      LogarithmicFrequencyInterval, where Logarithmic is the exponent for the Frequency base quantity kind
 
 * Rule 5: Complex (numerator/denominator) quantity kinds
 
 	Include "Per" in the Name
 
-      Example:
-      ElectricDipoleMoment_CubicPerEnergy_Squared where ElectricDipoleMoment_Cubic is one quantity, Energy_Squared is another, and the combination is this quantity kind
+      Examples:
+      EnergyPerAreaElectricCharge, where Energy is the quantity kind in the numerator, and ElectricCharge is the quantity kind in the denominator
+      CubicElectricDipoleMomentPerSquareEnergy, where Cubic is the exponent for the ElectricDipoleMoment base quantity kind in the numerator, and Square is the exponent for the Energy base quantity kind in the denominator
+
 The following 6 rules apply to specialty quantity kinds
 
 * Rule 6: Constant quantity kinds
@@ -54,7 +66,7 @@ The following 6 rules apply to specialty quantity kinds
 
 * Rule 7: Coefficient quantity kinds
 
-	Base quantity is terminated by the word "Coefficient"
+	Base quantity kind is terminated by the word "Coefficient"
 
       Examples:
       CombinedNonEvaporativeHeatTransferCoefficient
