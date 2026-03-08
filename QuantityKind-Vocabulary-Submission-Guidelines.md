@@ -3,7 +3,7 @@ This document describes the required procedures to submit a conforming quantity 
 [Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
 
 - [Qname naming rules](./QuantityKind%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
-- [Required quantity kind properties](./QuantityKind%20VoGcabulary%20Submission%20Guidelines#required-quantity-kind-properties)
+- [Required quantity kind properties](./QuantityKind%20Vocabulary%20Submission%20Guidelines#required-quantity-kind-properties)
 
 [Adding a new quantity kind vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-new-quantity-kind-vocabulary)
 
@@ -11,7 +11,7 @@ This document describes the required procedures to submit a conforming quantity 
 
 ## Adding a quantity kind to an existing vocabulary file. (Recommended method)
 
-To add a new quantity kind to the existing vocabularies, code should be added either directly to the file, Quanttity Kinds vocabulary file, vocab/unit/VOCAB_QUDT-QUANTITY-KINDS-ALL-v2.1.ttl (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask).  Example entries are given below.
+To add a new quantity kind to the existing vocabularies, code should be added either directly to the file, quantity kinds vocabulary file, vocab/unit/VOCAB_QUDT-QUANTITY-KINDS-ALL.ttl (preferred), or to a staging file in the /submissions folder (If there is uncertainty, please ask).  Example entries are given below.
 The following 5 naming rules apply:
 ### Qname naming rules
 
@@ -23,14 +23,14 @@ Of course, each qname must be unique in the quantitykind: namespace.
       Action
       AbsoluteActivity
 
-* Rule 2: Concept qualifiers (sub types, as in skos:broader) precede the base quantity kind. No underscores or hyphens are allowed
+* Rule 2: Concept qualifiers (sub types, as in skos:broader) precede the base quantity kind. No underscores or hyphens are allowed except as noted in Rule 6
 
       Examples:
       AtmosphericPressure, where Atmospheric is the qualifier and Pressure is the base quantity kind
       AtomicCharge, where Atomic is the qualifier and [Electric]Charge is the base quantity kind
       AtomicMass, where Atomic is the qualifier and Mass is the base quantity kind
       
-* Rule 3: Where multiple concept qualifiers exist for a unit they will be aggregated as per Rule 1, (i.e., title case)
+* Rule 3: Where multiple concept qualifiers exist for a quantity kind they will be aggregated as per Rule 1, (i.e., title case)
 
       Examples:
       BinaryLogarithmicMedianInformationFlow
@@ -40,7 +40,7 @@ Of course, each qname must be unique in the quantitykind: namespace.
 
 * Rule 4: Exponents, when they occur in the quantity kind, appear as text before the base quantity kind
 
-      Example:
+      Examples:
       CubicExpansionCoefficient, where Cubic is the exponent for the ExpansionCoefficient base quantity kind
       SquareTime, where Square is the exponent for the Time base quantity kind
       LogarithmicFrequencyInterval, where Logarithmic is the exponent for the Frequency base quantity kind
@@ -53,9 +53,17 @@ Of course, each qname must be unique in the quantitykind: namespace.
       EnergyPerAreaElectricCharge, where Energy is the quantity kind in the numerator, and ElectricCharge is the quantity kind in the denominator
       CubicElectricDipoleMomentPerSquareEnergy, where Cubic is the exponent for the ElectricDipoleMoment base quantity kind in the numerator, and Square is the exponent for the Energy base quantity kind in the denominator
 
+* Rule 6: Quantity kinds that represent vector components use an underscore to denote the vector component from the quantity kind base
+
+      Examples:
+      ComplexFrequency_Imaginary, where ComplexFrequency is the quantity kind and Imaginary is the vector component
+      ComplexFrequency_Real, where ComplexFrequency is the quantity kind and Real is the vector component
+      MomentOfInertia_Y, where MomentOfInertia is the quantity kind and Y is the vector component
+      MomentOfInertia_Z, where MomentOfInertia is the quantity kind and Z is the vector component
+
 The following 6 rules apply to specialty quantity kinds
 
-* Rule 6: Constant quantity kinds
+* Rule 7: Constant quantity kinds
 
 	Base quantity is terminated by the word "Constant"
 
@@ -64,7 +72,7 @@ The following 6 rules apply to specialty quantity kinds
       BoltzmannConstant
       DecayConstant
 
-* Rule 7: Coefficient quantity kinds
+* Rule 8: Coefficient quantity kinds
 
 	Base quantity kind is terminated by the word "Coefficient"
 
@@ -73,7 +81,7 @@ The following 6 rules apply to specialty quantity kinds
       DiffusionCoefficient
       DragCoefficient
 
-* Rule 8: Threshold quantity kinds
+* Rule 9: Threshold quantity kinds
 
 	Base quantity is terminated by the word "Threshold"
 
@@ -82,7 +90,7 @@ The following 6 rules apply to specialty quantity kinds
       OlfactoryThreshold
       SignalDetectionThreshold
 
-* Rule 9: Factor quantity kinds
+* Rule 10: Factor quantity kinds
 
 	Base quantity is terminated by the word "Factor"
 
@@ -91,7 +99,7 @@ The following 6 rules apply to specialty quantity kinds
       CouplingFactor
       Debye-WallerFactor
 
-* Rule 10: Ratio quantity kinds
+* Rule 11: Ratio quantity kinds
 
 	Base quantity is terminated by the word "Ratio"
 
@@ -100,7 +108,7 @@ The following 6 rules apply to specialty quantity kinds
       ElectricalPowerToMassRatio
       HeatCapacityRatio
 
-* Rule 11: Number quantity kinds
+* Rule 12: Number quantity kinds
 
 	No real base quantity, the word "Number" is part of the unitless quantity kind
 
@@ -128,7 +136,7 @@ In other words,
 - rdf:type . qudt:QuantityKind, and optionally any other qudt class names in the QuantityKind class hierarchy
 - qudt:hasDimensionVector . The dimensions associated with this quantity kind
 - qudt:plainTextDescription . Some sort of description (No language tags here, please).
-- rtfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
+- rdfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
 
 - skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
@@ -147,14 +155,14 @@ All possible properties that could be included can be found in the QUDT Schema f
 
 ## Adding a new quantity kind vocabulary
 
-Adding an entirely new vocabulary involves some additional work related to defining an additional ontology along with the metadata for the ontology and the catalog entries needed to have it appear on the QUDT website. You can use the template vocabulary file found [here](./VOCAB_QUDT-QUANTITY-KINDS-TEMPLATE-v2.1.ttl) can be used as a starting point. After making a copy of this template file, change all occurrences of:
+Adding an entirely new vocabulary involves some additional work related to defining an additional ontology along with the metadata for the ontology and the catalog entries needed to have it appear on the QUDT website. You can use the template vocabulary file found [here](./VOCAB_QUDT-QUANTITY-KINDS-TEMPLATE-v2.1.ttl) as a starting point. After making a copy of this template file, change all occurrences of:
 
 - "Template" to your vocabulary name
 - "2019-01-01" to the date of creation, publication, etc.
 - "9999" to an appropriate code number, if applicable
 - "Your name" to your name
 
-One sample quantitykind (with qname quantity:ExampleTemplateQuantityKind) is included in the template file, which can be used for reference and then deleted. Remember to change the file name according to the content being added. Below is the file naming convention used in QUDT:
+One sample quantitykind (with qname quantitykind:ExampleTemplateQuantityKind) is included in the template file, which can be used for reference and then deleted. Remember to change the file name according to the content being added. Below is the file naming convention used in QUDT:
 
 - VOCAB_QUDT\-QUANTITY-KINDS-\<TYPE\>\-v2.1.ttl
 
@@ -162,5 +170,5 @@ Alternatively, you could copy an existing quantitykind graph and modify it, maki
 
 Once your new vocabulary file has been created, you should submit a pull request as documented in our [Git Best Practices.](./GoodGitPractices)
 
-(File last modified 2025-03-19 by Steve Ray)
+(File last modified 2026-03-08 by Jack Hodges)
 
