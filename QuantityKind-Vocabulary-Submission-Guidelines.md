@@ -17,11 +17,12 @@ The following 5 naming rules apply:
 
 Of course, each qname must be unique in the quantitykind: namespace.
 
-* Rule 1: Title Case notation (no hyphens or underscores allowed except as per Rule 2)
+* Rule 1: Title Case notation except in cases of acronyms, abbreviations, and predefined nomenclature such as chemical symbols. No hyphens or underscores allowed except as per Rule 2
 
       Examples:
       Action
       AbsoluteActivity
+      APIGravity, where API is an acronym
 
 * Rule 2: Concept qualifiers (sub types, as in skos:broader) precede the base quantity kind. No underscores or hyphens are allowed except as noted in Rule 6
 
