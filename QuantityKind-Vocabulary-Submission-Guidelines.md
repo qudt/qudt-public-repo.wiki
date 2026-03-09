@@ -17,7 +17,7 @@ The following 5 naming rules apply:
 
 Of course, each qname must be unique in the quantitykind: namespace.
 
-* Rule 1: Title Case notation except in cases of acronyms, abbreviations, and predefined nomenclature such as chemical symbols. No hyphens or underscores allowed except as per Rule 2
+* Rule 1: Title Case notation except in cases of acronyms, abbreviations, and predefined nomenclature such as chemical symbols. No hyphens or underscores allowed except as per Rule 6
 
       Examples:
       Action
