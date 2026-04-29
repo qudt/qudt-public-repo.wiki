@@ -3,7 +3,7 @@
 
 - [[1A. Extending the qudt:QuantityKind vocabulary|Advanced-User-Guide#a-extending-the-qudtquantitykind-vocabulary]]
 
-[[2. Customizing the QUDT ontology|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#2-customizing-the-qudt-ontology]]
+[[2. Contributing a QUDT Community Extension|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#2-contributing-a-qudt-community-extension]]
 
 [3. Discussion of absolute and difference measurements](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
 
@@ -64,13 +64,113 @@ myMeasurements:TriplePoint_Propane
 Note that in this diagram, your own definitions are shown in orange, and the QUDT definitions are in blue. Classes are ovals, instances are rectangles.
 
 
-## 2. Customizing the QUDT ontology
+## 2. Contributing a QUDT Community Extension
 
-Some users have expressed a desire to tweak the behavior of the QUDT ontology. To support this, we have built an extension mechanism that works as follows:
-* The QUDT schema graph imports an extensions import graph (base URI http://qudt.org/2.1/schema/extensions/imports) located in the schema/extensions/imports.ttl file. In the normal release, this file does nothing.
-* In the same folder, there are additional files that modify the behavior of any QUDT classes by asserting additional triples. One such file is schema/extensions/skos.ttl (base URI http://qudt.org/2.1/schema/extensions/skos) that declares the qudt:Concept class to be an rdfs:subClassOf skos:Concept, plus other skos-related assertions.
-* To use any extensions in your own application, simply import the desired extension files into your local copy of imports.ttl.
-* If you would like to have any other extensions available to the broader community, please submit a pull request with your new extensions file in the extensions folder. Please choose an intuitive file name and base URI. You can use the skos.ttl file as a template.
+Community extensions allow communities and individual users to define new, specialized terms — such as domain-specific units and quantity kinds — or to modify the behavior of existing QUDT terms, such as aligning QUDT classes with terms from other vocabularies. Extensions are intended to coexist cleanly with the core QUDT ontology without requiring changes to it.
+
+Existing community extensions include:
+
+- **`skos`** — declares `qudt:Concept` as a subclass of `skos:Concept`, making QUDT interoperable with SKOS-based systems
+- **`loop3d`** — units vocabulary for the [Loop3D](https://loop3d.org/) geosciences community
+- **`propulsion`** — units and quantity kinds for aerospace propulsion applications
+
+---
+
+### 2.1 Using Extensions by Importing
+
+Each extension is a self-contained Turtle file. You can use an extension by importing it into your own ontology alongside the QUDT all-in-one graph.
+
+**For SHACL users:**
+
+```turtle
+<http://example.org/my-ontology>
+  a owl:Ontology ;
+  owl:imports <https://qudt.org/shacl/qudt-all> ;
+  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> .
+```
+
+**For OWL users:**
+
+```turtle
+<http://example.org/my-ontology>
+  a owl:Ontology ;
+  owl:imports <https://qudt.org/qudt-all> ;
+  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> .
+```
+
+When importing by URI, your ontology tool will dereference the URI against the QUDT web server, which serves the current release. If you need a pinned version, use the versioned IRI form, e.g. `https://qudt.org/3.2.1/extension/propulsion/vocab/unit`.
+
+---
+
+### 2.2 Building a Custom All-in-One File with Maven
+
+If you need a single self-contained file — for example, for loading into a SPARQL endpoint — you can build a customized all-in-one bundle from the QUDT source repository using Maven.
+
+**Prerequisites:** Java and Maven installed; clone of [qudt/qudt-public-repo](https://github.com/qudt/qudt-public-repo).
+
+To build an all-in-one bundle that includes one or more community extensions:
+
+```bash
+mvn -Dqudt.allInOne.extensions=propulsion install
+```
+
+To include multiple extensions, separate the IDs with commas:
+
+```bash
+mvn -Dqudt.allInOne.extensions=propulsion,loop3d install
+```
+
+The resulting files are written to `target/dist/`. The all-in-one OWL and SHACL bundles in that folder will include the core QUDT graphs plus the specified extension vocabularies.
+
+---
+
+### 2.3 Where to Find Extension Files
+
+#### In GitHub (source)
+
+| Location | Contents |
+|---|---|
+| `src/main/rdf/community/extensions/{id}/` | Community vocabulary extensions (e.g. `propulsion/`, `loop3d/`) |
+
+#### In a Release (ready to use)
+
+Each GitHub Release includes a zip archive whose contents are the built `dist/` folder. Extension files are found at the top level of the extracted archive:
+
+| Location | Contents |
+|---|---|
+| `community/extensions/{id}/` | Built community vocabulary extensions |
+
+The versionless URIs (e.g. `https://qudt.org/extension/propulsion/vocab/unit`) always resolve to the current release.
+
+---
+
+### 2.4 Validating an Extension
+
+Before submitting an extension or including it in a custom all-in-one build, validate it against the core QUDT graphs using the Maven build's supported-extensions mechanism. This is separate from the all-in-one build step and performs integration checking:
+
+```bash
+mvn -Dqudt.supported.extensions=propulsion install
+```
+
+This verifies that:
+- The extension source files are found in the expected locations by convention
+- The extension graphs merge cleanly with the core QUDT vocabulary graphs
+- No conflicts arise with existing units or quantity kind definitions
+
+Fix any reported errors before proceeding. Once validation passes, you can optionally produce a bundled artifact using the `qudt.allInOne.extensions` property described in [§2.2](#22-building-a-custom-all-in-one-file-with-maven).
+
+---
+
+### 2.5 Contributing an Extension
+
+Community extensions are welcomed. Use an existing extension such as `propulsion` as a template. By convention, each community extension lives in its own folder under `src/main/rdf/community/extensions/{id}/` and provides at least one of:
+
+| File | Contents |
+|---|---|
+| `VOCAB_QUDT-{ID}-UNITS.ttl` | New or extended unit definitions |
+| `VOCAB_QUDT-{ID}-QUANTITY-KINDS.ttl` | New or extended quantity kind definitions |
+
+Run the validation step in [§2.4](#24-validating-an-extension) before submitting. Then open a pull request against [qudt/qudt-public-repo](https://github.com/qudt/qudt-public-repo).
 
 ## 3. Discussion of absolute and difference measurements
 
