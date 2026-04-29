@@ -70,7 +70,7 @@ Community extensions allow communities and individual users to define new, speci
 
 Existing community extensions include:
 
-- **`skos`** — declares `qudt:Concept` as a subclass of `skos:Concept`, making QUDT interoperable with SKOS-based systems
+- **`skos`** — declares `qudt:Concept` as a subclass of `skos:Concept`, making QUDT interoperable with SKOS-based systems (the skos extension is a schema extension stored in a different location, at target/dist/schema/extensions/SCHEMA_QUDT-skos-subset.ttl in the repo)
 - **`loop3d`** — units vocabulary for the [Loop3D](https://loop3d.org/) geosciences community
 - **`propulsion`** — units and quantity kinds for aerospace propulsion applications
 
@@ -86,7 +86,8 @@ Each extension is a self-contained Turtle file. You can use an extension by impo
 <http://example.org/my-ontology>
   a owl:Ontology ;
   owl:imports <https://qudt.org/shacl/qudt-all> ;
-  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> .
+  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> ;
+  owl:imports <http://qudt.org/extension/propulsion/vocab/quantitykind> .
 ```
 
 **For OWL users:**
@@ -95,7 +96,8 @@ Each extension is a self-contained Turtle file. You can use an extension by impo
 <http://example.org/my-ontology>
   a owl:Ontology ;
   owl:imports <https://qudt.org/qudt-all> ;
-  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> .
+  owl:imports <https://qudt.org/extension/propulsion/vocab/unit> ;
+  owl:imports <http://qudt.org/extension/propulsion/vocab/quantitykind> .
 ```
 
 When importing by URI, your ontology tool will dereference the URI against the QUDT web server, which serves the current release. If you need a pinned version, use the versioned IRI form, e.g. `https://qudt.org/3.2.1/extension/propulsion/vocab/unit`.
