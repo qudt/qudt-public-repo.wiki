@@ -141,6 +141,13 @@ mvn -Dqudt.allInOne.extensions=propulsion,loop3d install
 
 The resulting files are written to `target/dist/`. The all-in-one OWL and SHACL bundles in that folder will include the core QUDT graphs plus the specified extension vocabularies.
 
+Final note: If you want to both validate and bundle, say, the propulsion and loop3d extensions, the command would be:
+
+```
+mvn -Dqudt.supported.extensions=propulsion,loop3d -Dqudt.allInOne.extensions=propulsion,loop3d install
+```
+
+
 ---
 
 ### 2.4 Where to Find Extension Files
