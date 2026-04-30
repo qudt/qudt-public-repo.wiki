@@ -70,7 +70,7 @@ Community extensions allow communities and individual users to define new, speci
 
 Existing community extensions include:
 
-- **`skos`** — declares `qudt:Concept` as a subclass of `skos:Concept`, making QUDT interoperable with SKOS-based systems (the skos extension is a schema extension stored in a different location, at target/dist/schema/extensions/SCHEMA_QUDT-skos-subset.ttl in the repo)
+- **`qudt-skos-integration`** — declares `qudt:Concept` as a subclass of `skos:Concept`, making QUDT interoperable with SKOS-based systems 
 - **`loop3d`** — units vocabulary for the [Loop3D](https://loop3d.org/) geosciences community
 - **`propulsion`** — units and quantity kinds for aerospace propulsion applications
 
@@ -104,7 +104,24 @@ When importing by URI, your ontology tool will dereference the URI against the Q
 
 ---
 
-### 2.2 Building a Custom All-in-One File with Maven
+### 2.2 Validating an Extension
+
+Before submitting an extension or including it in a custom all-in-one build, validate it against the core QUDT graphs using the Maven build's supported-extensions mechanism. This is separate from the all-in-one build step and performs integration checking:
+
+```bash
+mvn -Dqudt.supported.extensions=propulsion install
+```
+
+This verifies that:
+- The extension source files are found in the expected locations by convention
+- The extension graphs merge cleanly with the core QUDT vocabulary graphs
+- No conflicts arise with existing units or quantity kind definitions
+
+Fix any reported errors before proceeding. Once validation passes, you can optionally produce a bundled artifact using the `qudt.allInOne.extensions` property described in [§2.3](#23-building-a-custom-all-in-one-file-with-maven).
+
+---
+
+### 2.3 Building a Custom All-in-One File with Maven
 
 If you need a single self-contained file — for example, for loading into a SPARQL endpoint — you can build a customized all-in-one bundle from the QUDT source repository using Maven.
 
@@ -126,7 +143,7 @@ The resulting files are written to `target/dist/`. The all-in-one OWL and SHACL 
 
 ---
 
-### 2.3 Where to Find Extension Files
+### 2.4 Where to Find Extension Files
 
 #### In GitHub (source)
 
@@ -146,33 +163,16 @@ The versionless URIs (e.g. `https://qudt.org/extension/propulsion/vocab/unit`) a
 
 ---
 
-### 2.4 Validating an Extension
-
-Before submitting an extension or including it in a custom all-in-one build, validate it against the core QUDT graphs using the Maven build's supported-extensions mechanism. This is separate from the all-in-one build step and performs integration checking:
-
-```bash
-mvn -Dqudt.supported.extensions=propulsion install
-```
-
-This verifies that:
-- The extension source files are found in the expected locations by convention
-- The extension graphs merge cleanly with the core QUDT vocabulary graphs
-- No conflicts arise with existing units or quantity kind definitions
-
-Fix any reported errors before proceeding. Once validation passes, you can optionally produce a bundled artifact using the `qudt.allInOne.extensions` property described in [§2.2](#22-building-a-custom-all-in-one-file-with-maven).
-
----
-
 ### 2.5 Contributing an Extension
 
-Community extensions are welcomed. Use an existing extension such as `propulsion` as a template. By convention, each community extension lives in its own folder under `src/main/rdf/community/extensions/{id}/` and provides at least one of:
+Community extensions are welcomed. Use an existing extension such as `propulsion` as a template. By convention, each community extension lives in its own folder under `src/main/rdf/community/extensions/{id}/` and includes a file such as:
 
 | File | Contents |
 |---|---|
 | `VOCAB_QUDT-{ID}-UNITS.ttl` | New or extended unit definitions |
 | `VOCAB_QUDT-{ID}-QUANTITY-KINDS.ttl` | New or extended quantity kind definitions |
 
-Run the validation step in [§2.4](#24-validating-an-extension) before submitting. Then open a pull request against [qudt/qudt-public-repo](https://github.com/qudt/qudt-public-repo).
+Run the validation step in [§2.2](#22-validating-an-extension) before submitting. Then open a pull request against [qudt/qudt-public-repo](https://github.com/qudt/qudt-public-repo).
 
 ## 3. Discussion of absolute and difference measurements
 
