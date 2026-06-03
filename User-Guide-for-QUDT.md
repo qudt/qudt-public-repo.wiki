@@ -7,17 +7,19 @@ This guide attempts to explain how the QUDT model should be used.
 
 [3. Introducing Dimension Vectors (for SI units)](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#3-introducing-dimension-vectors-for-si-units)
 
-[4. Conversion Multipliers in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-conversion-multipliers-in-qudt)
+[4. QUDT Extended Dimension Vectors](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#4-qudt-extended-dimension-vectors)
 
-[5. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-unit-conversion-example-in-qudt)
+[5. Conversion Multipliers in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#5-conversion-multipliers-in-qudt)
 
-[6. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-using-quantity-kinds-with-dimensionless-quantities)
+[6. Unit Conversion in QUDT](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#6-unit-conversion-example-in-qudt)
 
-[7. Special case of Quantity Kind with no Dimension Vector](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-special-case-of-quantity-kind-with-no-dimension-vector)
+[7. Using Quantity Kinds with Dimensionless Quantities](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#7-using-quantity-kinds-with-dimensionless-quantities)
 
-[8. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-a-quantity-with-multiple-units)
+[8. Special case of Quantity Kind with no Dimension Vector](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#8-special-case-of-quantity-kind-with-no-dimension-vector)
 
-[9. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#9-other-systems-of-units)
+[9. A Quantity with multiple units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#9-a-quantity-with-multiple-units)
+
+[10. Other Systems of Units](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#10-other-systems-of-units)
 
 
 Please refer to the following architecture diagram for the key QUDT classes (the QUDT architecture overview can be read <A HREF="http://www.qudt.org/pages/QUDToverviewPage.html">here</A>.
@@ -207,7 +209,102 @@ unit:TON_F_US	            Ton Force (US Short)
 ```
 Every unit has an associated quantity kind and dimension vector. You cannot add a speed to a temperature because Length / Time is different from Temperature. You can add a furlong to a kilometer, because they both have a dimension vector of Length. Of course, you need to convert one unit into the other before adding the numbers, which leads us to...
 
-## 4. Conversion Multipliers in QUDT
+## 4. QUDT Extended Dimension Vectors
+
+The seven SI base dimensions (Amount of substance, Electric current, Length, Luminous intensity, Mass, Temperature, Time) cover classical physical quantities. Three additional kinds of quantity appear throughout science and engineering but are treated as dimensionless in SI, even though conflating them with other dimensionless quantities causes real ambiguity:
+
+- **Angles** — in SI, the radian is m/m and the steradian is m²/m², so angular velocity (rad/s) and frequency (1/s) share the same SI dimension vector, as do luminance and radiance.
+- **Counts** — a particle number density (particles/m³) and an inverse volume (1/m³) are dimensionally identical in SI.
+- **Currency** — monetary values have no place in the SI system at all, yet they appear naturally in quantity kinds such as cost per unit of energy.
+
+QUDT introduces an **extended dimension vector** (`qudt:ExtendedDimensionVector`, namespace prefix `edv:`) that adds three new dimension slots — Angle, Count, and Currency — to the seven SI base dimensions. Every quantity kind and unit carries both a standard SI dimension vector and an extended dimension vector:
+
+```turtle
+quantitykind:AngularVelocity
+    qudt:hasDimensionVector         qkdv:A0E0L0I0M0H0T-1D0 ;  # same as Frequency in SI
+    qudt:hasExtendedDimensionVector edv:A0E0L0I0M0H0T-1R1N0C0 ; # distinguishable from Frequency
+```
+
+The extended vector ID follows the pattern:
+
+```
+edv:A{a}E{e}L{l}I{i}M{m}H{h}T{t}R{r}N{n}C{c}
+```
+
+where A, E, L, I, M, H, T carry the same meaning as in the SI vector (see [section 3](#3-introducing-dimension-vectors-for-si-units)), and the three new positions are:
+
+| Letter | Dimension | Base unit |
+|--------|-----------|-----------|
+| R | Angle | radian (`unit:RAD`) |
+| N | Count | number (`unit:NUM`) |
+| C | Currency | (all world currencies are C=1; no preferred base) |
+
+The extended dimension vector enables software to distinguish, for example, angular velocity from frequency, or particle number density from inverse volume — even though their SI dimension vectors are identical.
+
+---
+
+### 4.1 Angle (R)
+
+The SI supplementary unit radian (rad) is defined as the ratio of arc length to radius (m/m), making it formally dimensionless. QUDT gives angles their own dimension, represented by the letter **R** in the extended vector, with the radian (`unit:RAD`) as the base unit.
+
+The most important consequence is that solid angle (steradian = rad²) becomes R=2 rather than dimensionless, and quantities that are ratios involving angles — such as angular velocity or luminance — are no longer ambiguous.
+
+The table below gives representative examples for each non-zero value of the Angle exponent that appears in the QUDT vocabulary.
+
+| R exponent | Quantity kind(s) | Extended dimension vector | Example unit(s) |
+|:----------:|-----------------|--------------------------|----------------|
+| R = 1 | `quantitykind:Angle`, `quantitykind:PlaneAngle` | `edv:A0E0L0I0M0H0T0R1N0C0` | `unit:RAD` (radian), `unit:DEG` (degree) |
+| R = 1, T = −1 | `quantitykind:AngularVelocity`, `quantitykind:AngularFrequency` | `edv:A0E0L0I0M0H0T-1R1N0C0` | `unit:RAD-PER-SEC` |
+| R = 1, T = −2 | `quantitykind:AngularAcceleration` | `edv:A0E0L0I0M0H0T-2R1N0C0` | `unit:RAD-PER-SEC2` |
+| R = 2 | `quantitykind:SolidAngle` | `edv:A0E0L0I0M0H0T0R2N0C0` | `unit:SR` (steradian) |
+| R = 2, L = −2, I = 1 | `quantitykind:LuminousFluxPerArea` (incl. `quantitykind:Illuminance`) | `edv:A0E0L-2I1M0H0T0R2N0C0` | `unit:LUX` |
+| R = −1, L = 1, M = 1, T = −2 | `quantitykind:ForcePerAngle` | `edv:A0E0L1I0M1H0T-2R-1N0C0` | `unit:N-PER-RAD` (newton per radian) |
+| R = −2, L = 2, M = 1, T = −1 | `quantitykind:AngularMomentumPerAngle` | `edv:A0E0L2I0M1H0T-1R-2N0C0` | — |
+
+> **Note on `unit:LUX`:** The lux is formally assigned to `quantitykind:LuminousFluxPerArea`, which is a broader quantity kind that encompasses `quantitykind:Illuminance`. Both share the extended dimension vector `edv:A0E0L-2I1M0H0T0R2N0C0`.
+
+> **Note:** In the standard SI dimension vector (`qkdv:`), both `quantitykind:AngularVelocity` and `quantitykind:Frequency` map to `qkdv:A0E0L0I0M0H0T-1D0`. The extended dimension vector resolves this: angular velocity is `edv:…T-1R1…` while frequency is `edv:…T-1R0…`.
+
+---
+
+### 4.2 Count (N)
+
+A "count" is a tally of discrete entities — atoms, molecules, particles, individuals, events, etc. In SI, counts are dimensionless, which means that a particle number density (particles/m³) shares the same dimension vector as a plain inverse volume (m⁻³). QUDT adds a Count dimension, represented by the letter **N**, with the unit `unit:NUM` (symbol `#`) as its base unit.
+
+Note that Count is distinct from Amount of Substance (the SI mole, position A in the vector). The mole is a defined quantity of elementary entities (6.022 × 10²³), whereas Count is the raw integer tally.
+
+| N exponent | Quantity kind(s) | Extended dimension vector | Example unit(s) |
+|:----------:|-----------------|--------------------------|----------------|
+| N = 1 | `quantitykind:Count`, `quantitykind:AtomicNumber`, `quantitykind:Population` | `edv:A0E0L0I0M0H0T0R0N1C0` | `unit:NUM` (#), `unit:INDIV` (individual), `unit:CASES`, `unit:DEATHS` |
+| N = 1, T = −1 | `quantitykind:CountRate`, `quantitykind:Activity`, `quantitykind:FailureRate`, `quantitykind:MortalityRate` | `edv:A0E0L0I0M0H0T-1R0N1C0` | `unit:DEATHS-PER-KiloINDIV-YR` |
+| N = 1, L = −1 | `quantitykind:LinearNumberDensity`, `quantitykind:DotsPerInch` | `edv:A0E0L-1I0M0H0T0R0N1C0` | `unit:NUM-PER-M` |
+| N = 1, L = −2 | `quantitykind:ParticleFluence` | `edv:A0E0L-2I0M0H0T0R0N1C0` | `unit:NUM-PER-M2`, `unit:NUM-PER-HA` |
+| N = 1, L = −3 | `quantitykind:ParticleNumberDensity`, `quantitykind:ElectronDensity`, `quantitykind:IonDensity` | `edv:A0E0L-3I0M0H0T0R0N1C0` | `unit:NUM-PER-M3` |
+| N = −1, T = 1 | `quantitykind:TimePerCount` | `edv:A0E0L0I0M0H0T1R0N-1C0` | `unit:HR-PER-NUM` (hour per number) |
+
+> **Note:** Units such as `unit:BREATH`, `unit:FRAME`, and `unit:SAMPLE` are also Count units (N=1). The extended dimension vector makes it possible to verify that, for instance, `unit:NUM-PER-M3` (a number density) cannot be converted to or compared with `unit:PER-M3` (a plain inverse volume defined independently of any count), even though their SI vectors are the same.
+
+---
+
+### 4.3 Currency (C)
+
+Currency is not a physical dimension, but it is ubiquitous in engineering economics, energy pricing, and lifecycle cost analysis. QUDT includes it as an extended dimension, represented by the letter **C**, so that cost-related quantities can participate in unit commensurateness checking alongside physical units.
+
+All world currencies are at the same dimensional level (C=1). The unit individuals are of the form `unit:CCY_{code}`, where `{code}` is the ISO 4217 three-letter currency code (e.g., `unit:CCY_USD` for the US dollar, `unit:CCY_EUR` for the euro). Because exchange rates are not stable physical constants, there is no preferred base currency and all `conversionMultiplier` values are set to 1.0; the dimension vector simply asserts that two quantities are both monetary.
+
+| C exponent | Quantity kind(s) | Extended dimension vector | Example unit(s) |
+|:----------:|-----------------|--------------------------|----------------|
+| C = 1 | `quantitykind:Currency` | `edv:A0E0L0I0M0H0T0R0N0C1` | `unit:CCY_USD`, `unit:CCY_EUR`, `unit:CCY_GBP`, `unit:CCY_JPY` |
+| C = 1, T = −1 | `quantitykind:CurrencyPerTime` | `edv:A0E0L0I0M0H0T-1R0N0C1` | — |
+| C = 1, L = −2, M = −1, T = 3 | `quantitykind:CostPerPower` | `edv:A0E0L-2I0M-1H0T3R0N0C1` | `unit:CCY_EUR-PER-KiloW`, `unit:CCY_EUR-PER-W` |
+| C = 1, L = −2, M = −1, T = 2 | `quantitykind:CostPerEnergy` | `edv:A0E0L-2I0M-1H0T2R0N0C1` | `unit:CCY_EUR-PER-KiloW-HR` |
+| C = 1, N = −1 | `quantitykind:CurrencyPerFlight` | `edv:A0E0L0I0M0H0T0R0N-1C1` | — |
+
+> **Note:** `quantitykind:CurrencyPerFlight` (C=1, N=−1) illustrates that the Count and Currency dimensions can interact: "cost per flight" is currency divided by a count of flight events. This quantity kind cannot be compared with, for instance, `quantitykind:CurrencyPerTime` (C=1, T=−1), even though both involve currency.
+
+---
+
+## 5. Conversion Multipliers in QUDT
 
 Each instance of Unit has a property called qudt:conversionMultiplier. The value of the multiplier tells you what number to multiply to convert a given unit into the SI version of that unit. So, for example the conversionMultiplier for an inch (unit:IN) is 0.0245. That is, 1 Inch equals 0.0245 Meters.
 
@@ -230,7 +327,7 @@ Lets say that, for the purposes of discussion, the length is measured in inches 
 
 The query above produces the value of 1.2052, which is now in SI units of meter (M). Of course, we could add another last line (e.g., `BIND ((?rectCircum / ?cm1) AS ?rectCircumIN) .`, which produces `47.44881 in`, or `BIND ((?rectCircum / ?cm2) AS ?rectCircumCentiM) .`, which produces `120.52 cm`) to the query to return the circumference in either inches or centimeters, respectively. Alternatively, we could have just converted one of the two (length or width) to the other before calculating the circumference.
 
-## 5. Unit Conversion Example in QUDT
+## 6. Unit Conversion Example in QUDT
 
 Building on the above discussion of dimension vectors and conversion multipliers leads us to an elegant way to do unit conversions. (Important caveat: The following example works to convert incremental values of units where the only important factor is the relative size of the unit. This example does not handle absolute values for units with offsets (think Celsius and Fahrenheit degrees). QUDT supports that too - the QUDT treatment of absolute and incremental values is discussed [here](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences)).
 
@@ -308,7 +405,7 @@ To convert	Milligray	into	Watt Hour per Kilogram	                               
 ```
 None of these pairwise relationships had to be stored. The query simply returns all the other units that have the same associated dimension vector. You can try queries for both incremental and absolute unit conversion, as well as any of the above examples, using our [SPARQL endpoint](https://www.qudt.org/fuseki/#/dataset/qudt/query?query=PREFIX%20quantitykind%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Fquantitykind%2F%3E%0APREFIX%20dcterms%3A%20%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX%20sou%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Fsou%2F%3E%0APREFIX%20unit%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Funit%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX%20qudt%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fschema%2Fqudt%2F%3E%0APREFIX%20vaem%3A%20%3Chttp%3A%2F%2Fwww.linkedmodel.org%2Fschema%2Fvaem%23%3E%0APREFIX%20rdf%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20DISTINCT%20%3FtoConvert%20%3Flabel%20%3Finto%20%28COALESCE%28%3FlabelEn%2C%20%3FotherUnitLabel%29%20AS%20%3Fotherlabel%29%20%3FmultiplyBy%20%3Fmultiplier%0AWHERE%20%7B%0ABIND%20%28%22To%20convert%22%20AS%20%3FtoConvert%29%20.%0ABIND%20%28%22into%22%20AS%20%3Finto%29%20.%0ABIND%20%28%22multiply%20by%22%20AS%20%3FmultiplyBy%29%20.%0ABIND%20%28unit%3AMilliGRAY%20as%20%3Funit%29%20.%0A%3Funit%20rdfs%3Alabel%20%3Flabel%20.%0AFILTER%20%28lang%28%3Flabel%29%20=%20%22en%22%29%20.%0A%3Funit%20qudt%3AconversionMultiplier%20%3Fcm1%20.%0A%3Funit%20qudt%3AhasQuantityKind%2Fqudt%3AhasDimensionVector%20%3Fqkdv%20.%0A%3FotherUnit%20qudt%3AhasQuantityKind%2Fqudt%3AhasDimensionVector%20%3Fqkdv%20.%0A%3FotherUnit%20a%20qudt%3AUnit%20.%0AFILTER%20%28%3FotherUnit%20%21%3D%20%3Funit%29%20.%0AFILTER%20NOT%20EXISTS%20%7B%3FotherUnit%20qudt%3Adeprecated%20true%7D%0A%3FotherUnit%20qudt%3AconversionMultiplier%20%3Fcm2%20.%0A%3FotherUnit%20rdfs%3Alabel%20%3FotherUnitLabel%20.%0AFILTER%20%28lang%28%3FotherUnitLabel%29%20%3D%20%22en%22%29%20.%0ABIND%20%28%28%3Fcm1%2F%3Fcm2%29%20AS%20%3Fmultiplier%29%20.%0A%7D%0AORDER%20BY%20%3Fotherlabel).
 
-## 6. Using Quantity Kinds with Dimensionless Quantities
+## 7. Using Quantity Kinds with Dimensionless Quantities
 
 A whole category of units are actually dimensionless, and QUDT has a specific modeling pattern to handle these. Think about the unit "relative humidity" which is generally expressed as a percentage. In QUDT, the instance is unit:PERCENT_RH. While the unit is a dimensionless number, it is actually the ratio of two partial pressures, and the dimensions cancel out because of the ratio. It is important to capture this, because it would be nonsensical to compare a relative humidity percentage with a savings account yield percentage, even though they are both just nondimensional percentages.
 
@@ -322,11 +419,11 @@ Here's a diagram that shows the final result:
 
 Most of the dimensionless quantity kind instances are simple ratios of a single kind of quantitykind, but this may not always be the case. Sometimes the final dimensionality hides the fact that some of the dimensions in the definition formula "cancel out", and this can be made explicit using the numerator and denominator properties.
 
-## 7. Special case of Quantity Kind with no Dimension Vector
+## 8. Special case of Quantity Kind with no Dimension Vector
 
 On rare occasions, one encounters a quantity kind that has no dimension vector. (Normally, all quantity kinds are required to have an associated dimension vector). It is important to recognize this as distinct from quantity kinds that have a **dimensionless** dimension vector (i.e. A0E0L0I0M0H0T0D1). These quantity kinds might be useful to refer to in some specialized domain, but they are ambiguous. For example, quantitykind:VisionThresholds refers to the sensitivity of the eye to light. It might be reported as the number of photons incident on a prescribed part of the retina, or it might be in terms of [luminance](https://qudt.org/vocab/quantitykind/Luminance), or even [illuminance](https://qudt.org/vocab/quantitykind/Illuminance). It is arguable that such concepts don't really even belong in QUDT as defined Quantity Kinds and are best treated as contextual Quantity instances instead. As of the writing of this wiki, QUDT only has 7 such quantity kinds.
 
-## 8. A Quantity with multiple units
+## 9. A Quantity with multiple units
 
 Let's say your smart thermostat is even smarter than the one in the first example, and communicates in both Fahrenheit and Kelvin (the SI unit for temperature). Here's how we could store all that information. Keep in mind that the "concept" of the temperature setting is still a single concept, even when its value is represented in multiple units. So in this case, instead of using the built-in data property qudt:hasUnit inside the qudt:Quantity class, we use the object property qudt:quantityValue that points to the class qudt:QuantityValue in the first diagram on this page. There will be two instances of qudt:QuantityValue, one that points to the [unit:DEG_F](http://qudt.org/vocab/unit/DEG_F) unit instance, and one that points to the [unit:K](http://qudt.org/vocab/unit/K) unit instance. Here's the code:
 
@@ -346,6 +443,6 @@ Let's say your smart thermostat is even smarter than the one in the first exampl
     qudt:value "295.37"^^xsd:float ;
     .
 
-## 9. Other Systems of Units
+## 10. Other Systems of Units
 
 
