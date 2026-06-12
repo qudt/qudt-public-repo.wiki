@@ -1,15 +1,16 @@
 ## Contents
-[[1. Integrating QUDT into your application|Advanced-User-Guide#1-integrating-qudt-into-your-application]]
 
-- [[1A. Extending the qudt:QuantityKind vocabulary|Advanced-User-Guide#a-extending-the-qudtquantitykind-vocabulary]]
-
-[[2. Contributing a QUDT Community Extension|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#2-contributing-a-qudt-community-extension]]
-
-[3. Discussion of absolute and difference measurements](https://github.com/qudt/qudt-public-repo/wiki/Support-for-measures-of-absolute-values-and-for-intervals-(differences))
-
-[[4. Computing applicable units for a QuantityKind|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#4-computing-applicable-units-for-a-quantitykind]]
-
-[[5. Using the OWL schema instead of the SHACL schema|https://github.com/qudt/qudt-public-repo/wiki/Advanced-User-Guide#5-using-the-owl-schema-instead-of-the-shacl-schema]]
+- [1. Integrating QUDT into your application](#1-integrating-qudt-into-your-application)
+  - [A. Extending the qudt:QuantityKind vocabulary](#a-extending-the-qudtquantitykind-vocabulary)
+- [2. Contributing a QUDT Community Extension](#2-contributing-a-qudt-community-extension)
+  - [2.1 Using Extensions by Importing](#21-using-extensions-by-importing)
+  - [2.2 Validating an Extension](#22-validating-an-extension)
+  - [2.3 Building a Custom All-in-One File with Maven](#23-building-a-custom-all-in-one-file-with-maven)
+  - [2.4 Where to Find Extension Files](#24-where-to-find-extension-files)
+  - [2.5 Contributing an Extension](#25-contributing-an-extension)
+- [3. Discussion of absolute and difference measurements](#3-discussion-of-absolute-and-difference-measurements)
+- [4. Computing applicable units for a QuantityKind](#4-computing-applicable-units-for-a-quantitykind)
+- [5. Using the OWL schema instead of the SHACL schema](#5-using-the-owl-schema-instead-of-the-shacl-schema)
 
 
 ## 1. Integrating QUDT into your application
@@ -78,7 +79,14 @@ Existing community extensions include:
 
 ### 2.1 Using Extensions by Importing
 
-Each extension is a self-contained Turtle file. You can use an extension by importing it into your own ontology alongside the QUDT all-in-one graph.
+An extension is published as one or more RDF graphs, each with its own IRI. An extension does **not** have to be a single self-contained file — it may comprise several graphs, and QUDT's own repository organizes its extensions this way. An extension can also contain more than vocabulary additions:
+
+- **Vocabulary extensions** add new units and/or quantity kinds. For example, the `propulsion` extension is delivered as two graphs, one for units and one for quantity kinds.
+- **Schema extensions** modify the behavior of existing QUDT terms (as introduced in [§2](#2-contributing-a-qudt-community-extension)). For example, the `qudt-skos-integration` extension declares `qudt:Concept` as a subclass of `skos:Concept`.
+
+You use an extension by importing the graph(s) you need into your own ontology, alongside the QUDT all-in-one graph.
+
+> **The QUDT all-in-one graphs do not contain any extensions.** The combined `qudt-all` files shipped in each Release deliberately exclude community extensions, so that these files do not grow without bound as extensions accumulate. Extensions are always imported separately, as shown below.
 
 **For SHACL users:**
 
@@ -98,6 +106,12 @@ Each extension is a self-contained Turtle file. You can use an extension by impo
   owl:imports <https://qudt.org/qudt-all> ;
   owl:imports <https://qudt.org/extension/propulsion/vocab/unit> ;
   owl:imports <http://qudt.org/extension/propulsion/vocab/quantitykind> .
+```
+
+A schema extension is imported in exactly the same way — it is just another graph. For example, to add the SKOS integration to either of the configurations above, add:
+
+```turtle
+  owl:imports <https://qudt.org/community/extensions/qudt-skos-integration> .
 ```
 
 When importing by URI, your ontology tool will dereference the URI against the QUDT web server, which serves the current release. If you need a pinned version, use the versioned IRI form, e.g. `https://qudt.org/3.2.1/extension/propulsion/vocab/unit`.
