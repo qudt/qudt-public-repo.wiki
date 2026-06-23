@@ -157,7 +157,7 @@ unit:RANDOM-M-SEC
 The new entries are still missing some triples that really ought to be there:
 - dcterms:description
 - qudt:applicableSystem
-- qudt:hasQuantityKind
+- qudt:unitForQuantityKind or qudt:categorizedByQuantityKind (see the [wiki](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context) for a discussion of commensurability)
 - qudt:informativeReference
 - qudt:symbol
 
