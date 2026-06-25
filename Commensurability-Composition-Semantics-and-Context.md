@@ -79,6 +79,15 @@ family can have more than one root. The invariant that replaces "one root per fa
 **dimension homogeneity per component** — no `specializationOf` (or `exactMatch`) edge may
 cross a dimension vector.
 
+### Worked example: the electric-power group
+
+Electric power makes the distinction concrete. `quantitykind:ActivePower`, `quantitykind:ReactivePower`, and `quantitykind:ApparentPower` all share the power dimension `A0E0L2I0M1H0T-3D0` (M L² T⁻³) and are all gathered under `quantitykind:ElectricPower` — but by two *different* relations, because only one of them is commensurate with it:
+
+- `quantitykind:ActivePower` is `qudt:specializationOf quantitykind:ElectricPower` — genuinely commensurate, measured in `unit:W` (watt) and its SI prefixes, fully interconvertible with electric power.
+- `quantitykind:ReactivePower` and `quantitykind:ApparentPower` are `qudt:organizedUnder quantitykind:ElectricPower` — grouped for navigation, but **not** asserted commensurate. They are vector components, not interchangeable magnitudes: apparent power **S** combines active power **P** and reactive power **Q** as |S|² = P² + Q², so a reactive-power reading cannot be converted to an active-power reading without phase information.
+
+Metrology made the same split visible by minting distinct units for the one dimension — `unit:W` (watt, active), `unit:VAR` (var, reactive), and `unit:VA` (volt-ampere, apparent), per IEC 80000-6 — and QUDT's `applicableUnit` sets follow suit: watts for `ActivePower`, vars for `ReactivePower`, volt-amperes for `ApparentPower`, pairwise disjoint. The shared dimension does **not** make them one commensurability family; `qudt:organizedUnder` is precisely the relation that groups them without asserting it.
+
 ### Units are polysemous
 
 The same unit symbol can serve quantity kinds in different families (joule serves both
