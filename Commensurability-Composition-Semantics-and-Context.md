@@ -94,18 +94,18 @@ mirror-image relations on the unit side make this explicit:
 Both are sub-properties of the legacy `qudt:hasQuantityKind` (kept for backward
 compatibility); new data should use the precise relation.
 
-### `applicableUnit` is a different axis entirely
+### applicableUnit is a different axis entirely
 
-`qudt:applicableUnit` lists the **commonly-used, customary units** of a quantity kind — it is
-curated guidance, not a derivation from commensurability or dimension. The canonical example
-is the `ElectricPower` subtree: `ActivePower`, `ApparentPower`, `ReactivePower`, and
-`ElectricPower` itself all share dimension `M L² T⁻³` and form one `specializationOf` family,
-yet their `applicableUnit` sets are pairwise disjoint — `ActivePower` lists watt (and
-prefixes), `ApparentPower` lists volt-ampere, `ReactivePower` lists var. A child quantity kind
-showing *fewer* applicable units than its parent is not a bug; it reflects which units
-practitioners actually use for that specialization. `applicableUnit` is guidance and is
-expected to be **incomplete** (gaps are normal) but should be **correct** (no nonsensical
-entries) — completeness is never a goal or a build requirement.
+`qudt:applicableUnit` lists the commonly-used, customary units of a quantity kind. It is curated guidance — not a derivation from commensurability or dimension, and not a closure over every unit that *could* express the quantity.
+
+The clearest illustration is a genuine commensurability family whose members nonetheless carry different unit lists. `quantitykind:ThermalEnergy` is `qudt:specializationOf quantitykind:Energy`: they share the dimension `A0E0L2I0M1H0T-2D0`, sit in one commensurability family, and are fully interconvertible (1 BTU = 1055.06 J, exactly). Yet their `applicableUnit` sets are deliberately different:
+
+- `quantitykind:Energy` lists the full cross-domain spread — `J` and its SI prefixes, the `BTU` and `CAL` families, `ERG`, `EV`, `W-HR`/`KiloW-HR`, `THERM`, `TOE`, `FT-LB_F`, `PlanckEnergy`.
+- `quantitykind:ThermalEnergy` lists only the heat-domain customary units — the temperature-referenced BTU and calorie variants (`BTU_39DEG_F`, `BTU_59DEG_F`, `CAL_15DEG_C`, `CAL_MEAN`, …), `THERM`, and refrigeration units such as `TON_FG-HR`. It *omits* the electrical (`W-HR`), atomic (`EV`, `E_h`), and mechanical (`ERG`, `FT-LB_F`) units the generic parent carries.
+
+Both kinds are equally commensurate across the whole energy family; what differs is which units practitioners actually reach for. A thermal engineer reports heat in BTU or calories, never in electronvolts or kilowatt-hours — even though every one of those would convert correctly. The unit list is shaped by domain convention, not by what is dimensionally or commensurably possible.
+
+So `applicableUnit` is curated, per-domain guidance, decoupled from commensurability. A child quantity kind whose unit list differs from its parent's — fewer units, or a different domain-appropriate set — is not a bug. `applicableUnit` is expected to be **incomplete** (gaps are normal and never a build requirement) but should be **correct** (no nonsensical entries); completeness is never a goal.
 
 ## 3. Context (commensurability of `qudt:Quantity` instances)
 
