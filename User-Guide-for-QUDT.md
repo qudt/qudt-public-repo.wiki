@@ -38,7 +38,7 @@ Here's the Turtle source code for this:
 
 Here's how it fits into the QUDT model. (Orange is your new instance, blue is defined by QUDT).
 
-![image](https://github.com/qudt/qudt-public-repo/assets/1130189/a6d81c98-4ee7-4ebe-9b7e-dc4dacd94123)
+![Simple use case](https://github.com/qudt/qudt-public-repo/wiki/Simple-use-case.svg)
 
 ## 2. Introducing Quantity Kinds
 

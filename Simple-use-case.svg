@@ -1,0 +1,59 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
+    .instbox { stroke-width: 1.6; fill: #f4b860; stroke: #c9821f; }
+    .valuebox { stroke-width: 1.6; fill: #ffffff; stroke: #c9821f; }
+    .ellipse { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
+    .label { font-size: 17px; font-weight: 700; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
+    .edgelabel { font-size: 15px; font-weight: 600; fill: #1f2a33; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.75; stroke-linejoin: round; paint-order: stroke fill; }
+    .halo { stroke: #ffffff; stroke-opacity: 0.65; stroke-width: 4.4; fill: none; }
+    .edge { stroke: #5b6770; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <!-- ===================== EDGES ===================== -->
+
+  <!-- rdf:type: MyThermostatSetting -> Quantity -->
+  <path class="halo" d="M 160,400 L 160,93"/>
+  <path class="edge" d="M 160,400 L 160,93"/>
+  <text class="edgelabel" x="170" y="250">rdf:type</text>
+
+  <!-- qudt:hasUnit: MyThermostatSetting -> unit:DEG_F -->
+  <path class="halo" d="M 310,425 L 550,425"/>
+  <path class="edge" d="M 310,425 L 550,425"/>
+  <text class="edgelabel" x="360" y="412">qudt:hasUnit</text>
+
+  <!-- qudt:unitForQuantityKind: unit:DEG_F -> quantitykind:Temperature -->
+  <path class="halo" d="M 665,400 L 665,250"/>
+  <path class="edge" d="M 665,400 L 665,250"/>
+  <text class="edgelabel" x="675" y="330">qudt:unitForQuantityKind</text>
+
+  <!-- rdf:type: quantitykind:Temperature -> QuantityKind -->
+  <path class="halo" d="M 665,200 L 665,93"/>
+  <path class="edge" d="M 665,200 L 665,93"/>
+  <text class="edgelabel" x="675" y="150">rdf:type</text>
+
+  <!-- ===================== NODES ===================== -->
+
+  <ellipse class="ellipse" cx="160" cy="55" rx="115" ry="38"/>
+  <text class="label" x="160" y="56">qudt:Quantity</text>
+
+  <ellipse class="ellipse" cx="665" cy="55" rx="125" ry="38"/>
+  <text class="label" x="665" y="56">qudt:QuantityKind</text>
+
+  <rect class="box" x="550" y="200" width="230" height="50" rx="6" ry="6"/>
+  <text class="label" x="665" y="226">quantitykind:Temperature</text>
+
+  <rect class="box" x="550" y="400" width="230" height="50" rx="6" ry="6"/>
+  <text class="label" x="665" y="426">unit:DEG_F</text>
+
+  <rect class="instbox" x="10" y="400" width="300" height="50" rx="6" ry="6"/>
+  <text class="label" x="160" y="426" style="font-size:14px;">wiki-examples:MyThermostatSetting</text>
+  <rect class="valuebox" x="10" y="450" width="300" height="40" rx="0" ry="0"/>
+  <text class="label" x="160" y="471" style="font-size:15px;">qudt:value 72.0</text>
+</svg>
