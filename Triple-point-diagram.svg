@@ -1,0 +1,96 @@
+<svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9e6f"/>
+    </marker>
+  </defs>
+
+  <style>
+    .blue { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
+    .orange { stroke-width: 1.6; fill: #f4b860; stroke: #c9821f; }
+    .valuebox { stroke-width: 1.4; fill: #ffffff; stroke: #c9821f; }
+    .nlabel { font-size: 13.5px; font-weight: 700; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
+    .edge { stroke: #5b6770; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+    .specedge { stroke: #2f9e6f; stroke-width: 2.1; fill: none; marker-end: url(#arrowGreen); }
+    .elabel { font-size: 12.5px; font-weight: 600; fill: #1f2a33; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }
+    .speclabel { font-size: 12.5px; font-weight: 700; fill: #2f9e6f; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }
+  </style>
+
+  <!-- ===================== EDGES ===================== -->
+
+  <!-- MeasuredTriplePoint subClassOf Quantity -->
+  <path class="edge" d="M 150,150 L 230,72"/>
+  <text class="elabel" x="232" y="120">rdfs:subClassOf</text>
+
+  <!-- UserQuantityKind subClassOf QuantityKind -->
+  <path class="edge" d="M 620,150 L 700,72"/>
+  <text class="elabel" x="700" y="120">rdfs:subClassOf</text>
+
+  <!-- TriplePoint_Propane type MeasuredTriplePoint -->
+  <path class="edge" d="M 120,420 L 120,200"/>
+  <text class="elabel" x="120" y="312">rdf:type</text>
+
+  <!-- TriplePoint_Propane hasQuantityKind TriplePointTemperature -->
+  <path class="edge" d="M 230,440 L 300,392"/>
+  <text class="elabel" x="232" y="430">qudt:hasQuantityKind</text>
+
+  <!-- TriplePoint_Propane unit DEG_C -->
+  <path class="edge" d="M 240,452 L 700,452"/>
+  <text class="elabel" x="470" y="440">qudt:unit</text>
+
+  <!-- TriplePointTemperature type UserQuantityKind -->
+  <path class="edge" d="M 470,372 L 560,200"/>
+  <text class="elabel" x="545" y="300">rdf:type</text>
+
+  <!-- TriplePointTemperature hasQuantityKind Temperature -->
+  <path class="edge" d="M 470,360 L 700,330"/>
+  <text class="elabel" x="585" y="334">qudt:hasQuantityKind</text>
+
+  <!-- TriplePointTemperature specializationOf Temperature -->
+  <path class="specedge" d="M 470,388 L 700,360"/>
+  <text class="speclabel" x="585" y="392">qudt:specializationOf</text>
+
+  <!-- DEG_C hasQuantityKind Temperature -->
+  <path class="edge" d="M 800,432 L 800,358"/>
+  <text class="elabel" x="800" y="398">qudt:hasQuantityKind</text>
+
+  <!-- ===================== NODES ===================== -->
+
+  <!-- top blue ovals -->
+  <ellipse class="blue" cx="270" cy="48" rx="105" ry="32"/>
+  <text class="nlabel" x="270" y="49">qudt:Quantity</text>
+
+  <ellipse class="blue" cx="740" cy="48" rx="120" ry="32"/>
+  <text class="nlabel" x="740" y="49">qudt:QuantityKind</text>
+
+  <!-- MeasuredTriplePoint (orange oval) -->
+  <ellipse class="orange" cx="120" cy="175" rx="110" ry="32"/>
+  <text class="nlabel" x="120" y="169" style="font-size:12.5px;">mySchema:</text>
+  <text class="nlabel" x="120" y="184" style="font-size:12.5px;">MeasuredTriplePoint</text>
+
+  <!-- UserQuantityKind (blue oval) -->
+  <ellipse class="blue" cx="595" cy="175" rx="120" ry="32"/>
+  <text class="nlabel" x="595" y="176">qudt:UserQuantityKind</text>
+
+  <!-- TriplePointTemperature (orange rect) -->
+  <rect class="orange" x="300" y="360" width="170" height="52" rx="6" ry="6"/>
+  <text class="nlabel" x="385" y="380" style="font-size:12.5px;">myQuantityKinds:</text>
+  <text class="nlabel" x="385" y="396" style="font-size:12.5px;">TriplePointTemperature</text>
+
+  <!-- Temperature (blue rect) -->
+  <rect class="blue" x="700" y="318" width="210" height="44" rx="6" ry="6"/>
+  <text class="nlabel" x="805" y="340">quantitykind:Temperature</text>
+
+  <!-- DEG_C (blue rect) -->
+  <rect class="blue" x="700" y="432" width="210" height="44" rx="6" ry="6"/>
+  <text class="nlabel" x="805" y="454">unit:DEG_C</text>
+
+  <!-- TriplePoint_Propane (orange rect) + value box -->
+  <rect class="orange" x="20" y="430" width="220" height="44" rx="6" ry="6"/>
+  <text class="nlabel" x="130" y="452" style="font-size:12.5px;">myMeasurements:TriplePoint_Propane</text>
+  <rect class="valuebox" x="20" y="474" width="220" height="34"/>
+  <text class="nlabel" x="130" y="492" style="font-size:12px;">qudt:value "-187.68"</text>
+</svg>
