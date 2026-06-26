@@ -1,0 +1,71 @@
+<svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9e6f"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
+    .label { font-size: 16px; font-weight: 700; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
+    .sub { font-size: 13px; font-weight: 600; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
+    .edgelabel { font-size: 14px; font-weight: 600; fill: #1f2a33; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.75; stroke-linejoin: round; paint-order: stroke fill; }
+    .halo { stroke: #ffffff; stroke-opacity: 0.65; stroke-width: 4.2; fill: none; }
+    .edge { stroke: #5b6770; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+    .specedge { stroke: #2f9e6f; stroke-width: 2.0; fill: none; marker-end: url(#arrowGreen); }
+    .fambox { fill: none; stroke: #2f9e6f; stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .famlabel { font-size: 14px; font-weight: 700; fill: #2f9e6f; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.75; stroke-linejoin: round; paint-order: stroke fill; }
+    .nocommedge { stroke: #d0432f; stroke-width: 2.0; stroke-dasharray: 6 5; fill: none; }
+    .nocommlabel { font-size: 14px; font-weight: 700; fill: #d0432f; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }
+    .xmark { font-size: 22px; font-weight: 800; fill: #d0432f; text-anchor: middle; dominant-baseline: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.8; stroke-linejoin: round; paint-order: stroke fill; }
+  </style>
+
+  <!-- ===================== FAMILY ENCLOSURE ===================== -->
+  <rect class="fambox" x="45" y="150" width="295" height="265" rx="14" ry="14"/>
+  <text class="famlabel" x="192" y="172">one commensurability family</text>
+
+  <!-- ===================== EDGES ===================== -->
+
+  <!-- hasDimensionVector: all three -> shared qkdv -->
+  <path class="halo" d="M 280,68 L 695,214"/>
+  <path class="edge" d="M 280,68 L 695,214"/>
+  <path class="halo" d="M 280,220 L 695,233"/>
+  <path class="edge" d="M 280,220 L 695,233"/>
+  <path class="halo" d="M 280,352 L 695,252"/>
+  <path class="edge" d="M 280,352 L 695,252"/>
+  <text class="edgelabel" x="500" y="186" text-anchor="middle">qudt:hasDimensionVector</text>
+  <text class="edgelabel" x="500" y="203" text-anchor="middle" style="font-size:12px;">(all three point to the same vector)</text>
+
+  <!-- specializationOf: ThermalEnergy -> Energy (commensurable) -->
+  <path class="specedge" d="M 180,330 L 180,248"/>
+  <text class="edgelabel" x="192" y="292" style="fill:#2f9e6f;">qudt:specializationOf</text>
+
+  <!-- not commensurable: Torque vs the Energy family -->
+  <path class="nocommedge" d="M 178,90 L 192,150"/>
+  <path class="halo" d="M 177,113 L 193,127"/>
+  <path class="halo" d="M 193,113 L 177,127"/>
+  <path d="M 177,113 L 193,127" stroke="#d0432f" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M 193,113 L 177,127" stroke="#d0432f" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <text class="nocommlabel" x="268" y="110">not commensurable</text>
+  <text class="nocommlabel" x="268" y="128" style="font-size:12px;">no specializationOf / exactMatch link</text>
+
+  <!-- ===================== NODES ===================== -->
+
+  <rect class="box" x="70" y="40" width="210" height="50" rx="6" ry="6"/>
+  <text class="label" x="175" y="59">quantitykind:Torque</text>
+  <text class="sub" x="175" y="78">unit: N·m</text>
+
+  <rect class="box" x="80" y="195" width="200" height="50" rx="6" ry="6"/>
+  <text class="label" x="180" y="214">quantitykind:Energy</text>
+  <text class="sub" x="180" y="233">unit: J ( = N·m )</text>
+
+  <rect class="box" x="80" y="330" width="200" height="50" rx="6" ry="6"/>
+  <text class="label" x="180" y="352" style="font-size:14px;">quantitykind:ThermalEnergy</text>
+
+  <rect class="box" x="700" y="190" width="270" height="90" rx="6" ry="6"/>
+  <text class="label" x="835" y="226" style="font-size:15px;">qkdv:A0E0L2I0M1H0T-2D0</text>
+  <text class="sub" x="835" y="250">dimension M·L²·T⁻²</text>
+</svg>
