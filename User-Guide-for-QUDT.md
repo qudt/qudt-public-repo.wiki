@@ -142,18 +142,18 @@ where the only non-zero exponents are for L (length), M (mass), and T (time), i.
 
     qkdv:A0E0L0I0M0H0T0D1
 
-Using the base dimensions is how you can determine whether one unit can be converted into another. They must be commensurate, which means they must be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector_SI for the SI dimension vector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). 
+To determine whether one unit can be converted into another, they must at least be associated with the same "dimension vector". The dimension vector (known in QUDT as the QuantityKindDimensionVector) is simply a description of a given unit in terms of the appropriate powers of the underlying base dimensions. For example, speed is (Length / Time); acceleration is (Length / Time**2). 
 
 The QUDT vocabulary contains over two thousand units compliant with ISO 80000 and several other standards including IEC 61360. For example, we could execute the following SPARQL query to produce all of the units in the vocabulary associated with the base units of M * L / T^2. We get to this through the DimensionVector: (Try it [here](https://www.qudt.org/fuseki/#/dataset/qudt/query?query=PREFIX%20quantitykind%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Fquantitykind%2F%3E%0APREFIX%20dcterms%3A%20%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX%20sou%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Fsou%2F%3E%0APREFIX%20unit%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fvocab%2Funit%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX%20qudt%3A%20%3Chttp%3A%2F%2Fqudt.org%2Fschema%2Fqudt%2F%3E%0APREFIX%20vaem%3A%20%3Chttp%3A%2F%2Fwww.linkedmodel.org%2Fschema%2Fvaem%23%3E%0APREFIX%20rdf%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT%20DISTINCT%20%3Fun%20%28COALESCE%28%3FlabelEn%2C%20%3Funl%29%20AS%20%3Flabel%29%0AWHERE%20%7B%0A%20%20%20%20BIND%20%28%22A0E0L1I0M1H0T-2D0%22%20AS%20%3Farg1%29%20.%0A%20%20%20%20%3Fdv%20rdf%3Atype%20qudt%3AQuantityKindDimensionVector_SI%20.%0A%20%20%20%20BIND%28REPLACE%28STR%28%3Fdv%29%2C%20%22.%2A%5B%23%2F%5D%22%2C%20%22%22%29%20AS%20%3Fdvn%29%20.%0A%20%20%20%20FILTER%20CONTAINS%28UCASE%28STR%28%3Fdvn%29%29%2C%20UCASE%28STR%28%3Farg1%29%29%29%0A%20%20%20%20%3Fqk%20qudt%3AhasDimensionVector%20%3Fdv%20.%0A%20%20%20%20%3Fun%20qudt%3AhasQuantityKind%20%3Fqk%20.%0A%20%20%20%20%3Fun%20a%20qudt%3AUnit%20.%0A%20%20%20%20%3Fun%20rdfs%3Alabel%20%3Funl%20.%0A%20%20%20%20%20%20OPTIONAL%20%7B%0A%20%20%20%20%3Fun%20rdfs%3Alabel%20%3FlabelEn%20.%0A%20%20%20%20FILTER%20%28lang%28%3FlabelEn%29%20=%20%22en%22%29%0A%7D%20%0A%7D%0AORDER%20BY%20%3Fun))
 ```
 SELECT DISTINCT ?un (COALESCE(?labelEn, ?unl) AS ?label)
 WHERE {
     BIND ("A0E0L1I0M1H0T-2D0" AS ?arg1) .
-    ?dv rdf:type qudt:QuantityKindDimensionVector_SI .
+    ?dv rdf:type qudt:QuantityKindDimensionVector .
     BIND(REPLACE(STR(?dv), ".*[#/]", "") AS ?dvn) .
     FILTER CONTAINS(UCASE(STR(?dvn)), UCASE(STR(?arg1)))
     ?qk qudt:hasDimensionVector ?dv .
-    ?un qudt:hasQuantityKind ?qk .
+    ?un qudt:unitForQuantityKind ?qk .
     ?un a qudt:Unit .
     ?un rdfs:label ?unl .
       OPTIONAL {
@@ -314,7 +314,7 @@ A whole category of units are actually dimensionless, and QUDT has a specific mo
 
 To capture the full semantics, unit:PERCENT_RH points to quantitykind:PressureRatio using the qudt:hasQuantityKind relation. The quantitykind:PressureRatio has a dimensionality that is the result of a combination of other quantity kinds. In this specific case, it is the ratio of two pressures. quantitykind:PressureRatio points to the dimension vector of qkdv:A0E0L0I0M0H0T0D1 (the dimensionless dimension vector), but it also has two other properties, qudt:qkdvDenominator and qudt:qkdvNumerator. In this example, they are both populated with qkdv:A0E0L-1I0M1H0T-2D0, the dimension vector for a pressure. Using this pattern, the model captures the fact that unit:PERCENT_RH is dimensionless, but also that it derives from the ratio of two pressures. 
 
-Finally, quantitykind:PressureRatio also uses the skos:broader relation to position it in a hierarchy that, in this case, broadens to quantitykind:DimensionlessRatio, and then to quantitykind:Dimensionless.
+Finally, quantitykind:PressureRatio also uses the qudt:organizedUnder relation to position it in a hierarchy that, in this case, broadens to quantitykind:DimensionlessRatio, and then to quantitykind:Dimensionless. (See the chapter on [Commensurability](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context) for a thorough discussion).
 
 Here's a diagram that shows the final result:
 
