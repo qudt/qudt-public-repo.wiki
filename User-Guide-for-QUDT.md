@@ -314,7 +314,7 @@ A whole category of units are actually dimensionless, and QUDT has a specific mo
 
 To capture the full semantics, unit:PERCENT_RH points to quantitykind:PressureRatio using the qudt:hasQuantityKind relation. The quantitykind:PressureRatio has a dimensionality that is the result of a combination of other quantity kinds. In this specific case, it is the ratio of two pressures. quantitykind:PressureRatio points to the dimension vector of qkdv:A0E0L0I0M0H0T0D1 (the dimensionless dimension vector), but it also has two other properties, qudt:qkdvDenominator and qudt:qkdvNumerator. In this example, they are both populated with qkdv:A0E0L-1I0M1H0T-2D0, the dimension vector for a pressure. Using this pattern, the model captures the fact that unit:PERCENT_RH is dimensionless, but also that it derives from the ratio of two pressures. 
 
-Finally, quantitykind:PressureRatio also uses the qudt:organizedUnder relation to position it in a hierarchy that, in this case, broadens to quantitykind:DimensionlessRatio, and then to quantitykind:Dimensionless. (See the chapter on [Commensurability](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context) for a thorough discussion).
+Finally, quantitykind:PressureRatio also uses the qudt:organizedUnder relation to position it in a hierarchy that, in this case, broadens to quantitykind:DimensionlessRatio without implying commensurability. (See the chapter on [Commensurability](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context) for a thorough discussion).
 
 Here's a diagram that shows the final result:
 
