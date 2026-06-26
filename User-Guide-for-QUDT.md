@@ -22,8 +22,7 @@ This guide attempts to explain how the QUDT model should be used.
 
 Please refer to the following architecture diagram for the key QUDT classes (the QUDT architecture overview can be read <A HREF="http://www.qudt.org/pages/QUDToverviewPage.html">here</A>.
 
-![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.svg#gh-light-mode-only)
-![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern_dark.svg#gh-dark-mode-only)
+![QUDT core classes](https://github.com/qudt/qudt-public-repo/wiki/Quantity_Triad_Pattern.svg)
 
 ## 1. Simple use case
 
