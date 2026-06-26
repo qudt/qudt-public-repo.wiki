@@ -1,0 +1,117 @@
+<svg viewBox="0 0 1045 660" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9e6f"/>
+    </marker>
+  </defs>
+
+  <style>
+    .unit { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
+    .qk { stroke-width: 1.6; fill: #efa99c; stroke: #b05541; }
+    .nlabel { font-size: 14px; font-weight: 700; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
+    .header { font-size: 15px; font-weight: 700; fill: #1f2a33; text-anchor: middle; }
+    .edge { stroke: #5b6770; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+    .specedge { stroke: #2f9e6f; stroke-width: 2.1; fill: none; marker-end: url(#arrowGreen); }
+    .elabel { font-size: 12.5px; font-weight: 600; fill: #1f2a33; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }
+    .speclabel { font-size: 12.5px; font-weight: 700; fill: #2f9e6f; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }
+    .applic { font-size: 12.5px; font-weight: 700; fill: #9e2b1e; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.8; stroke-linejoin: round; paint-order: stroke fill; }
+    .note { font-size: 12.5px; font-weight: 600; fill: #1f2a33; text-anchor: start; }
+    .applicnote { font-size: 12.5px; font-weight: 700; fill: #9e2b1e; text-anchor: start; }
+    .algbox { fill: #ffffff; fill-opacity: 0.92; stroke: #8a9099; stroke-width: 1.4; }
+    .algtitle { font-size: 13.5px; font-weight: 700; fill: #1f2a33; }
+    .algtext { font-size: 12.5px; font-weight: 500; fill: #1f2a33; }
+  </style>
+
+  <!-- headers -->
+  <text class="header" x="115" y="26">units</text>
+  <text class="header" x="470" y="26">quantity kinds</text>
+
+  <!-- ===================== EDGES ===================== -->
+
+  <!-- unit -> quantity kind (qudt:unitForQuantityKind), no per-edge label; see note -->
+  <path class="edge" d="M 197,91 L 400,93"/>
+  <path class="edge" d="M 193,180 L 428,116"/>
+  <path class="edge" d="M 197,295 L 400,247"/>
+  <path class="edge" d="M 197,421 L 318,427"/>
+  <path class="edge" d="M 197,538 L 422,556"/>
+
+  <!-- hierarchy: organizedUnder (gray) -->
+  <path class="edge" d="M 470,220 L 470,128"/>
+  <text class="elabel" x="540" y="178">qudt:organizedUnder</text>
+
+  <path class="edge" d="M 416,404 L 452,278"/>
+  <text class="elabel" x="372" y="350">qudt:organizedUnder</text>
+
+  <path class="edge" d="M 500,530 L 489,282"/>
+  <text class="elabel" x="567" y="503">qudt:organizedUnder</text>
+
+  <!-- hierarchy: specializationOf (green) for ActivePower -->
+  <path class="specedge" d="M 600,394 L 528,274"/>
+  <text class="speclabel" x="605" y="333">qudt:specializationOf</text>
+
+  <!-- ===================== NODES ===================== -->
+
+  <!-- units (blue) -->
+  <ellipse class="unit" cx="115" cy="90" rx="84" ry="27"/>
+  <text class="nlabel" x="115" y="91" style="font-size:13px;">BTU_IT/Hour</text>
+
+  <ellipse class="unit" cx="115" cy="190" rx="84" ry="27"/>
+  <text class="nlabel" x="115" y="191">Watt</text>
+
+  <ellipse class="unit" cx="115" cy="300" rx="84" ry="27"/>
+  <text class="nlabel" x="115" y="301">Watt</text>
+
+  <ellipse class="unit" cx="115" cy="420" rx="84" ry="27"/>
+  <text class="nlabel" x="115" y="421">Volt-Amp</text>
+
+  <ellipse class="unit" cx="115" cy="540" rx="90" ry="30"/>
+  <text class="nlabel" x="115" y="534" style="font-size:12.5px;">Volt-Amp Reactive</text>
+  <text class="nlabel" x="115" y="550" style="font-size:12.5px;">(VAR)</text>
+
+  <!-- quantity kinds (salmon) -->
+  <ellipse class="qk" cx="470" cy="95" rx="72" ry="29"/>
+  <text class="nlabel" x="470" y="96">Power</text>
+  <text class="applic" x="470" y="142">BTU_IT/Hour, Watt</text>
+
+  <ellipse class="qk" cx="470" cy="250" rx="78" ry="30"/>
+  <text class="nlabel" x="470" y="246" style="font-size:13.5px;">Electric</text>
+  <text class="nlabel" x="470" y="262" style="font-size:13.5px;">Power</text>
+  <text class="applic" x="470" y="300">Watt</text>
+
+  <ellipse class="qk" cx="395" cy="430" rx="78" ry="30"/>
+  <text class="nlabel" x="395" y="426" style="font-size:13.5px;">Apparent</text>
+  <text class="nlabel" x="395" y="442" style="font-size:13.5px;">Power</text>
+  <text class="applic" x="395" y="480">Volt-Ampere</text>
+
+  <ellipse class="qk" cx="620" cy="420" rx="72" ry="29"/>
+  <text class="nlabel" x="620" y="416" style="font-size:13.5px;">Active</text>
+  <text class="nlabel" x="620" y="432" style="font-size:13.5px;">Power</text>
+  <text class="applic" x="620" y="468">Watt</text>
+
+  <ellipse class="qk" cx="500" cy="560" rx="78" ry="30"/>
+  <text class="nlabel" x="500" y="556" style="font-size:13.5px;">Reactive</text>
+  <text class="nlabel" x="500" y="572" style="font-size:13.5px;">Power</text>
+  <text class="applic" x="500" y="602">Volt-Ampere Reactive</text>
+
+  <!-- ===================== ALGORITHM BOX ===================== -->
+  <rect class="algbox" x="705" y="35" width="330" height="225" rx="8" ry="8"/>
+  <text class="algtitle" x="722" y="62">Inferring the applicable units</text>
+  <text class="algtitle" x="722" y="80">of a QuantityKind</text>
+
+  <text class="algtext" x="722" y="108">1. Find the Units linked to the QuantityKind</text>
+  <text class="algtext" x="722" y="125">    via qudt:unitForQuantityKind.</text>
+
+  <text class="algtext" x="722" y="152">2. If there are any, those (and only those)</text>
+  <text class="algtext" x="722" y="169">    are its applicable units.</text>
+
+  <text class="algtext" x="722" y="196">3. If there are none, use the applicable units</text>
+  <text class="algtext" x="722" y="213">    of the nearest qudt:specializationOf</text>
+  <text class="algtext" x="722" y="230">    parent QuantityKind.</text>
+
+  <!-- ===================== NOTES ===================== -->
+  <text class="note" x="20" y="630">Units link to quantity kinds via qudt:unitForQuantityKind.</text>
+  <text class="applicnote" x="20" y="648">Maroon text = the computed qudt:applicableUnit values.</text>
+</svg>

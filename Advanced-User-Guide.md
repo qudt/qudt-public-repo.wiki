@@ -201,11 +201,13 @@ Please follow [link](https://github.com/qudt/qudt-public-repo/wiki/Support-for-m
 
 ## 4. Computing applicable units for a QuantityKind
 
-The core QUDT schema pattern shown in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#contents) shows the relation from a Unit instance to a QuantityKind instance using the qudt:hasQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every applicable Unit to point to every relevant QuantityKind. Instead, the QUDT ontology includes an algorithm (implemented in both OWL and SHACL) that calculates the applicable units for a quantity kind according to the algorithm below.
+The core QUDT schema pattern shown in the [Introductory User Guide](https://github.com/qudt/qudt-public-repo/wiki/User-Guide-for-QUDT#contents) shows the relation from a Unit instance to a QuantityKind instance using the qudt:unitForQuantityKind property. But how do you find out all the units that are commonly used to measure a given QuantityKind? It would be unmanageable for every applicable Unit to point to every relevant QuantityKind. Instead, the QUDT ontology includes an algorithm (implemented in both OWL and SHACL) that calculates the applicable units for a quantity kind according to the algorithm below.
 
-![image](https://github.com/user-attachments/assets/343a91e1-dc31-4eef-8117-4ffa42e319a6)
+![Computing applicable units for a quantity kind](https://github.com/qudt/qudt-public-repo/wiki/ApplicableUnitsAlgorithm.svg)
 
-In the abbreviated view shown in the figure, the applicable units for Power are BTU/Hour and Watt, because both of those units point to the quantity kind Power via the qudt:hasQuantityKind relation. Moving down the skos hierarchy, the applicable units for Electrical Power are only Watt but not BTU/Hour. One step further down, Apparent Power has only Volt-Amp as the applicable unit, and not BTU/Hour or Watt, because of step 2 of the algorithm described in the figure. Similarly, applicable units for Reactive Power are only Volt-Amp Reactive, while applicable units for Active Power are only Watt because of step 3 in the algorithm. 
+In the abbreviated view shown in the figure, the applicable units for Power are BTU/Hour and Watt, because both of those units link to the quantity kind Power via qudt:unitForQuantityKind. Electric Power has only Watt linked directly, so by step 2 its applicable unit is Watt and not BTU/Hour. Apparent Power and Reactive Power likewise each have a single directly-linked unit — Volt-Amp and Volt-Amp Reactive respectively — and those (and only those) are their applicable units. Active Power has no directly-linked unit of its own, so by step 3 it inherits the applicable units of its nearest qudt:specializationOf parent, Electric Power, giving it Watt.
+
+Crucially, the step-3 roll-up follows only qudt:specializationOf, the commensurable-specialisation relation — not qudt:organizedUnder. Apparent Power and Reactive Power are organized under Electric Power purely for navigation and are not commensurable with it, so they do not inherit its Watt unit; only Active Power, a genuine specialisation, does.
 
 Please note that the figure is a simplified example. Indeed, if you, the reader, feel that an applicable unit is missing, please contact us by registering a [GitHub Issue](https://github.com/qudt/qudt-public-repo/issues).
 
@@ -219,8 +221,6 @@ WHERE {
 quantitykind:ElectricPower qudt:applicableUnit ?unit.
 }
 ```
-
-On our [EDG server](http://www.qudt.org/edg/tbl), the applicableUnit values are displayed when viewing any QuantityKind.
 
 ## 5. Using the OWL schema instead of the SHACL schema
 
