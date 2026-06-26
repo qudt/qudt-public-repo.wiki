@@ -12,7 +12,7 @@
     .unit { stroke-width: 1.6; fill: #cfe0f5; stroke: #3a6ea5; }
     .qk { stroke-width: 1.6; fill: #efa99c; stroke: #b05541; }
     .nlabel { font-size: 14px; font-weight: 700; fill: #1f2a33; text-anchor: middle; dominant-baseline: middle; }
-    .header { font-size: 15px; font-weight: 700; fill: #1f2a33; text-anchor: middle; }
+    .header { font-size: 15px; font-weight: 700; fill: #1f2a33; text-anchor: middle; stroke: #ffffff; stroke-width: 3.4px; stroke-opacity: 0.8; stroke-linejoin: round; paint-order: stroke fill; }
     .edge { stroke: #5b6770; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
     .specedge { stroke: #2f9e6f; stroke-width: 2.1; fill: none; marker-end: url(#arrowGreen); }
     .elabel { font-size: 12.5px; font-weight: 600; fill: #1f2a33; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; stroke-opacity: 0.78; stroke-linejoin: round; paint-order: stroke fill; }

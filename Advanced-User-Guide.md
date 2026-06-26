@@ -56,7 +56,7 @@ myMeasurements:TriplePoint_Propane
   rdf:type mySchema:MeasuredTriplePoint ;
   qudt:hasQuantityKind myQuantityKinds:TriplePointTemperature ;
   rdfs:label "Propane triple point" ;
-  qudt:unit unit:DEG_C ;
+  qudt:hasUnit unit:DEG_C ;
   qudt:value "-187.68" ;
 .
 ```
