@@ -36,7 +36,7 @@
 
   <!-- TriplePoint_Propane hasQuantityKind TriplePointTemperature -->
   <path class="edge" d="M 230,440 L 300,372"/>
-  <text class="elabel" x="232" y="430">qudt:hasQuantityKind</text>
+  <text class="elabel" x="318" y="414">qudt:hasQuantityKind</text>
 
   <!-- TriplePoint_Propane unit DEG_C -->
   <path class="edge" d="M 240,452 L 700,452"/>
