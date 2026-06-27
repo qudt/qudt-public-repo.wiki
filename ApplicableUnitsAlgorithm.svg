@@ -38,20 +38,20 @@
 
   <!-- hierarchy: organizedUnder (gray) -->
   <path class="edge" d="M 470,205 L 470,121"/>
-  <text class="elabel" x="560" y="165">qudt:organizedUnder</text>
+  <text class="elabel" x="470" y="166">qudt:organizedUnder</text>
 
   <path class="edge" d="M 335,378 L 430,262"/>
-  <text class="elabel" x="296" y="322">qudt:organizedUnder</text>
+  <text class="elabel" x="362" y="348">qudt:organizedUnder</text>
 
   <path class="edge" d="M 640,378 L 512,262"/>
-  <text class="elabel" x="666" y="320">qudt:organizedUnder</text>
+  <text class="elabel" x="604" y="348">qudt:organizedUnder</text>
 
   <!-- hierarchy: specializationOf (green) -->
   <path class="specedge" d="M 470,376 L 470,266"/>
-  <text class="speclabel" x="558" y="332">qudt:specializationOf</text>
+  <text class="speclabel" x="470" y="320">qudt:specializationOf</text>
 
   <path class="specedge" d="M 685,530 L 685,437"/>
-  <text class="speclabel" x="775" y="488">qudt:specializationOf</text>
+  <text class="speclabel" x="685" y="486">qudt:specializationOf</text>
 
   <!-- nodes: units -->
   <ellipse class="unit" cx="115" cy="86" rx="84" ry="27"/>
@@ -78,7 +78,7 @@
   <ellipse class="qk" cx="470" cy="235" rx="78" ry="30"/>
   <text class="nlabel" x="470" y="231" style="font-size:13.5px;">Electric</text>
   <text class="nlabel" x="470" y="247" style="font-size:13.5px;">Power</text>
-  <text class="applic" x="440" y="289">Watt</text>
+  <text class="applic" x="575" y="235">Watt</text>
 
   <ellipse class="qk" cx="300" cy="405" rx="76" ry="30"/>
   <text class="nlabel" x="300" y="401" style="font-size:13.5px;">Apparent</text>
