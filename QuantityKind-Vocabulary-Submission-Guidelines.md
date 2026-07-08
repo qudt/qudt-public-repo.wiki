@@ -140,7 +140,7 @@ In other words,
 - rdfs:label . The appropriate label for this quantitykind, following the same conventions as for Units, described [here](https://github.com/qudt/qudt-public-repo/wiki/Unit-Vocabulary-Submission-Guidelines#conventions-for-rdfslabel).
 - rdfs:isDefinedBy . The graph this quantitykind is defined in (which by convention is uniquely associated with the containing file). Note the variable "$$QUDT_VERSION$$" in the graph URI that gets converted to a version number during the build process.
 
-- skos:broader . Required if this is a specialization of another quantity kind (i.e. it has the same dimensionality, but is more specific).
+- qudt:specializationOf or qudt:organizedUnder . Required if this is grouped under another quantity kind. See [this page](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context) for more information.
 
 There are additional recommended properties, shown in this excerpt. Please note that we are in the process of migrating all the values of qudt:symbol to Unicode, so please do that for any new submissions.
 ```
