@@ -64,8 +64,7 @@ Governance is about establishing information artifacts, organizational structure
 How QUDT content is assessed for completeness, consistency and correctness
 * (SPARQL) Queries for QA V&V
 * Validation checks using (SHACL) rules
-* Continuous Integration (CI) workflow is in planning
-# Governance Measures
+* Continuous Integration (CI) workflows run on GitHub Actions, validating pull requests and gating releases# Governance Measures
 Metrics (in planning) for:
 * consistency
 * completeness
