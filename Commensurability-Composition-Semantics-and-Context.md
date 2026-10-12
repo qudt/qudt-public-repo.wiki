@@ -140,16 +140,22 @@ particular pair of measured values actually exercises that relationship.
 
 "Equivalents" are a family of quantity kinds that express an amount not as a count of
 particles or a plain mass but as a measure of *reactive capacity*. QUDT already carries a
-cluster of them, each modelled as a `specializationOf` its ordinary base kind:
+cluster of them, each `organizedUnder` its ordinary base kind:
 
-| Quantity kind | Dimension | `specializationOf` | Factor to the base depends on |
-|---|---|---|---|
-| `quantitykind:MolarEquivalent` | `A` | `AmountOfSubstance` | charge number (valency) *z* |
-| `quantitykind:ReactiveCharge` | `A` | `AmountOfSubstance` | charge number (valency) *z* |
-| `quantitykind:EquivalentConcentration` | `A L⁻³` | `Concentration` | charge number (valency) *z* |
-| `quantitykind:MassEquivalent` | `M` | `Mass` | reaction / species |
-| `quantitykind:CO2Equivalent` | `M` | `MassEquivalent` | global-warming potential (GWP) |
-| `quantitykind:EquivalentDensity` | `M L⁻³` | `Density` | reaction / species |
+| Quantity kind | Dimension | Relation | Base kind | Factor to the base depends on |
+|---|---|---|---|---|
+| `quantitykind:MolarEquivalent` | `A` | `organizedUnder` | `AmountOfSubstance` | charge number (valency) *z* |
+| `quantitykind:ReactiveCharge` | `A` | `specializationOf` | `MolarEquivalent` | charge number (valency) *z* |
+| `quantitykind:EquivalentConcentration` | `A L⁻³` | `organizedUnder` | `Concentration` | charge number (valency) *z* |
+| `quantitykind:ReactiveChargePerMass` | `A M⁻¹` | `organizedUnder` | `AmountOfSubstancePerMass` | charge number (valency) *z* |
+| `quantitykind:MassEquivalent` | `M` | `organizedUnder` | `Mass` | reaction / species |
+| `quantitykind:CO2Equivalent` | `M` | `organizedUnder` | `MassEquivalent` | global-warming potential (GWP) |
+| `quantitykind:EquivalentDensity` | `M L⁻³` | `organizedUnder` | `Density` | reaction / species |
+
+`ReactiveCharge` is the one `specializationOf`: it counts the same reference entity as
+`MolarEquivalent`, so the two are commensurable. QUDT's position on equivalents, and the
+reasoning behind it, is set out in
+[Equivalents: Measures, Units and Quantity Kinds](https://github.com/qudt/qudt-public-repo/wiki/Equivalents-Measures-Units-and-Quantity-Kinds).
 
 These are a stress test for the three layers above, because the factor that converts an
 equivalent to its base is **not a constant** — it is a property of the *species being
@@ -161,8 +167,8 @@ measured*, and lives at neither the unit nor the quantity-kind level.
 all anchor to `mol/m³` with `qudt:conversionMultiplier 1.0`, exactly like `mmol/L`.
 Dimensionally they are indistinguishable.
 
-**Semantics (§2).** The data places `EquivalentConcentration` in the same family as
-`Concentration` (via `specializationOf`). But the equivalent↔molar conversion is mediated by
+**Semantics (§2).** The data files `EquivalentConcentration` under `Concentration` with
+`organizedUnder`, deliberately outside its family, because the equivalent↔molar conversion is mediated by
 the species' **charge number, or valency, _z_**: the amount in equivalents equals the amount
 in moles times _z_. One millimole of Na⁺ (_z_ = 1) is 1 mEq, but one millimole of Ca²⁺
 (_z_ = 2) is 2 mEq. So "convert mEq/L to mmol/L" has no single answer — it is ×1 for
