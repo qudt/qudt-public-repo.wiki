@@ -2,7 +2,7 @@
 
 This page explains how QUDT models **equivalents**: chemical equivalents (eq, mEq/L,
 meq/100 g), CO₂ equivalent, toxic equivalents (TEQ), International Units and similar measures.
-It sets out the position agreed by the QUDT Board in October 2026, the reasoning behind it, and
+It sets out the position QUDT adopted in October 2026, the reasoning behind it, and
 what it means for anyone proposing new equivalent quantity kinds or units.
 
 It builds on [Commensurability, Composition, Semantics and Context](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context),
@@ -15,21 +15,23 @@ unfamiliar.
 An equivalent quantity is an ordinary amount (moles, or mass) of a **stated reference
 entity**, rather than of the substance actually measured:
 
-- 1 eq is one mole of reactive charge, not one mole of calcium ions.
-- 1 kg CO₂e is the mass of CO₂ with the same warming effect, not a kilogram of methane.
-- 1 ng TEQ is the mass of the reference dioxin (2,3,7,8-TCDD) with the same toxicity, not a
-  nanogram of the congener mixture in the sample.
+- 1 eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) is the amount of unit charge (one mole) with the same reactive
+  capacity, not a mole of the ions in the sample.
+- 1 kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) CO₂e is the mass of CO₂ with the same warming effect, not a kilogram of
+  the gas mixture emitted.
+- 1 ng ([unit:NanoGM](https://qudt.org/vocab/unit/NanoGM)) TEQ is the mass of the reference dioxin (2,3,7,8-TCDD) with the same
+  toxicity, not a nanogram of the congener mixture in the sample.
 
 The number that turns an equivalent into the plain quantity of the measured substance depends
 on that substance:
 
-| Equivalent | Reference entity | Factor that relates it to the measured substance |
-|---|---|---|
-| Chemical equivalent (eq) | a mole of unit charge (or reacting unit) | charge number *z* of the ion, or the stoichiometry of the reaction |
-| CO₂ equivalent | CO₂ | global-warming potential (GWP) of the gas, for a chosen time horizon and assessment |
-| Toxic equivalent (TEQ) | 2,3,7,8-TCDD | toxic equivalency factor (TEF) of each congener, from a chosen TEF scheme |
-| International Unit (IU) | a reference preparation | the biological activity of the substance relative to that preparation |
-| Osmole (osm) | a mole of osmotically active particles | the number of particles the solute dissociates into |
+| Measure | Unit | Reference entity | Factor that relates it to the measured substance |
+|---|---|---|---|
+| Chemical equivalent | eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) | a mole of unit charge (or reacting unit) | charge number *z* of the ion, or the stoichiometry of the reaction |
+| Amount of biologically active substance | IU ([unit:IU](https://qudt.org/vocab/unit/IU)) | a reference preparation | the biological activity of the substance relative to that preparation |
+| Amount of osmotically active entities | osm ([unit:OSM](https://qudt.org/vocab/unit/OSM)) | a mole of osmotically active entities | the number of particles the solute dissociates into, corrected by its osmotic coefficient |
+| CO₂ equivalent | none: ordinary mass units such as kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) and t ([unit:TONNE](https://qudt.org/vocab/unit/TONNE)) | CO₂ | global-warming potential (GWP) of the gas, for a chosen time horizon and assessment |
+| Toxic equivalent (TEQ) | none: ordinary mass units such as ng ([unit:NanoGM](https://qudt.org/vocab/unit/NanoGM)) | 2,3,7,8-TCDD | toxic equivalency factor (TEF) of each congener, from a chosen TEF scheme |
 
 None of these factors is a property of a unit or of a dimension. Each is a property of the
 substance measured, and often of a convention chosen by the person reporting it (which GWP
@@ -81,12 +83,19 @@ narrower kind that counts the same reference entity: `quantitykind:ReactiveCharg
 | `quantitykind:MassEquivalent` | `M` | `organizedUnder` | `Mass` |
 | `quantitykind:CO2Equivalent` | `M` | `organizedUnder` | `MassEquivalent` |
 | `quantitykind:AmountOfBiologicallyActiveSubstance` | `M` | `organizedUnder` | `MassEquivalent` |
+| `quantitykind:AmountOfBiologicallyActiveSubstancePerMass` | `D` | `organizedUnder` | `MassFraction` |
+| `quantitykind:PlasmaLevel`, `quantitykind:SerumLevel` | `M L⁻³` | `organizedUnder` | `MassConcentration` |
 | `quantitykind:EquivalentDensity` | `M L⁻³` | `organizedUnder` | `Density` |
+| `quantitykind:AmountOfOsmoticallyActiveEntities` | `A` | `organizedUnder` | `AmountOfSubstance` |
+| `quantitykind:OsmoticConcentration` | `A L⁻³` | `organizedUnder` | `AmountOfSubstanceConcentration` |
+| `quantitykind:Osmolality` | `A M⁻¹` | `organizedUnder` | `MolalityOfSolute` |
 
-> **Status of the data.** As of release 3.5.2 the molar branch and
-> `AmountOfBiologicallyActiveSubstance` already follow this table. `MassEquivalent`,
-> `CO2Equivalent` and `EquivalentDensity` are still `specializationOf`, and
-> `ReactiveChargePerMass` has no parent; a forthcoming change brings them into line.
+> **Status of the data.** As of release 3.5.2 the molar branch,
+> `AmountOfBiologicallyActiveSubstance`, `PlasmaLevel` and `SerumLevel` follow this table.
+> The remaining rows are being brought into line by
+> [#1555](https://github.com/qudt/qudt-public-repo/pull/1555) (mass branch,
+> `ReactiveChargePerMass`), [#1556](https://github.com/qudt/qudt-public-repo/pull/1556)
+> (IU per mass) and [#1557](https://github.com/qudt/qudt-public-repo/pull/1557) (osmoles).
 
 One practical consequence: a quantity kind that is `organizedUnder` another inherits none of
 its parent's applicable units (see
@@ -141,7 +150,7 @@ in a real measurement. Equivalents push that one step further: the quantity is a
 place where the conversion factor can be known, because only the quantity knows what was
 measured.
 
-QUDT does **not** define a property for describing that context. The Board considered such a property
+QUDT does **not** define a property for describing that context. QUDT considered such a property
 and decided against it:
 
 - The context is open-ended. It might be a charge number, a GWP assessment and time horizon,
@@ -228,8 +237,8 @@ concentration with *z* = 2, could honestly be `specializationOf` the plain kind,
 factor would then be a constant. This, and a general way to mark a conversion as depending
 on an external parameter, remain open (see the open modelling question in
 [§4 of the Commensurability page](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context#4-worked-example-equivalents-chemistry)).
-Osmoles have the same structure as equivalents but have not yet been aligned with this
-position.
+Osmoles have the same structure as equivalents and are being aligned with this position in
+[#1557](https://github.com/qudt/qudt-public-repo/pull/1557).
 
 ## Summary
 

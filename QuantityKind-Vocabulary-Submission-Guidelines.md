@@ -1,5 +1,7 @@
 This document describes the required procedures to submit a conforming quantity kind to an existing quantity kind vocabulary file, as well as the required metadata for submitting a new quantity kind vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
+> If your quantity kind is an equivalent (eq, CO₂e, TEQ, IU, osmole and the like), see [Equivalents: Measures, Units and Quantity Kinds](./Equivalents-Measures-Units-and-Quantity-Kinds) before proposing it.
+
 [Adding a quantity kind to an existing vocabulary file](./QuantityKind%20Vocabulary%20Submission%20Guidelines#adding-a-quantity-kind-to-an-existing-vocabulary-file) (Recommended method)
 
 - [Qname naming rules](./QuantityKind%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)

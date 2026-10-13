@@ -1,5 +1,7 @@
 This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
 
+> If your unit is an equivalent (eq, CO₂e, TEQ, IU, osmole and the like), see [Equivalents: Measures, Units and Quantity Kinds](./Equivalents-Measures-Units-and-Quantity-Kinds) before proposing it.
+
 [Adding a unit to an existing vocabulary file](./Unit%20Vocabulary%20Submission%20Guidelines#adding-a-unit-to-an-existing-vocabulary-file) (Recommended method)
 
 - [Qname naming rules](./Unit%20Vocabulary%20Submission%20Guidelines#qname-naming-rules)
