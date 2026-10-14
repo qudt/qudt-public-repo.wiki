@@ -15,19 +15,16 @@ unfamiliar.
 An equivalent quantity is an ordinary amount (moles, or mass) of a **stated reference
 entity**, rather than of the substance actually measured:
 
-- 1 eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) is the amount of unit charge (one mole) with the same reactive
-  capacity, not a mole of the ions in the sample.
-- 1 kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) CO₂e is the mass of CO₂ with the same warming effect, not a kilogram of
-  the gas mixture emitted.
-- 1 ng ([unit:NanoGM](https://qudt.org/vocab/unit/NanoGM)) TEQ is the mass of the reference dioxin (2,3,7,8-TCDD) with the same
-  toxicity, not a nanogram of the congener mixture in the sample.
+- 1 eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) is one mole of a reactive unit; these often are ionic species, but having a charge is not a prerequisite. The exact definition of an equivalent depends on the reaction of interest.
+- 1 kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) CO₂e is the mass of a defined chemical mixture that has an equivalent warming effect as 1 kg of carbon dioxide.
+- 1 ng ([unit:NanoGM](https://qudt.org/vocab/unit/NanoGM)) TEQ is the mass of a chemical mixture that has an equivalent toxicity as 1 ng of 2,3,7,8-tetrachlorodibenzo-p-dioxin (2,3,7,8-TCDD).
 
 The number that turns an equivalent into the plain quantity of the measured substance depends
 on that substance:
 
 | Measure | Unit | Reference entity | Factor that relates it to the measured substance |
 |---|---|---|---|
-| Chemical equivalent | eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) | a mole of unit charge (or reacting unit) | charge number *z* of the ion, or the stoichiometry of the reaction |
+| Chemical equivalent | eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) | a mole of reactive unit | different for each reaction |
 | Amount of biologically active substance | IU ([unit:IU](https://qudt.org/vocab/unit/IU)) | a reference preparation | the biological activity of the substance relative to that preparation |
 | Amount of osmotically active entities | osm ([unit:OSM](https://qudt.org/vocab/unit/OSM)) | a mole of osmotically active entities | the number of particles the solute dissociates into, corrected by its osmotic coefficient |
 | CO₂ equivalent | none: ordinary mass units such as kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) and t ([unit:TONNE](https://qudt.org/vocab/unit/TONNE)) | CO₂ | global-warming potential (GWP) of the gas, for a chosen time horizon and assessment |
@@ -59,11 +56,10 @@ someone browsing `quantitykind:Concentration` finds `quantitykind:EquivalentConc
 It **declines to assert** commensurability. It does not deny that the two can be related;
 it states that QUDT alone cannot supply the factor.
 
-`qudt:specializationOf` would claim that the two kinds are mutually convertible by a fixed
-factor. For equivalents that claim would be wrong in practice. Both `unit:MilliEQ-PER-L` and
-`unit:MilliMOL-PER-L` have the dimension `A L⁻³` and a conversion multiplier of 1.0 to
-mol/m³, so treating them as one family would convert 5 mEq/L of calcium to 5 mmol/L. The
-correct answer is 2.5 mmol/L, because calcium's charge number is 2. This is the problem
+`qudt:specializationOf` is not appropriate to relate an equivalent kind to a reference kind, because the 
+chemical reaction determines our definition of equivalency. For a chemical process where 1 equivalent of 
+Ca is consumed - for example, the admixture of Ca(OH)2 and H2SO4 - the normality of Ca+2 and SO4-2 ions 
+are 1, and the normality of H+ and OH- are 2. This is the problem
 reported in [issue #1485](https://github.com/qudt/qudt-public-repo/issues/1485).
 
 The same reasoning keeps equivalent kinds apart from **each other**. If `CO2Equivalent` and a
@@ -71,7 +67,7 @@ toxic-equivalent kind were both `specializationOf MassEquivalent`, a kilogram of
 be declared interchangeable with a kilogram of TEQ.
 
 Within an equivalent kind, `qudt:specializationOf` is still the right relation for a
-narrower kind that counts the same reference entity: `quantitykind:ReactiveCharge` is
+narrower kind that counts the same reference kind: `quantitykind:ReactiveCharge` is
 `specializationOf quantitykind:MolarEquivalent`, and `quantitykind:CationExchangeCapacity` is
 `specializationOf quantitykind:ReactiveChargePerMass`.
 
