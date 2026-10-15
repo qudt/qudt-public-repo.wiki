@@ -58,9 +58,9 @@ it states that QUDT alone cannot supply the factor.
 
 `qudt:specializationOf` is not appropriate to relate an equivalent kind to a reference kind, because the 
 chemical reaction determines our definition of equivalency. For a chemical process where 1 equivalent of 
-Ca is consumed - for example, the admixture of Ca(OH)2 and H2SO4 - the normality of Ca+2 and SO4-2 ions 
-are 1, and the normality of H+ and OH- are 2. However, there are numerous reactions where the reactive 
-equivalency of Ca+2 is not equal to its molar concentration. This is the problem
+Ca is consumed - for example, the admixture of Ca(OH)₂ and H₂SO₄ - the normality of Ca²⁺ and SO₄²⁻ ions 
+are 1, and the normality of H⁺ and OH⁻ are 2. However, there are numerous reactions where the reactive 
+equivalency of Ca²⁺ is not equal to its molar concentration. This is the problem
 reported in [issue #1485](https://github.com/qudt/qudt-public-repo/issues/1485).
 
 The same reasoning keeps equivalent kinds apart from **each other**. If `CO2Equivalent` and a
