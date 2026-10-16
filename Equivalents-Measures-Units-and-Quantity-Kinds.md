@@ -56,12 +56,17 @@ someone browsing `quantitykind:Concentration` finds `quantitykind:EquivalentConc
 It **declines to assert** commensurability. It does not deny that the two can be related;
 it states that QUDT alone cannot supply the factor.
 
-`qudt:specializationOf` is not appropriate to relate an equivalent kind to a reference kind, because the 
-chemical reaction determines our definition of equivalency. For a chemical process where 1 equivalent of 
-Ca is consumed - for example, the admixture of Ca(OH)₂ and H₂SO₄ - the normality of Ca²⁺ and SO₄²⁻ ions 
-are 1, and the normality of H⁺ and OH⁻ are 2. However, there are numerous reactions where the reactive 
-equivalency of Ca²⁺ is not equal to its molar concentration. This is the problem
-reported in [issue #1485](https://github.com/qudt/qudt-public-repo/issues/1485).
+`qudt:specializationOf` is not appropriate to relate an equivalent kind to a reference kind, because the chemical reaction determines our definition of equivalency. Consider the reaction between equivalent volumes of $1\,\textrm{M}$ aqueous solutions of calcium hydroxide and sulfuric acid:
+
+$\textrm{Ca}(\textrm{OH})_{2}(aq) + \textrm{H}_2\textrm{SO}_4(aq) \longrightarrow
+\textrm{CaSO}_4(aq) + 2\textrm{H}_2\textrm{O}$
+
+*Normality* is defined as the number of reactive equivalents per liter of solution (`unit:EQ-PER-L`). As an acid-base reaction, each solution is $2\,\textrm{N}$ since there are two equivalents of $\textrm{OH}^-$ per $\textrm{Ca}(\textrm{OH})_{2}$ and two equivalents of $\textrm{H}^+$ per $\textrm{H}_2\textrm{SO}_4$. As a double replacement reaction, each solution is $1\,\textrm{N}$ since there is one equivalent each of $\textrm{Ca}^{2+}$ and ${\textrm{SO}_4}^{2-}$.
+
+The situation with redox (reduction-oxidation) reactions is substantially more complicated. Potassium permanganate $(\textrm{KMnO}_4)$ is a powerful oxidixing agent; under basic conditions, it is reduced to the insoluble $\textrm{Mn}^{4+}$ species $\textrm{MnO}_2$. Under acidic conditions the manganese dioxide remains soluble and is further reduced to $\textrm{Mn}^{2+}(aq)$. A solution of $\textrm{KMnO}_4$ has different equivalencies depending on the reaction conditions; when basic, the normality is $3\times$ the concentration; when acidic, it is $5\times$. This is the problem reported in [issue #1485](https://github.com/qudt/qudt-public-repo/issues/1485).
+
+
+(Ref. [Reactions of KMnO4](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Reactions/Oxidation_and_Reduction_Reactions/Oxidation_of_Organic_Molecules_by_KMnO4))
 
 The same reasoning keeps equivalent kinds apart from **each other**. If `CO2Equivalent` and a
 toxic-equivalent kind were both `specializationOf MassEquivalent`, a kilogram of CO₂e would
