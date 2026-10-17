@@ -34,6 +34,8 @@
 
 [Commensurability, Composition, Semantics and Context](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context)
 
+[Equivalents: Measures, Units and Quantity Kinds](https://github.com/qudt/qudt-public-repo/wiki/Equivalents-Measures-Units-and-Quantity-Kinds)
+
 # Troubleshooting
 
 [Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
