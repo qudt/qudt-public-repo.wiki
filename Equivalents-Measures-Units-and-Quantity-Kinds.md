@@ -16,7 +16,7 @@ An equivalent quantity is an ordinary amount (moles, or mass) of a **stated refe
 entity**, rather than of the substance actually measured:
 
 - 1 eq ([unit:EQ](https://qudt.org/vocab/unit/EQ)) is one mole of a reactive unit; these often are ionic species, but having a charge is not a prerequisite. The exact definition of an equivalent depends on the reaction of interest.
-- 1 kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) CO₂e is the mass of a defined chemical mixture that has an equivalent warming effect as 1 kg of carbon dioxide.
+- 1 kg ([unit:KiloGM](https://qudt.org/vocab/unit/KiloGM)) CO₂e is the mass of a defined chemical mixture that has an equivalent global warming effect as 1 kg of carbon dioxide.
 - 1 ng ([unit:NanoGM](https://qudt.org/vocab/unit/NanoGM)) TEQ is the mass of a chemical mixture that has an equivalent toxicity as 1 ng of 2,3,7,8-tetrachlorodibenzo-p-dioxin (2,3,7,8-TCDD).
 
 The number that turns an equivalent into the plain quantity of the measured substance depends
@@ -121,7 +121,7 @@ together with the equivalent quantity kind:
 |---|---|---|
 | kg CO₂e | `unit:KiloGM` | `quantitykind:CO2Equivalent` |
 | t CO₂e | `unit:TONNE` | `quantitykind:CO2Equivalent` |
-| ng TEQ | `unit:NanoGM` | a toxic-equivalent quantity kind (to be added) |
+| ng TEQ | `unit:NanoGM` | `quantitykind:ToxicEquivalent` |
 | mEq/L | `unit:MilliEQ-PER-L` | `quantitykind:EquivalentConcentration` |
 
 UCUM makes the same distinction. It writes toxic equivalents as `g{TEQ}`: the curly braces
