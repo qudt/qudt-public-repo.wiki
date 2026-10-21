@@ -1,4 +1,6 @@
-Here is a sequence of events for a person doing the minimum for defining a new unit. This would normally be done in a new branch (say, new-branch) off of the main branch in a user's fork of the QUDT public repo. It also assumes you have installed the Maven package as instructed [here](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md).
+Here is a sequence of events for a person doing the minimum for defining a new unit. 
+
+**Important**: Please follow our [git best practices](./GoodGitPractices) to create a fork, and a branch on your fork in which to make your changes. The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork. It also assumes you have installed the Maven package as instructed [here](https://github.com/qudt/qudt-public-repo/blob/main/BUILDING.md).
 
 Basically, you will repeat the following loop until you get no errors:
 
