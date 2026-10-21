@@ -1,4 +1,6 @@
-This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). Please follow our [git best practices](./GoodGitPractices).
+This document describes the required procedures to submit a conforming unit to an existing unit vocabulary file, as well as the required metadata for submitting a new unit vocabulary file (such as a new domain-specific vocabulary). 
+
+**Important**: Please follow our [git best practices](./GoodGitPractices) to create a fork, and a branch on your fork in which to make your changes. The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork.
 
 > If your unit is an equivalent (eq, CO₂e, TEQ, IU, osmole and the like), see [Equivalents: Measures, Units and Quantity Kinds](./Equivalents-Measures-Units-and-Quantity-Kinds) before proposing it.
 
