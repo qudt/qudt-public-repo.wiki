@@ -8,6 +8,7 @@ There are essentially three stages:
 
 Here's a picture showing the relationships between the public repo and your fork:
 <img width="1225" height="622" alt="image" src="https://github.com/user-attachments/assets/3ddfe37f-2465-4073-80eb-650878d45952" />
+Why all this complicated fork and branch creation, you might ask? The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork.
 
 ## Making changes to file(s)
 
