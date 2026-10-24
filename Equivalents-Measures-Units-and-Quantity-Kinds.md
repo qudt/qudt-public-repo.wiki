@@ -92,11 +92,9 @@ narrower kind that counts the same reference kind: `quantitykind:ReactiveCharge`
 | `quantitykind:OsmoticConcentration` | `A L⁻³` | `organizedUnder` | `AmountOfSubstanceConcentration` |
 | `quantitykind:Osmolality` | `A M⁻¹` | `organizedUnder` | `MolalityOfSolute` |
 
-> **Status of the data.** As of release 3.5.2 the molar branch,
-> `AmountOfBiologicallyActiveSubstance`, `PlasmaLevel` and `SerumLevel` follow this table.
-> The remaining rows are being brought into line by
-> [#1555](https://github.com/qudt/qudt-public-repo/pull/1555) (mass branch,
-> `ReactiveChargePerMass`), [#1556](https://github.com/qudt/qudt-public-repo/pull/1556)
+> **Status of the data.** As of release 3.5.3 every row follows this table. The last rows
+> were brought into line by [#1555](https://github.com/qudt/qudt-public-repo/pull/1555)
+> (mass branch, `ReactiveChargePerMass`), [#1556](https://github.com/qudt/qudt-public-repo/pull/1556)
 > (IU per mass) and [#1557](https://github.com/qudt/qudt-public-repo/pull/1557) (osmoles).
 
 One practical consequence: a quantity kind that is `organizedUnder` another inherits none of
@@ -106,16 +104,19 @@ Each equivalent kind therefore needs its own `qudt:unitForQuantityKind` links fr
 is actually reported in. `CO2Equivalent`, for example, is reported in `unit:KiloGM` and
 `unit:TONNE`.
 
-### 2.2 An equivalent unit exists only when the equivalent is itself a unit
+### 2.2 Ordinary units always work; dedicated equivalent units are limited
 
-QUDT may include a dedicated equivalent unit when an outside standard defines the equivalent
-as a named, prefixable unit. UCUM does this for `eq` and `osm`, each defined as equal to
-1 mol. So `unit:EQ` and its prefixed and compound forms (`unit:MilliEQ-PER-L`,
-`unit:MilliEQ-PER-HectoGM`, …) are defined QUDT units, with `qudt:conversionMultiplier 1.0` for
-`unit:EQ`.
+The ordinary unit together with the equivalent quantity kind is always a complete and
+correct way to report an equivalent. QUDT adds a dedicated equivalent unit in two cases only.
 
-Where the equivalent is only a **label on an ordinary unit**, QUDT uses the ordinary unit
-together with the equivalent quantity kind:
+**When an outside standard defines the equivalent as a unit.** UCUM defines `eq` and `osm`
+as named, prefixable units, each equal to 1 mol. So `unit:EQ` and its prefixed and compound
+forms (`unit:MilliEQ-PER-L`, `unit:MilliEQ-PER-HectoGM`, …) are defined QUDT units, with
+`qudt:conversionMultiplier 1.0` for `unit:EQ`.
+
+**As a contextual alias for a community's term of practice.** Where the equivalent is only a
+**label on an ordinary unit**, the ordinary unit with the equivalent quantity kind is the
+primary way to report it:
 
 | Reported as | QUDT unit | QUDT quantity kind |
 |---|---|---|
@@ -128,9 +129,27 @@ UCUM makes the same distinction. It writes toxic equivalents as `g{TEQ}`: the cu
 mark an annotation, which UCUM ignores when converting. TEQ is a label on grams, not a unit,
 and reporting practice reflects this: people write "ng TEQ", never "nTEQ".
 
+A community that reports in its own labelled form may also request an alias for it, defined
+as a `qudt:ContextualUnit` as described on the
+[Contextual Units](https://github.com/qudt/qudt-public-repo/wiki/ContextualUnits) page,
+in the same way as `unit:GM_Carbon`. Such an alias:
+
+- is named after the ordinary unit with the label as a qualifier, for example
+  `unit:NanoGM_TEQ` for "ng TEQ", because practice puts the prefix on the ordinary unit;
+- has `skos:broader` pointing at the ordinary unit (`unit:NanoGM`) and the same
+  `qudt:conversionMultiplier`;
+- is a `qudt:unitForQuantityKind` of the equivalent quantity kind only, not of the plain
+  kind, so that it cannot be used to report a plain mass;
+- has a UCUM code that carries the label as an annotation, such as `ng{TEQ}`.
+
+An alias is a convenience for its community, never the only way to express the quantity:
+the ordinary unit with the equivalent quantity kind must keep working. As with any
+contextual unit, a compound unit built from an alias (such as `unit:MilliGM_TEQ-PER-YR`) is a
+contextual unit too.
+
 This boundary also answers the long-standing concern that equivalent units would multiply
-across every prefix and dimension. Labels on ordinary units never become new units, and
-QUDT considers new units when someone requests them.
+across every prefix and dimension. Labels on ordinary units never become standalone units,
+and aliases are added only when a community requests them.
 
 ### 2.3 Within an equivalent kind, units convert normally
 
@@ -209,14 +228,17 @@ When proposing a new equivalent quantity kind or unit, check it against the rule
    kind counting the *same* reference equivalent entity as its parent.
 3. **Units.** Attach the ordinary units it is reported in with `qudt:unitForQuantityKind`. Propose a new unit only if an outside standard such as UCUM
    defines the equivalent as a unit. A UCUM code with a curly-brace annotation, such as
-   `g{TEQ}`, means the equivalent is a label and the unit is the ordinary one.
+   `g{TEQ}`, means the equivalent is a label and the unit is the ordinary one; if your
+   community reports in that labelled form, you may also propose a contextual alias for it,
+   as described in §2.2.
 4. **Factors.** Do not put the conversion factor into `qudt:conversionMultiplier`, the
    dimension vector, or the quantity kind. Describe in `dcterms:description` what the factor
    depends on, so users know what context they must supply.
 
-For example, toxic equivalents would be modelled as a quantity kind `organizedUnder
-quantitykind:MassEquivalent`, reported in `unit:GM`, `unit:MilliGM`, `unit:MicroGM`,
-`unit:NanoGM`, `unit:PicoGM` and so on, with no `unit:TEQ`.
+For example, toxic equivalents are modelled as `quantitykind:ToxicEquivalent`,
+`organizedUnder quantitykind:MassEquivalent`, reported in `unit:GM`, `unit:MilliGM`,
+`unit:MicroGM`, `unit:NanoGM`, `unit:PicoGM` and so on. Contextual aliases such as
+`unit:NanoGM_TEQ` can be added if the community that reports TEQ asks for them.
 
 ## 6. Questions considered and not adopted
 
@@ -249,8 +271,8 @@ Osmoles have the same structure as equivalents and are being aligned with this p
 | Where does the factor (z, GWP, TEF, …) live? | In the measured `qudt:Quantity`, supplied by the data publisher. Never in a unit or dimension. |
 | How is an equivalent kind related to its plain kind? | `qudt:organizedUnder`: filed for navigation, no commensurability claimed. |
 | How are two different equivalent kinds related? | Not guaranteed commensurable with each other. |
-| When does an equivalent get its own unit? | Only when an outside standard (e.g. UCUM `eq`, `osm`) defines it as a unit. |
-| What unit is used otherwise? | The ordinary unit (kg, t, ng, …) with the equivalent quantity kind. |
+| When does an equivalent get its own unit? | When an outside standard (e.g. UCUM `eq`, `osm`) defines it as a unit. A label on an ordinary unit may also get a contextual alias (e.g. `unit:NanoGM_TEQ`) on request. |
+| What unit is used otherwise? | The ordinary unit (kg, t, ng, …) with the equivalent quantity kind. This always works, with or without an alias. |
 | Do units within one equivalent kind convert? | Yes, by multiplier, like any other units. |
 
 See also: [Commensurability, Composition, Semantics and Context](https://github.com/qudt/qudt-public-repo/wiki/Commensurability-Composition-Semantics-and-Context);
