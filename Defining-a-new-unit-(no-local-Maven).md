@@ -1,6 +1,6 @@
 This page describes the same scenario as shown [here](https://github.com/qudt/qudt-public-repo/wiki/Creating-a-brand-new-unit-%E2%80%90-minimum-approach), but for a user who cannot (or decides not to) install Maven on their local machine. Instead the user relies on the Actions built in to the QUDT repository running on the GitHub remote.
 
-**Important**: Please follow our [git best practices](./GoodGitPractices) to create a fork, and a branch on your fork in which to make your changes. The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork.
+**Important**: Please follow our [git best practices](./GoodGitPractices) to create a fork, and a branch on your fork in which to make your changes. The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork. If you have just created your fork, first [enable Actions on it](./GoodGitPractices#one-time-setup-enable-actions-on-your-fork); otherwise none of the builds or Action buttons described below will run.
 
 You still follow a similar development loop until you get no errors, but will be clicking the Actions buttons instead of typing Maven commands.
 

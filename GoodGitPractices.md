@@ -10,6 +10,10 @@ Here's a picture showing the relationships between the public repo and your fork
 <img width="1225" height="622" alt="image" src="https://github.com/user-attachments/assets/3ddfe37f-2465-4073-80eb-650878d45952" />
 Why all this complicated fork and branch creation, you might ask? The reason is that you will then be able to validate your changes using our CI/CD workflow, which is executed automatically when you create a Pull Request. For GitHub security reasons, executing this workflow is only possible within your own fork.
 
+## One-time setup: enable Actions on your fork
+
+GitHub turns off workflows on a newly created fork. Before you rely on the automatic validation or the Action buttons, open the **Actions** tab of your fork. If you see "Workflows aren't being run on this forked repository", click **I understand my workflows, go ahead and enable them**. Until you do this, pull requests on your fork show no build, and the Action buttons (such as "Manual Validation Build") are not available.
+
 ## Making changes to file(s)
 
 
@@ -62,7 +66,7 @@ Why all this complicated fork and branch creation, you might ask? The reason is 
  10. If you did not validate the files locally using Maven, do it now on the GitHub website. This is summarized below, but please see [this tutorial](https://github.com/qudt/qudt-public-repo/wiki/Defining-a-new-unit-(no-local-Maven)) for a detailed walk-through of using Maven on the GitHub website.
  -  a. Go to the GitHub website for your fork after you pushed your changes.
  -  b. Create a Pull Request to merge your new branch into the main branch ***on your fork***. Be careful with this step, because the default behavior on GitHub is to create the Pull Request to merge your new branch to the main branch on the qudt-public-repo main branch. That is not as good because you will not be able to readily invoke any of the Actions that are available, and the automatic workflow will halt until one of the QUDT codeowners approves the workflow run. So when creating the Pull Request, make sure to select the destination of the PR to be your own fork's main branch.
- -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine.
+ -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine. If no workflow starts, you have not yet [enabled Actions on your fork](./GoodGitPractices#one-time-setup-enable-actions-on-your-fork).
 
  11. Once you have passed validation, merge the PR of your branch to the main branch on your fork. Then, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
 
