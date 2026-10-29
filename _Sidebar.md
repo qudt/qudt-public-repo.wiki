@@ -40,3 +40,5 @@
 
 [Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
 
+[Out-of-date OWL schemas in PRs (Re-derive OWL schemas)](https://github.com/qudt/qudt-public-repo/wiki/Re-deriving-the-OWL-schemas)
+

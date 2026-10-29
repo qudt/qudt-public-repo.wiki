@@ -53,6 +53,7 @@ GitHub turns off workflows on a newly created fork. Before you rely on the autom
    mvn spotless:apply install
    mvn install
 ```
+   If you changed a SHACL schema (under `src/main/rdf/schema/shacl/`), also [re-derive the OWL schemas](./Re-deriving-the-OWL-schemas#with-maven-installed) and commit them.
 
 9. Push your branch to your fork. The first time, you'll need to create the branch on your remote fork:
 ```
@@ -67,6 +68,7 @@ GitHub turns off workflows on a newly created fork. Before you rely on the autom
  -  a. Go to the GitHub website for your fork after you pushed your changes.
  -  b. Create a Pull Request to merge your new branch into the main branch ***on your fork***. Be careful with this step, because the default behavior on GitHub is to create the Pull Request to merge your new branch to the main branch on the qudt-public-repo main branch. That is not as good because you will not be able to readily invoke any of the Actions that are available, and the automatic workflow will halt until one of the QUDT codeowners approves the workflow run. So when creating the Pull Request, make sure to select the destination of the PR to be your own fork's main branch.
  -  c. The automatic workflow will validate your changes. Once the Pull Request has been created, the workflow will run each time you push from your local machine. If no workflow starts, you have not yet [enabled Actions on your fork](./GoodGitPractices#one-time-setup-enable-actions-on-your-fork).
+ -  d. If your changes include a schema file, the workflow also checks that the OWL schemas are up to date. If it reports that they are not, see [Re-deriving the OWL schemas](./Re-deriving-the-OWL-schemas).
 
  11. Once you have passed validation, merge the PR of your branch to the main branch on your fork. Then, submit a Pull Request from the main branch on your fork, to the main branch on the qudt remote.
 
