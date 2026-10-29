@@ -1,7 +1,7 @@
 If your pull request changes a schema file and the CI Build fails with
 
 ```
-The committed OWL schemas differ from a fresh derivation of the SHACL schemas.
+The committed OWL schemas differ from a fresh derivation from the SHACL schemas.
 ```
 
 then the OWL schemas need re-deriving. The three OWL schemas (`SCHEMA_QUDT.ttl`, `SCHEMA_QUDT-DATATYPE.ttl` and `SCHEMA_QUDT-COORDINATES.ttl` in `src/main/rdf/schema/`) are generated from the SHACL schemas in `src/main/rdf/schema/shacl/`, so they must be regenerated whenever a SHACL schema changes.
