@@ -109,8 +109,8 @@ compatibility); new data should use the precise relation.
 
 The clearest illustration is a genuine commensurability family whose members nonetheless carry different unit lists. `quantitykind:ThermalEnergy` is `qudt:specializationOf quantitykind:Energy`: they share the dimension `A0E0L2I0M1H0T-2D0`, sit in one commensurability family, and are fully interconvertible (1 BTU = 1055.06 J, exactly). Yet their `applicableUnit` sets are deliberately different:
 
-- `quantitykind:Energy` lists the full cross-domain spread — `J` and its SI prefixes, the `BTU` and `CAL` families, `ERG`, `EV`, `W-HR`/`KiloW-HR`, `THERM`, `TOE`, `FT-LB_F`, `PlanckEnergy`.
-- `quantitykind:ThermalEnergy` lists only the heat-domain customary units — the temperature-referenced BTU and calorie variants (`BTU_39DEG_F`, `BTU_59DEG_F`, `CAL_15DEG_C`, `CAL_MEAN`, …), `THERM`, and refrigeration units such as `TON_FG-HR`. It *omits* the electrical (`W-HR`), atomic (`EV`, `E_h`), and mechanical (`ERG`, `FT-LB_F`) units the generic parent carries.
+- `quantitykind:Energy` lists the full cross-domain spread — `J` and its SI prefixes, the `BTU` and `CAL` families, `ERG`, `EV`, `W-HR`/`KiloW-HR`, `THERM`, `TOE`, `FT-LB_F_Energy`, `PlanckEnergy`.
+- `quantitykind:ThermalEnergy` lists only the heat-domain customary units — the temperature-referenced BTU and calorie variants (`BTU_39DEG_F`, `BTU_59DEG_F`, `CAL_15DEG_C`, `CAL_MEAN`, …), `THERM`, and refrigeration units such as `TON_FG-HR`. It *omits* the electrical (`W-HR`), atomic (`EV`, `E_h`), and mechanical (`ERG`, `FT-LB_F_Energy`) units the generic parent carries.
 
 Both kinds are equally commensurate across the whole energy family; what differs is which units practitioners actually reach for. A thermal engineer reports heat in BTU or calories, never in electronvolts or kilowatt-hours — even though every one of those would convert correctly. The unit list is shaped by domain convention, not by what is dimensionally or commensurably possible.
 
