@@ -4,7 +4,7 @@ QUDT records the counterparts of its units, quantity kinds and constants in a sm
 
 ## What QUDT cross-references
 
-QUDT links to collections that aim to cover units of measure **across all domains**, together with a few general reference sources. Each one has its own property in the QUDT schema:
+QUDT links to collections that aim to cover units or quantity kinds **across all domains**, together with a few general reference sources. Each one has its own property in the QUDT schema:
 
 | Collection | Property | Links to |
 |---|---|---|
@@ -18,8 +18,6 @@ QUDT links to collections that aim to cover units of measure **across all domain
 | ISO 4217 / ISO 24165 | `qudt:currencyCode` / `qudt:hasDTICode` | Currency codes and digital token identifiers |
 | ECLASS | `qudt:eclassCode` | The IRDI of the ECLASS entry |
 | Wikidata, DBpedia | `qudt:wikidataMatch`, `qudt:dbpediaMatch` | General knowledge-base items |
-
-**Open question for the Board:** should ECLASS stay in this table as a cross-industry classification, or move to the next section?
 
 Coverage of these links varies, and filling gaps is always welcome (see [#30](https://github.com/qudt/qudt-public-repo/issues/30)). Only add a link when you have checked the target. If you aren't sure, leave it out rather than guess.
 
