@@ -1,5 +1,3 @@
-> **Draft for Board review.** This page is not yet linked from the wiki sidebar.
-
 QUDT records the counterparts of its units, quantity kinds and constants in a small number of other collections. This page explains which collections those are, why others are not included, and what to do if you want to connect QUDT with a standard that is not on the list.
 
 ## What QUDT cross-references

@@ -36,6 +36,8 @@
 
 [Equivalents: Measures, Units and Quantity Kinds](https://github.com/qudt/qudt-public-repo/wiki/Equivalents-Measures-Units-and-Quantity-Kinds)
 
+[Cross-references to Other Standards](https://github.com/qudt/qudt-public-repo/wiki/Cross-references-to-other-standards)
+
 # Troubleshooting
 
 [Source Formatting for PRs (spotless:apply)](https://github.com/qudt/qudt-public-repo/wiki/Formatting-the-source-via-GitHub-Workflow)
