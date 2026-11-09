@@ -32,7 +32,7 @@ Governance is about establishing information artifacts, organizational structure
 * All artifacts are represented in standard languages
 * All vocabularies are expressed using RDF (Resource Description Framework)
 * QUDT schemas are expressed in both OWL and SHACL
-* Includes cross-references to UCUM, UN-ECE, OM, IEC 61360, UDUNITS codes
+* Includes cross-references to the counterparts of its units, quantity kinds and constants in other collections, listed in [Cross-references to other standards](https://github.com/qudt/qudt-public-repo/wiki/Cross-references-to-other-standards)
 #### Reusable
 * Licensed under [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
 * Definitions are provided with normative and informative references
